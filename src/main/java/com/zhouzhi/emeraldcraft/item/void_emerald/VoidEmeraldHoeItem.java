@@ -23,81 +23,84 @@ import org.jetbrains.annotations.NotNull;
 import static com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse.OperateBlockPos;
 
 public class VoidEmeraldHoeItem extends HoeItem {
-	private static final int BAR_COLOR = FastColor.ARGB32.color(0, 25, 93, 60);
-	private static final Tier TOOL_TIER = new Tier() {
-		@Override
-		public int getUses() {
-			return 8900;
-		}
-
-		@Override
-		public float getSpeed() {
-			return 240f;
-		}
-
-		@Override
-		public float getAttackDamageBonus() {
-			return 1;
-		}
-
-		@Override
-		@MethodsReturnNonnullByDefault
-		public TagKey<Block> getIncorrectBlocksForDrops() {
-			return BlockTags.INCORRECT_FOR_NETHERITE_TOOL;
-		}
-
-		@Override
-		public int getEnchantmentValue() {
-			return 90;
-		}
-
-		@Override
-		@MethodsReturnNonnullByDefault
-		public Ingredient getRepairIngredient() {
-            return Ingredient.of(new ItemStack(ModItems.VOID_EMERALD.get()));
-		}
-	};
-
-	public VoidEmeraldHoeItem() {
-		super(TOOL_TIER, new Properties()
-				.attributes(DiggerItem.createAttributes(TOOL_TIER, 1.5f, -2.5f))
-				.component(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY)
-				.fireResistant()
-				.rarity(Rarity.EPIC));
-	}
-
-    @Override
-	@MethodsReturnNonnullByDefault
-    public InteractionResult useOn(UseOnContext context) {
-        if (TagChange.getOrCreateComponent(context.getItemInHand(),"Scope", false)){
-            BlockPos blockPos = context.getClickedPos();
-            Level level = context.getLevel();
-            OperateBlockPos(
-                    context.getLevel(),
-                    blockPos.getX(),
-                    blockPos.getY(),
-                    blockPos.getZ(),
-                    2,
-                    0,
-                    2 ,
-                    (blockpos) -> true,
-                    (block,x,y,z) -> {
-                        if (level.getBlockState(blockPos).getBlock() != Blocks.GRASS_BLOCK && level.getBlockState(blockPos).getBlock() != Blocks.DIRT) return;
-                        if (x == blockPos.getX() && y == blockPos.getY() && z == blockPos.getZ()) return;
-                        if (block == Blocks.FARMLAND) return;
-                        if (block == Blocks.GRASS_BLOCK || block == Blocks.DIRT) {
-                            BlockPos pos = BlockPos.containing(x, y, z);
-                            BlockState newState = Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE, 5);
-                            level.setBlockAndUpdate(pos, newState);
-                            level.getChunk(pos).setBlockState(pos, newState, true);
-                        }
-                    });
+    private static final int BAR_COLOR = FastColor.ARGB32.color(0, 25, 93, 60);
+    private static final Tier TOOL_TIER = new Tier() {
+        @Override
+        public int getUses() {
+            return 8900;
         }
-        return super.useOn (context);
+
+        @Override
+        public float getSpeed() {
+            return 240f;
+        }
+
+        @Override
+        public float getAttackDamageBonus() {
+            return 1;
+        }
+
+        @Override
+        @MethodsReturnNonnullByDefault
+        public TagKey<Block> getIncorrectBlocksForDrops() {
+            return BlockTags.INCORRECT_FOR_NETHERITE_TOOL;
+        }
+
+        @Override
+        public int getEnchantmentValue() {
+            return 90;
+        }
+
+        @Override
+        @MethodsReturnNonnullByDefault
+        public Ingredient getRepairIngredient() {
+            return Ingredient.of(new ItemStack(ModItems.VOID_EMERALD.get()));
+        }
+    };
+
+    public VoidEmeraldHoeItem() {
+        super(TOOL_TIER, new Properties()
+                .attributes(DiggerItem.createAttributes(TOOL_TIER, 1.5f, -2.5f))
+                .component(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY)
+                .fireResistant()
+                .rarity(Rarity.EPIC));
     }
 
-	@Override
-	public int getBarColor(@NotNull ItemStack stack) {
-		return BAR_COLOR;
-	}
+    @Override
+    @MethodsReturnNonnullByDefault
+    public InteractionResult useOn(UseOnContext context) {
+        var result = super.useOn(context);
+        Level level = context.getLevel();
+        if (result == InteractionResult.sidedSuccess(level.isClientSide)) {
+            if (TagChange.getOrCreateComponent(context.getItemInHand(), "Scope", false)) {
+                BlockPos blockPos = context.getClickedPos();
+                OperateBlockPos(
+                        context.getLevel(),
+                        blockPos.getX(),
+                        blockPos.getY(),
+                        blockPos.getZ(),
+                        2,
+                        0,
+                        2,
+                        (blockpos) -> true,
+                        (block, x, y, z) -> {
+                            if (level.getBlockState(blockPos).getBlock() != Blocks.GRASS_BLOCK && level.getBlockState(blockPos).getBlock() != Blocks.DIRT && level.getBlockState(blockPos).getBlock() != Blocks.FARMLAND)
+                                return;
+                            if (x == blockPos.getX() && y == blockPos.getY() && z == blockPos.getZ()) return;
+                            if (block == Blocks.GRASS_BLOCK || block == Blocks.DIRT) {
+                                BlockPos pos = BlockPos.containing(x, y, z);
+                                BlockState newState = Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE, 5);
+                                level.setBlockAndUpdate(pos, newState);
+                                level.getChunk(pos).setBlockState(pos, newState, true);
+                            }
+                        });
+            }
+        }
+        return result;
+    }
+
+    @Override
+    public int getBarColor(@NotNull ItemStack stack) {
+        return BAR_COLOR;
+    }
 }
