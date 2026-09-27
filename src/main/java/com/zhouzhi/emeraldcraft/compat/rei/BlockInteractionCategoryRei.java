@@ -57,7 +57,7 @@ public class BlockInteractionCategoryRei implements DisplayCategory<BlockInterac
         widgets.add(Widgets.createArrow(new Point(startPoint.x + 35, startPoint.y + 10)));
 
         widgets.add(Widgets.createSlot(new Point(startPoint.x + 70, startPoint.y + 15))
-                .entries(display.getOutputEntries().get(0))
+                .entries(display.getOutputEntries().getFirst())
                 .markOutput());
 
         return widgets;

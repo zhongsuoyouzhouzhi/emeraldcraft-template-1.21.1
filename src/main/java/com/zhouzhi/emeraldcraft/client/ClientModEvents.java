@@ -1,9 +1,11 @@
-package com.zhouzhi.emeraldcraft.init.client;
+package com.zhouzhi.emeraldcraft.client;
 
 import com.zhouzhi.emeraldcraft.EmeraldCraft;
+import com.zhouzhi.emeraldcraft.client.renderer.CustomOblivionEmeraldShieldRenderer;
+import com.zhouzhi.emeraldcraft.client.renderer.CustomVoidEmeraldShieldRenderer;
+import com.zhouzhi.emeraldcraft.client.renderer.GenesisEmeraldArrowRenderer;
+import com.zhouzhi.emeraldcraft.init.ModEntities;
 import com.zhouzhi.emeraldcraft.init.ModItems;
-import com.zhouzhi.emeraldcraft.init.client.renderer.CustomOblivionEmeraldShieldRenderer;
-import com.zhouzhi.emeraldcraft.init.client.renderer.CustomVoidEmeraldShieldRenderer;
 import net.minecraft.client.model.TridentModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
@@ -33,6 +35,14 @@ public class ClientModEvents {
                 return new CustomOblivionEmeraldShieldRenderer();
             }
         }, ModItems.OBLIVION_EMERALD_SHIELD.get());
+    }
+
+    @SubscribeEvent
+    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(
+                ModEntities.GENESIS_EMERALD_ARROW.get(),
+                GenesisEmeraldArrowRenderer::new
+        );
     }
 
     @SubscribeEvent

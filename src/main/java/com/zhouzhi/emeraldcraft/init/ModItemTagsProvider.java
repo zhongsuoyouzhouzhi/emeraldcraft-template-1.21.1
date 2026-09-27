@@ -4,6 +4,7 @@ import com.zhouzhi.emeraldcraft.EmeraldCraft;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
+import net.minecraft.tags.ItemTags;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import org.jetbrains.annotations.NotNull;
@@ -15,6 +16,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
     public ModItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, CompletableFuture<BlockTagsProvider> blockTagsProvider) {
         super(output, lookupProvider, blockTagsProvider.thenApply(BlockTagsProvider::contentsGetter).join(), EmeraldCraft.MOD_ID, null);
     }
+
     @Override
     protected void addTags(HolderLookup.@NotNull Provider lookupProvider) {
         this.tag(ModTags.LAVA_EMERALD_TOOLS)
@@ -73,7 +75,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.GENESIS_EMERALD_PICKAXE.get())
                 .add(ModItems.GENESIS_EMERALD_AXE.get())
                 .add(ModItems.GENESIS_EMERALD_SHOVEL.get())
-                .add(ModItems.GENESIS_EMERALD_HOE.get());
+                .add(ModItems.GENESIS_EMERALD_HOE.get())
+                .add(ModItems.GENESIS_EMERALD_BOW.get());
         this.tag(ModTags.INFERNO_EMERALD_TOOLS)
                 .add(ModItems.INFERNO_EMERALD_SWORD.get())
                 .add(ModItems.INFERNO_EMERALD_PICKAXE.get())
@@ -136,5 +139,9 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         this.tag(Tags.Items.TOOLS_SHIELD)
                 .add(ModItems.VOID_EMERALD_SHIELD.get())
                 .add(ModItems.OBLIVION_EMERALD_SHIELD.get());
+        this.tag(Tags.Items.TOOLS_BOW)
+                .add(ModItems.GENESIS_EMERALD_BOW.get());
+        this.tag(ItemTags.BOW_ENCHANTABLE)
+                .add(ModItems.GENESIS_EMERALD_BOW.get());
     }
 }

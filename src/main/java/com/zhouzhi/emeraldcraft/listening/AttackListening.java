@@ -42,7 +42,7 @@ import static com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse.Random_stat
 
 public class AttackListening {
     @SubscribeEvent
-    public void LavaEmeraldToolAndInfernoEmeraldToolAttack(LivingDamageEvent.Pre event){
+    public void LavaEmeraldToolAndInfernoEmeraldToolAttack(LivingDamageEvent.Pre event) {
         LivingEntity target = event.getEntity();
         Level level = target.getCommandSenderWorld();
         if (level.isClientSide()) {
@@ -60,7 +60,7 @@ public class AttackListening {
     }
 
     @SubscribeEvent
-    public void LavaEmeraldT2ToolAttack(LivingDamageEvent.Pre event){
+    public void LavaEmeraldT2ToolAttack(LivingDamageEvent.Pre event) {
         LivingEntity target = event.getEntity();
         Level level = target.getCommandSenderWorld();
         if (level.isClientSide()) {
@@ -77,7 +77,7 @@ public class AttackListening {
     }
 
     @SubscribeEvent
-    public void InfernoEmeraldSwordAttack(LivingDamageEvent.Post event){
+    public void InfernoEmeraldSwordAttack(LivingDamageEvent.Post event) {
         LivingEntity target = event.getEntity();
         Level level = target.getCommandSenderWorld();
         if (level.isClientSide()) {
@@ -86,53 +86,53 @@ public class AttackListening {
         if (event.getSource().getEntity() instanceof LivingEntity attacker) {
             ItemStack weapon = attacker.getMainHandItem();
             if (weapon.is(ModItems.INFERNO_EMERALD_SWORD)) {
-                int Blood_boil_Brand = TagChange.getOrCreateComponent(target,"Blood-boil Brand",0);
-                TagChange.saveComponent(target,"Blood-boil Brand",++Blood_boil_Brand);
-                if (Blood_boil_Brand >= 3){
-                    TagChange.saveComponent(target,"Blood-boil Brand",0);
+                int Blood_boil_Brand = TagChange.getOrCreateComponent(target, "Blood-boil Brand", 0);
+                TagChange.saveComponent(target, "Blood-boil Brand", ++Blood_boil_Brand);
+                if (Blood_boil_Brand >= 3) {
+                    TagChange.saveComponent(target, "Blood-boil Brand", 0);
                     float k = event.getNewDamage() / event.getOriginalDamage();
                     if (k < 1F)
                         k = 1F;
                     if (hasCurios(attacker, ModItems.INFERNO_EMERALD.get())) {
                         k += 0.5F;
                     }
-                    target.setHealth(target.getHealth() - 0.5F * k * (target.getMaxHealth()-target.getHealth()));
+                    target.setHealth(target.getHealth() - 0.5F * k * (target.getMaxHealth() - target.getHealth()));
                     MobEffectInstance[] effects = new MobEffectInstance[]{
                             new MobEffectInstance(MobEffects.WEAKNESS, 80, 7, false, true),
                             new MobEffectInstance(MobEffects.BLINDNESS, 80, 4, false, true),
                     };
-                    MobEffectALL.execute(target.getCommandSenderWorld(),effects,target);
+                    MobEffectALL.execute(target.getCommandSenderWorld(), effects, target);
                     if (level instanceof ServerLevel serverLevel && !serverLevel.isClientSide()) {
                         double x = target.getX();
                         double y = target.getY();
                         double z = target.getZ();
-                        serverLevel.sendParticles(ParticleTypes.LAVA, x, y, z, 256 ,0,0.2,0,3);
+                        serverLevel.sendParticles(ParticleTypes.LAVA, x, y, z, 256, 0, 0.2, 0, 3);
                     }
                 }
             }
-            int attacker_Blood_boil_Brand = TagChange.getOrCreateComponent(attacker,"Blood-boil Brand",0);
+            int attacker_Blood_boil_Brand = TagChange.getOrCreateComponent(attacker, "Blood-boil Brand", 0);
             if (attacker_Blood_boil_Brand > 0) {
-                TagChange.saveComponent(attacker,"Blood-boil Brand", ++attacker_Blood_boil_Brand);
-                if (attacker_Blood_boil_Brand >= 3){
-                    TagChange.saveComponent(attacker,"Blood-boil Brand",0);
+                TagChange.saveComponent(attacker, "Blood-boil Brand", ++attacker_Blood_boil_Brand);
+                if (attacker_Blood_boil_Brand >= 3) {
+                    TagChange.saveComponent(attacker, "Blood-boil Brand", 0);
                     float k = event.getNewDamage() / event.getOriginalDamage();
                     if (k < 1F)
                         k = 1F;
                     if (hasCurios(target, ModItems.INFERNO_EMERALD.get())) {
                         k += 0.5F;
                     }
-                    attacker.setHealth(attacker.getHealth() - 0.5F * k * (attacker.getMaxHealth()-attacker.getHealth()));
-                    attacker.hurt(attacker.damageSources().mobAttack(target),0);
+                    attacker.setHealth(attacker.getHealth() - 0.5F * k * (attacker.getMaxHealth() - attacker.getHealth()));
+                    attacker.hurt(attacker.damageSources().mobAttack(target), 0);
                     MobEffectInstance[] effects = new MobEffectInstance[]{
                             new MobEffectInstance(MobEffects.WEAKNESS, 80, 7, false, true),
                             new MobEffectInstance(MobEffects.BLINDNESS, 80, 4, false, true),
                     };
-                    MobEffectALL.execute(attacker.getCommandSenderWorld(),effects,attacker);
+                    MobEffectALL.execute(attacker.getCommandSenderWorld(), effects, attacker);
                     if (level instanceof ServerLevel serverLevel && !serverLevel.isClientSide()) {
                         double x = attacker.getX();
                         double y = attacker.getY();
                         double z = attacker.getZ();
-                        serverLevel.sendParticles(ParticleTypes.LAVA, x, y, z, 256 ,0,0.2,0,3);
+                        serverLevel.sendParticles(ParticleTypes.LAVA, x, y, z, 256, 0, 0.2, 0, 3);
                     }
                 }
             }
@@ -140,7 +140,7 @@ public class AttackListening {
     }
 
     @SubscribeEvent
-    public void ThrownInfernoEmeraldTridentAttack(LivingDamageEvent.Post event){
+    public void ThrownInfernoEmeraldTridentAttack(LivingDamageEvent.Post event) {
         LivingEntity target = event.getEntity();
         Level level = target.getCommandSenderWorld();
         if (level.isClientSide()) {
@@ -152,7 +152,7 @@ public class AttackListening {
                 Entity attacker = source.getEntity();
                 if (trident.special_skill) {
                     if (level instanceof ServerLevel serverLevel) {
-                        AABB aabb = new AABB(target.getX() - 5,target.getY() - 1, target.getZ() - 5,target.getX() + 5,target.getY() + 1,target.getZ() + 5);
+                        AABB aabb = new AABB(target.getX() - 5, target.getY() - 1, target.getZ() - 5, target.getX() + 5, target.getY() + 1, target.getZ() + 5);
                         serverLevel.getEntitiesOfClass(LivingEntity.class, aabb).forEach(entity -> {
                             if (entity.is(target) || (attacker != null && entity.is(attacker))) {
                                 return;
@@ -165,7 +165,7 @@ public class AttackListening {
                             entity.lavaHurt();
                         });
                         // region 特效
-                        Vec3 offset = new Vec3(1,0,0);
+                        Vec3 offset = new Vec3(1, 0, 0);
                         SimpleUse.Effect.round_plane(
                                 serverLevel,
                                 ParticleTypes.FLAME,
@@ -215,7 +215,7 @@ public class AttackListening {
                                         if (block.isEmpty(block.defaultBlockState())) {
                                             return;
                                         }
-                                        infernoChange(X,Y,Z,pos,serverLevel);
+                                        infernoChange(X, Y, Z, pos, serverLevel);
                                     }
                                 });
                         // endregion
@@ -228,11 +228,11 @@ public class AttackListening {
                     }
                     // region 特效
                     if (level instanceof ServerLevel serverLevel) {
-                        Vec3 offset = new Vec3(0,-1,0);
+                        Vec3 offset = new Vec3(0, -1, 0);
                         SimpleUse.Effect.round_plane(
                                 serverLevel,
                                 ParticleTypes.FLAME,
-                                target.position().add(0,2,0),
+                                target.position().add(0, 2, 0),
                                 0.75,
                                 60,
                                 offset,
@@ -320,7 +320,7 @@ public class AttackListening {
                 if (level instanceof ServerLevel serverLevel) {
                     for (ItemStack itemStack : armor) {
                         if (itemStack.getItem() instanceof VoidEmeraldArmorItem) {
-                            itemStack.hurtAndBreak(van/2, serverLevel, null, item -> {
+                            itemStack.hurtAndBreak(van / 2, serverLevel, null, item -> {
                             });
                         }
                     }
@@ -330,7 +330,7 @@ public class AttackListening {
     }
 
     @SubscribeEvent
-    public void GenesisEmeraldSwordAttack(LivingDamageEvent.Pre event){
+    public void GenesisEmeraldSwordAttack(LivingDamageEvent.Pre event) {
         LivingEntity target = event.getEntity();
         Level level = target.getCommandSenderWorld();
         if (level.isClientSide()) {
@@ -349,7 +349,7 @@ public class AttackListening {
     }
 
     @SubscribeEvent
-    public void OblivionEmeraldSwordAttack(LivingDamageEvent.Pre event){
+    public void OblivionEmeraldSwordAttack(LivingDamageEvent.Pre event) {
         LivingEntity target = event.getEntity();
         Level level = target.getCommandSenderWorld();
         if (level.isClientSide()) {
@@ -364,17 +364,19 @@ public class AttackListening {
                     target.setInvisible(true);
                     target.setInvulnerable(false);
                     target.hurt(target.damageSources().generic(), Float.MAX_VALUE);
-                    target.setHealth(0);
+                    if (!(target instanceof Player))
+                        target.setHealth(0);
                     target.hurt(target.damageSources().generic(), Float.MAX_VALUE);
-                    target.die(target.damageSources().genericKill());
+                    if (!(target instanceof Player))
+                        target.die(target.damageSources().genericKill());
                     if (target.getHealth() > 0f)
                         target.hurt(new DamageSource(target.getCommandSenderWorld().holderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.parse("emeraldcraft:emerald_radiation")))), Float.MAX_VALUE);
-                    if (!(TagChange.getOrCreateComponent(target,"ShouldBeKilled",false) && target instanceof Player)) {
-                        TagChange.saveComponent(target,"ShouldBeKilled",true);
+                    if (!(TagChange.getOrCreateComponent(target, "ShouldBeKilled", false) || target instanceof Player)) {
+                        TagChange.saveComponent(target, "ShouldBeKilled", true);
                     }
                 } else {
                     event.setNewDamage(event.getNewDamage() * 3.5f);
-                    if (hasCurios(attacker,ModItems.OBLIVION_EMERALD.get())) {
+                    if (hasCurios(attacker, ModItems.OBLIVION_EMERALD.get())) {
                         event.setNewDamage(event.getNewDamage() * 1.5f);
                     }
                 }
@@ -383,7 +385,7 @@ public class AttackListening {
     }
 
     @SubscribeEvent
-    public void OblivionEmeraldToolAttack(LivingDamageEvent.Pre event){
+    public void OblivionEmeraldToolAttack(LivingDamageEvent.Pre event) {
         Level level = event.getEntity().getCommandSenderWorld();
         if (level.isClientSide()) {
             return;
@@ -392,7 +394,7 @@ public class AttackListening {
             ItemStack weapon = attacker.getMainHandItem();
             if (weapon.is(ModItems.OBLIVION_EMERALD_AXE) || weapon.is(ModItems.OBLIVION_EMERALD_PICKAXE) || weapon.is(ModItems.OBLIVION_EMERALD_SHOVEL)) {
                 event.setNewDamage(event.getNewDamage() * 1.75f);
-                if (hasCurios(attacker,ModItems.OBLIVION_EMERALD.get())) {
+                if (hasCurios(attacker, ModItems.OBLIVION_EMERALD.get())) {
                     event.setNewDamage(event.getNewDamage() * 1.5f);
                 }
             }
@@ -413,7 +415,8 @@ public class AttackListening {
                 target.setHealth(1);
                 var stack = target.getMainHandItem();
                 if (!stack.is(ModItems.CONFLICT_EMERALD)) stack = target.getOffhandItem();
-                if (!stack.is(ModItems.CONFLICT_EMERALD)) stack = SimpleUse.CuriosAPI.getCuriosForOne(target, ModItems.CONFLICT_EMERALD.get());
+                if (!stack.is(ModItems.CONFLICT_EMERALD))
+                    stack = SimpleUse.CuriosAPI.getCuriosForOne(target, ModItems.CONFLICT_EMERALD.get());
                 stack.shrink(1);
                 target.removeEffectsCuredBy(net.neoforged.neoforge.common.EffectCures.PROTECTED_BY_TOTEM);
                 target.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 1400, 3));
@@ -421,9 +424,17 @@ public class AttackListening {
                 target.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 800, 6));
                 target.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 800, 0));
                 Minecraft.getInstance().gameRenderer.displayItemActivation(stack);
-                level.playSound(null, target.blockPosition(),SoundEvents.TOTEM_USE, target.getSoundSource(), 1.0F, 1.0F);
+                level.playSound(null, target.blockPosition(), SoundEvents.TOTEM_USE, target.getSoundSource(), 1.0F, 1.0F);
                 Minecraft.getInstance().particleEngine.createTrackingEmitter(target, ParticleTypes.TOTEM_OF_UNDYING, 30);
             }
+        }
+    }
+
+    @SubscribeEvent
+    public void CancelAttack(LivingIncomingDamageEvent event) {
+        LivingEntity target = event.getEntity();
+        if (target instanceof Player) {
+            TagChange.saveComponent(target, "ShouldBeKilled", false);
         }
     }
 }

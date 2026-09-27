@@ -1,4 +1,4 @@
-package com.zhouzhi.emeraldcraft.init.client.renderer;
+package com.zhouzhi.emeraldcraft.client.renderer;
 
 import com.zhouzhi.emeraldcraft.EmeraldCraft;
 import com.zhouzhi.emeraldcraft.entity.EmeraldGuardianEntity;

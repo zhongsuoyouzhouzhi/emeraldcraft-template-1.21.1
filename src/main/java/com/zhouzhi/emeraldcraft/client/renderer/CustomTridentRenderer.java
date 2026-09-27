@@ -1,4 +1,4 @@
-package com.zhouzhi.emeraldcraft.init.client.renderer;
+package com.zhouzhi.emeraldcraft.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;

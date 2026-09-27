@@ -221,12 +221,14 @@ public class Use {
         float damage = Float.MAX_VALUE;
         if (entity instanceof LivingEntity livingEntity) {
             livingEntity.hurt(livingEntity.damageSources().mobAttack(source), damage);
-            livingEntity.setHealth(0);
+            if (!(livingEntity instanceof Player))
+                livingEntity.setHealth(0);
             livingEntity.hurt(livingEntity.damageSources().mobAttack(source), damage);
-            livingEntity.die(livingEntity.damageSources().mobAttack(source));
+            if (!(livingEntity instanceof Player))
+                livingEntity.die(livingEntity.damageSources().mobAttack(source));
             if (livingEntity.getHealth() > 0f)
                 livingEntity.hurt(new DamageSource(entity.getCommandSenderWorld().holderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.parse("emeraldcraft:emerald_radiation")))), damage);
-            if (!(TagChange.getOrCreateComponent(livingEntity, "ShouldBeKilled", false) && livingEntity instanceof Player)) {
+            if (!(TagChange.getOrCreateComponent(livingEntity, "ShouldBeKilled", false) || livingEntity instanceof Player)) {
                 TagChange.saveComponent(livingEntity, "ShouldBeKilled", true);
             }
         } else entity.kill();
@@ -378,6 +380,7 @@ public class Use {
         List<LivingEntity> candidates = level.getEntitiesOfClass(LivingEntity.class, area);
         candidates.remove(player);
         for (LivingEntity target : candidates) {
+            if (target.equals(player)) continue;
             Vec3 targetPos = target.position().add(0, target.getBbHeight() * 0.5, 0);
             Vec3 toTarget = targetPos.subtract(eyePos);
             double distance = toTarget.length();
@@ -453,13 +456,7 @@ public class Use {
             }
         }
 
-        boolean empty = targets.isEmpty();
-
-        if (empty) { //啊冷却这里是
-            player.getCooldowns().addCooldown(ModItems.INFERNO_EMERALD_SWORD.asItem(), 100);
-        }
-
-        return !empty;
+        return !targets.isEmpty();
     }
 
     public static void OblivionEmeraldToolDestroySingleBlock(ServerLevel level, BlockPos pos, BlockState state, ItemStack stack, ServerPlayer player) {

@@ -33,10 +33,14 @@ public class BlockInteractionCategoryJei implements IRecipeCategory<BlockInterac
         return Component.translatable("jei.category.emeraldcraft.block_interaction");
     }
 
-    @SuppressWarnings("deprecation")
     @Override
-    public IDrawable getBackground() {
-        return background;
+    public int getWidth() {
+        return background.getWidth();
+    }
+
+    @Override
+    public int getHeight() {
+        return background.getHeight();
     }
 
     @Override
@@ -62,9 +66,9 @@ public class BlockInteractionCategoryJei implements IRecipeCategory<BlockInterac
         guiGraphics.drawString(
                 Minecraft.getInstance().font,
                 "→",
-                45, 15,
+                45, 20,
                 0xFFFFFFFF,
-                false
+                true
         );
     }
 }

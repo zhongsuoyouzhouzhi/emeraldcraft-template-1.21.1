@@ -25,17 +25,17 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import static com.zhouzhi.emeraldcraft.procedures.compress.TagChange.getOrCreateComponent;
 
 public class EnchantmentEffect {
-    private boolean isLavaEmerald(ItemStack itemstack){
+    private boolean isLavaEmerald(ItemStack itemstack) {
         return itemstack.is(ModItems.LAVA_EMERALD) ||
                 itemstack.is(ModTags.LAVA_EMERALD_TOOLS);
     }
 
-    private boolean isLavaEmeraldT2(ItemStack itemstack){
+    private boolean isLavaEmeraldT2(ItemStack itemstack) {
         return itemstack.is(ModItems.LAVA_EMERALD_T2) ||
                 itemstack.is(ModTags.LAVA_EMERALD_T2_TOOLS);
     }
 
-    private boolean isInfernoEmerald(ItemStack itemstack){
+    private boolean isInfernoEmerald(ItemStack itemstack) {
         return itemstack.is(ModItems.INFERNO_EMERALD) ||
                 itemstack.is(ModTags.INFERNO_EMERALD_TOOLS);
     }
@@ -53,8 +53,8 @@ public class EnchantmentEffect {
             RegistryAccess registryAccess = level.registryAccess();
 
             float newDamage = event.getOriginalDamage();
-            
-            
+
+
             //Heavy
             {
                 Holder<Enchantment> EnchantmentHolder = registryAccess
@@ -62,7 +62,7 @@ public class EnchantmentEffect {
                         .getOrThrow(ModEnchantments.HEAVY);
 
                 int enchantmentLevel = weapon.getEnchantmentLevel(EnchantmentHolder);
-                
+
                 if (isLavaEmerald(weapon)) {
                     enchantmentLevel += 3;
                 } else if (isLavaEmeraldT2(weapon)) {
@@ -87,7 +87,7 @@ public class EnchantmentEffect {
                     attacker.resetFallDistance();
                 }
             }
-            
+
             //Lighting
             {
                 Holder<Enchantment> EnchantmentHolder = registryAccess
@@ -117,8 +117,8 @@ public class EnchantmentEffect {
                     event.setNewDamage(newDamage);
                     if (level instanceof ServerLevel serverLevel) {
                         Vec3 vec3 = SimpleUse.getPointAtDistance(
-                                target.getX(),target.getY() + 0.25,target.getZ(),
-                                attacker.getX(),attacker.getY(),attacker.getZ(),
+                                target.getX(), target.getY() + 0.25, target.getZ(),
+                                attacker.getX(), attacker.getY(), attacker.getZ(),
                                 0.2
                         );
 
@@ -175,7 +175,7 @@ public class EnchantmentEffect {
     }
 
     @SubscribeEvent
-    public void right_clickOn(PlayerInteractEvent.RightClickItem event){
+    public void right_clickOn(PlayerInteractEvent.RightClickItem event) {
         Player player = event.getEntity();
         Level level = player.getCommandSenderWorld();
         if (level.isClientSide()) {
@@ -184,7 +184,7 @@ public class EnchantmentEffect {
         ItemStack weapon = player.getMainHandItem();
 
         RegistryAccess registryAccess = level.registryAccess();
-        
+
         //Lighting
         {
             Holder<Enchantment> EnchantmentHolder = registryAccess
@@ -192,7 +192,7 @@ public class EnchantmentEffect {
                     .getOrThrow(ModEnchantments.LIGHTING);
 
             int enchantmentLevel = weapon.getEnchantmentLevel(EnchantmentHolder);
-            
+
             if (isLavaEmerald(weapon)) {
                 enchantmentLevel += 2;
             } else if (isLavaEmeraldT2(weapon)) {
@@ -200,7 +200,7 @@ public class EnchantmentEffect {
             } else if (isInfernoEmerald(weapon)) {
                 enchantmentLevel += 8;
             }
-            
+
             if (enchantmentLevel > 0) {
                 float Brightness = level.getBrightness(
                         LightLayer.BLOCK,
@@ -210,7 +210,7 @@ public class EnchantmentEffect {
                     double damage = enchantmentLevel == 1 ? 0.0075 : 0.0025;
                     damage *= weapon.getMaxDamage();
                     if (level instanceof ServerLevel _level)
-                        weapon.hurtAndBreak(damage < 1 ? 1 : (int) damage , _level, player,a -> {
+                        weapon.hurtAndBreak(damage < 1 ? 1 : (int) damage, _level, player, a -> {
                         });
                     level.setBlockAndUpdate(player.blockPosition(), Blocks.TORCH.defaultBlockState());
                 }
@@ -251,10 +251,12 @@ public class EnchantmentEffect {
             }
 
             if (enchantmentLevel > 0 && event.getDamageSource().getEntity() instanceof LivingEntity entity) {
+                if (entity.equals(target)) return;
                 entity.hurt(event.getDamageSource(), enchantmentLevel * 0.25f * event.getOriginalBlockedDamage());
                 event.setShieldDamage((1 - enchantmentLevel * 0.25f) * event.getOriginalBlockedDamage());
                 if (level instanceof ServerLevel serverLevel)
-                    weapon.hurtAndBreak(enchantmentLevel < 4 ? 2 : 1, serverLevel, target, a -> {});
+                    weapon.hurtAndBreak(enchantmentLevel < 4 ? 2 : 1, serverLevel, target, a -> {
+                    });
             }
         }
     }

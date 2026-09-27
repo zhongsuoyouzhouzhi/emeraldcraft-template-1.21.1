@@ -130,15 +130,15 @@ public class EmeraldcraftCuriosIntegration {
                             living.addEffect(new MobEffectInstance(ModMobEffects.VOID, 10, 8, false, false));
                             if (living.isInWaterRainOrBubble()) {
                                 Use.subDamageValue(stack, 1);
-                                var item = living.getMainHandItem();
-                                if (item.is(ModTags.OBLIVION_EMERALD_TOOLS) && item.isDamaged()) {
-                                    Use.subDamageValue(item, 5);
-                                }
-                                item = living.getOffhandItem();
-                                if (item.is(ModTags.OBLIVION_EMERALD_TOOLS) && item.isDamaged()) {
-                                    Use.subDamageValue(item, 5);
-                                }
+                                checkAndDamageTool(living.getMainHandItem());
+                                checkAndDamageTool(living.getOffhandItem());
                             }
+                        }
+                    }
+
+                    private void checkAndDamageTool(ItemStack item) {
+                        if (item.is(ModTags.OBLIVION_EMERALD_TOOLS) && item.isDamaged()) {
+                            Use.subDamageValue(item, 5);
                         }
                     }
 

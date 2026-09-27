@@ -4,9 +4,9 @@
   "spawners": [
     {
       "type": "emeraldcraft:emerald_guardian",
-      "weight": 8,
-      "minCount": 4,
-      "maxCount": 8
+      "weight": 2,
+      "minCount": 1,
+      "maxCount": 3
     }
   ]
 }

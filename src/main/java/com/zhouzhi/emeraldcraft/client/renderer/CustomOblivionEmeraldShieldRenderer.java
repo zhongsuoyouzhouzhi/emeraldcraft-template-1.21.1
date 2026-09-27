@@ -1,4 +1,4 @@
-package com.zhouzhi.emeraldcraft.init.client.renderer;
+package com.zhouzhi.emeraldcraft.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -18,13 +18,13 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
-public class CustomVoidEmeraldShieldRenderer extends BlockEntityWithoutLevelRenderer {
+public class CustomOblivionEmeraldShieldRenderer extends BlockEntityWithoutLevelRenderer {
     private static final Minecraft mc = Minecraft.getInstance();
     private final ShieldModel shieldModel;
     private static final ResourceLocation SHIELD_TEXTURE =
-            ResourceLocation.fromNamespaceAndPath("emeraldcraft", "textures/entity/void_emerald_shield.png");
+            ResourceLocation.fromNamespaceAndPath("emeraldcraft", "textures/entity/oblivion_emerald_shield.png");
 
-    public CustomVoidEmeraldShieldRenderer() {
+    public CustomOblivionEmeraldShieldRenderer() {
         super(mc.getBlockEntityRenderDispatcher(), mc.getEntityModels());
         this.shieldModel = new ShieldModel(mc.getEntityModels().bakeLayer(ModelLayers.SHIELD));
     }
@@ -39,7 +39,7 @@ public class CustomVoidEmeraldShieldRenderer extends BlockEntityWithoutLevelRend
         boolean blocking = false;
         var player = mc.player;
         if (player != null) {
-            blocking = Use.Render.isBlocking(player, stack,ModItems.VOID_EMERALD_SHIELD);
+            blocking = Use.Render.isBlocking(player, stack, ModItems.OBLIVION_EMERALD_SHIELD);
         }
 
         if (blocking) {

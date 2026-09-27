@@ -14,20 +14,20 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 @EventBusSubscriber
 public class ModTabs {
-	public static final DeferredRegister<CreativeModeTab> REGISTRY = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, EmeraldCraft.MOD_ID);
-	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EMERALDCRAFT = REGISTRY.register("emeraldcraft",
-			() -> CreativeModeTab.builder().title(Component.translatable("item_group.emeraldcraft.emeraldcraft")).icon(() -> new ItemStack(ModItems.REFINED_EMERALD_T_3.get())).displayItems((parameters, tabData) -> {
-				tabData.accept(ModItems.REFINED_EMERALD.get());
-				tabData.accept(ModBlocks.REFINED_EMERALD_BLOCK.get().asItem());
-				tabData.accept(ModItems.EMERALD_SWORD.get());
-				tabData.accept(ModItems.EMERALD_AXE.get());
-				tabData.accept(ModItems.EMERALD_PICKAXE.get());
-				tabData.accept(ModItems.EMERALD_SHOVEL.get());
-				tabData.accept(ModItems.EMERALD_HOE.get());
-				tabData.accept(ModItems.EMERALD_ARMOR_HELMET.get());
-				tabData.accept(ModItems.EMERALD_ARMOR_CHESTPLATE.get());
-				tabData.accept(ModItems.EMERALD_ARMOR_LEGGINGS.get());
-				tabData.accept(ModItems.EMERALD_ARMOR_BOOTS.get());
+    public static final DeferredRegister<CreativeModeTab> REGISTRY = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, EmeraldCraft.MOD_ID);
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EMERALDCRAFT = REGISTRY.register("emeraldcraft",
+            () -> CreativeModeTab.builder().title(Component.translatable("item_group.emeraldcraft.emeraldcraft")).icon(() -> new ItemStack(ModItems.REFINED_EMERALD_T_3.get())).displayItems((parameters, tabData) -> {
+                tabData.accept(ModItems.REFINED_EMERALD.get());
+                tabData.accept(ModBlocks.REFINED_EMERALD_BLOCK.get().asItem());
+                tabData.accept(ModItems.EMERALD_SWORD.get());
+                tabData.accept(ModItems.EMERALD_AXE.get());
+                tabData.accept(ModItems.EMERALD_PICKAXE.get());
+                tabData.accept(ModItems.EMERALD_SHOVEL.get());
+                tabData.accept(ModItems.EMERALD_HOE.get());
+                tabData.accept(ModItems.EMERALD_ARMOR_HELMET.get());
+                tabData.accept(ModItems.EMERALD_ARMOR_CHESTPLATE.get());
+                tabData.accept(ModItems.EMERALD_ARMOR_LEGGINGS.get());
+                tabData.accept(ModItems.EMERALD_ARMOR_BOOTS.get());
                 tabData.accept(ModItems.REFINED_EMERALD_T_2.get());
                 tabData.accept(ModBlocks.REFINED_EMERALD_BLOCK_2.get().asItem());
                 tabData.accept(ModItems.EMERALD_SWORD_T_2.get());
@@ -92,6 +92,7 @@ public class ModTabs {
                 tabData.accept(ModItems.GENESIS_EMERALD_PICKAXE.get());
                 tabData.accept(ModItems.GENESIS_EMERALD_SHOVEL.get());
                 tabData.accept(ModItems.GENESIS_EMERALD_HOE.get());
+                tabData.accept(ModItems.GENESIS_EMERALD_BOW.get());
                 tabData.accept(ModItems.INFERNO_EMERALD.get());
                 tabData.accept(ModItems.INFERNO_EMERALD_SWORD.get());
                 tabData.accept(ModItems.INFERNO_EMERALD_AXE.get());
@@ -108,15 +109,15 @@ public class ModTabs {
                 tabData.accept(ModItems.OBLIVION_EMERALD_SHIELD.get());
                 tabData.accept(ModItems.CONFLICT_FRAGMENT.get());
                 tabData.accept(ModItems.CONFLICT_EMERALD.get());
-			}).withSearchBar().build());
+            }).withSearchBar().build());
 
-	@SubscribeEvent
-	public static void buildTabContentsVanilla(BuildCreativeModeTabContentsEvent tabData) {
-		if (tabData.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
-			tabData.accept(ModItems.EMERALD_AXE.get());
-			tabData.accept(ModItems.EMERALD_PICKAXE.get());
-			tabData.accept(ModItems.EMERALD_SHOVEL.get());
-			tabData.accept(ModItems.EMERALD_HOE.get());
+    @SubscribeEvent
+    public static void buildTabContentsVanilla(BuildCreativeModeTabContentsEvent tabData) {
+        if (tabData.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            tabData.accept(ModItems.EMERALD_AXE.get());
+            tabData.accept(ModItems.EMERALD_PICKAXE.get());
+            tabData.accept(ModItems.EMERALD_SHOVEL.get());
+            tabData.accept(ModItems.EMERALD_HOE.get());
             tabData.accept(ModItems.EMERALD_AXE_T_2.get());
             tabData.accept(ModItems.EMERALD_PICKAXE_T_2.get());
             tabData.accept(ModItems.EMERALD_SHOVEL_T_2.get());
@@ -155,9 +156,9 @@ public class ModTabs {
             tabData.accept(ModItems.OBLIVION_EMERALD_PICKAXE.get());
             tabData.accept(ModItems.OBLIVION_EMERALD_SHOVEL.get());
             tabData.accept(ModItems.OBLIVION_EMERALD_HOE.get());
-		} else if (tabData.getTabKey() == CreativeModeTabs.COMBAT) {
+        } else if (tabData.getTabKey() == CreativeModeTabs.COMBAT) {
             tabData.accept(ModItems.IRON_SWORD_INLAID_WITH_REFINED_EMERALD.get());
-			tabData.accept(ModItems.EMERALD_SWORD.get());
+            tabData.accept(ModItems.EMERALD_SWORD.get());
             tabData.accept(ModItems.IRON_SWORD_INLAID_WITH_REFINED_EMERALD_T2.get());
             tabData.accept(ModItems.EMERALD_SWORD_T_2.get());
             tabData.accept(ModItems.EMERALD_SWORD_T_3.get());
@@ -179,6 +180,7 @@ public class ModTabs {
             tabData.accept(ModItems.GENESIS_EMERALD_AXE.get());
             tabData.accept(ModItems.INFERNO_EMERALD_AXE.get());
             tabData.accept(ModItems.OBLIVION_EMERALD_AXE.get());
+            tabData.accept(ModItems.GENESIS_EMERALD_BOW.get());
             tabData.accept(ModItems.INFERNO_EMERALD_TRIDENT.get());
             tabData.accept(ModItems.VOID_EMERALD_SHIELD.get());
             tabData.accept(ModItems.OBLIVION_EMERALD_SHIELD.get());
@@ -198,7 +200,7 @@ public class ModTabs {
             tabData.accept(ModItems.VOID_EMERALD_ARMOR_CHESTPLATE.get());
             tabData.accept(ModItems.VOID_EMERALD_ARMOR_LEGGINGS.get());
             tabData.accept(ModItems.VOID_EMERALD_ARMOR_BOOTS.get());
-		} else if (tabData.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+        } else if (tabData.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             tabData.accept(ModItems.REFINED_EMERALD.get());
             tabData.accept(ModItems.REFINED_EMERALD_T_2.get());
             tabData.accept(ModItems.REFINED_EMERALD_T_3.get());
@@ -210,7 +212,7 @@ public class ModTabs {
             tabData.accept(ModItems.INFERNO_EMERALD.get());
             tabData.accept(ModItems.OBLIVION_EMERALD.get());
             tabData.accept(ModItems.CONFLICT_EMERALD.get());
-		} else if (tabData.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+        } else if (tabData.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             tabData.accept(ModItems.EMERALD_GUARDIAN_SPAWN_EGG.get());
         }
     }

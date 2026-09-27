@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
@@ -355,6 +356,7 @@ public class SimpleUse {
         }
         return count;
     }
+
     /*
     public int LavaArmorNumber(LivingEntity entity) {
         EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
@@ -375,7 +377,8 @@ public class SimpleUse {
     }
     */
     public static final class Random_static {
-        private Random_static() {} // 禁止实例化，预防发神经
+        private Random_static() {
+        } // 禁止实例化，预防发神经
 
         public static int nextInt(int bound) {
             return ThreadLocalRandom.current().nextInt(bound);
@@ -390,21 +393,23 @@ public class SimpleUse {
         }
 
         public static boolean nextPercent(int percent) {
-            return ThreadLocalRandom.current().nextInt(0,100) < percent;
+            return ThreadLocalRandom.current().nextInt(0, 100) < percent;
         }
     }
 
     public static final class Effect {
-        private Effect() {} // 同上，防蠢
+        private Effect() {
+        } // 同上，防蠢
+
         /**
-         * @param level 该粒子所在level
-         * @param type 粒子类型
-         * @param center 中心位置
-         * @param radius 半径
+         * @param level         该粒子所在level
+         * @param type          粒子类型
+         * @param center        中心位置
+         * @param radius        半径
          * @param particleCount 粒子数量
-         * @param offset 偏移位置
-         * @param speed 速度
-         * @param scatter 是否为相对偏移位置
+         * @param offset        偏移位置
+         * @param speed         速度
+         * @param scatter       是否为相对偏移位置
          * @since 1.1.9-beta-9
          */
         public static void round_plane(ServerLevel level, ParticleOptions type, Vec3 center, double radius, int particleCount, Vec3 offset, double speed, boolean scatter) {
@@ -419,7 +424,7 @@ public class SimpleUse {
                 double offset_x = offset.x;
                 double offset_z = offset.z;
                 if (scatter) {
-                    double norm = Math.sqrt(dx*dx + dz*dz);
+                    double norm = Math.sqrt(dx * dx + dz * dz);
                     if (norm > 0) {
                         double ux = dx / norm;
                         double uz = dz / norm;
@@ -437,8 +442,9 @@ public class SimpleUse {
 
         /**
          * 在生物眼前生成矩形线框粒子特效
+         *
          * @param entity 施法者实体（用于获取位置和朝向）
-         * @param type 粒子类型
+         * @param type   粒子类型
          * @param width  宽度
          * @param height 高度
          * @param depth  深度
@@ -493,15 +499,16 @@ public class SimpleUse {
         }
     }
 
-    public static boolean isCurrentTool(ItemStack itemstack, BlockState state) {
-        if (itemstack.is(ItemTags.AXES) && state.is(BlockTags.MINEABLE_WITH_AXE)) return true;
-        else if (itemstack.is(ItemTags.PICKAXES) && state.is(BlockTags.MINEABLE_WITH_PICKAXE)) return true;
-        else if (itemstack.is(ItemTags.SHOVELS) && state.is(BlockTags.MINEABLE_WITH_SHOVEL)) return true;
-        else return itemstack.is(ItemTags.HOES) && state.is(BlockTags.MINEABLE_WITH_HOE);
+    public static boolean isCurrentTool(@NotNull ItemStack itemstack, @NotNull BlockState state) {
+        return (itemstack.is(ItemTags.AXES) && state.is(BlockTags.MINEABLE_WITH_AXE))
+                || (itemstack.is(ItemTags.PICKAXES) && state.is(BlockTags.MINEABLE_WITH_PICKAXE))
+                || (itemstack.is(ItemTags.SHOVELS) && state.is(BlockTags.MINEABLE_WITH_SHOVEL))
+                || (itemstack.is(ItemTags.HOES) && state.is(BlockTags.MINEABLE_WITH_HOE));
     }
 
+
     public static class CuriosAPI {
-        public static void getCurios(LivingEntity livingEntity, Item CuriosItem, Function.Function_Operation<ItemStack,LivingEntity> itemStackLivingEntityFunctionOpreation) {
+        public static void getCurios(LivingEntity livingEntity, Item CuriosItem, Function.Function_Operation<ItemStack, LivingEntity> itemStackLivingEntityFunctionOpreation) {
             CuriosApi.getCuriosInventory(livingEntity).ifPresent(inventory -> inventory.findCurios(stack ->
                     stack.is(CuriosItem)
             ).forEach(stack -> itemStackLivingEntityFunctionOpreation.run(stack.stack(), livingEntity)));

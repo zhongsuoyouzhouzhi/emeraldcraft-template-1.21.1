@@ -150,6 +150,7 @@ public class SpecialSkillPressed {
                         if (!SimpleUse.GameTypeGetter.isCreativeOrSpectator(player) && level instanceof ServerLevel serverLevel) {
                             itemstack.hurtAndBreak(75, serverLevel, player, ignore -> {
                             });
+                            player.getCooldowns().addCooldown(ModItems.INFERNO_EMERALD_SWORD.asItem(), 100);
                         }
                     }
                 }
