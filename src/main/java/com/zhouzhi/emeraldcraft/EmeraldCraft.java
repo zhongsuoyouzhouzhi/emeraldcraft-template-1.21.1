@@ -1,10 +1,7 @@
 package com.zhouzhi.emeraldcraft;
 
 import com.zhouzhi.emeraldcraft.init.*;
-import com.zhouzhi.emeraldcraft.listening.AttackListening;
-import com.zhouzhi.emeraldcraft.listening.MiningListening;
-import com.zhouzhi.emeraldcraft.listening.ShieldBlockListening;
-import com.zhouzhi.emeraldcraft.listening.TickListening;
+import com.zhouzhi.emeraldcraft.listening.*;
 import com.zhouzhi.emeraldcraft.procedures.enchantment.EnchantmentEffect;
 import net.kyrptonaught.customportalapi.api.CustomPortalBuilder;
 import net.minecraft.core.HolderLookup;
@@ -55,6 +52,7 @@ public class EmeraldCraft {
         NeoForge.EVENT_BUS.register(new AttackListening());
         NeoForge.EVENT_BUS.register(new MiningListening());
         NeoForge.EVENT_BUS.register(new TickListening());
+        NeoForge.EVENT_BUS.register(new TargetListening());
         modEventBus.addListener(this::registerPortal);
         modEventBus.addListener(this::registerNetworking);
         modEventBus.addListener(this::onGatherData);
@@ -63,7 +61,8 @@ public class EmeraldCraft {
     private static boolean networkingRegistered = false;
     private static final Map<CustomPacketPayload.Type<?>, NetworkMessage<?>> MESSAGES = new HashMap<>();
 
-    private record NetworkMessage<T extends CustomPacketPayload>(StreamCodec<? extends FriendlyByteBuf, T> reader, IPayloadHandler<T> handler) {
+    private record NetworkMessage<T extends CustomPacketPayload>(StreamCodec<? extends FriendlyByteBuf, T> reader,
+                                                                 IPayloadHandler<T> handler) {
     }
 
     public static <T extends CustomPacketPayload> void addNetworkMessage(CustomPacketPayload.Type<T> id, StreamCodec<? extends FriendlyByteBuf, T> reader, IPayloadHandler<T> handler) {

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "emeraldcraft:emerald_upgrade_core"
+  },
+  "base": {
+    "item": "emeraldcraft:emerald_armor_t_3_helmet"
+  },
+  "addition": {
+    "item": "emeraldcraft:genesis_emerald"
+  },
+  "result": {
+    "id": "emeraldcraft:genesis_emerald_helmet"
+  }
+}

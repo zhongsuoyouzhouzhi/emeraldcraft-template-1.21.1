@@ -93,6 +93,10 @@ public class ModTabs {
                 tabData.accept(ModItems.GENESIS_EMERALD_SHOVEL.get());
                 tabData.accept(ModItems.GENESIS_EMERALD_HOE.get());
                 tabData.accept(ModItems.GENESIS_EMERALD_BOW.get());
+                tabData.accept(ModItems.GENESIS_EMERALD_ARMOR_HELMET.get());
+                tabData.accept(ModItems.GENESIS_EMERALD_ARMOR_CHESTPLATE.get());
+                tabData.accept(ModItems.GENESIS_EMERALD_ARMOR_LEGGINGS.get());
+                tabData.accept(ModItems.GENESIS_EMERALD_ARMOR_BOOTS.get());
                 tabData.accept(ModItems.INFERNO_EMERALD.get());
                 tabData.accept(ModItems.INFERNO_EMERALD_SWORD.get());
                 tabData.accept(ModItems.INFERNO_EMERALD_AXE.get());
@@ -200,6 +204,10 @@ public class ModTabs {
             tabData.accept(ModItems.VOID_EMERALD_ARMOR_CHESTPLATE.get());
             tabData.accept(ModItems.VOID_EMERALD_ARMOR_LEGGINGS.get());
             tabData.accept(ModItems.VOID_EMERALD_ARMOR_BOOTS.get());
+            tabData.accept(ModItems.GENESIS_EMERALD_ARMOR_HELMET.get());
+            tabData.accept(ModItems.GENESIS_EMERALD_ARMOR_CHESTPLATE.get());
+            tabData.accept(ModItems.GENESIS_EMERALD_ARMOR_LEGGINGS.get());
+            tabData.accept(ModItems.GENESIS_EMERALD_ARMOR_BOOTS.get());
         } else if (tabData.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             tabData.accept(ModItems.REFINED_EMERALD.get());
             tabData.accept(ModItems.REFINED_EMERALD_T_2.get());

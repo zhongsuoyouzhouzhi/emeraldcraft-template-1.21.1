@@ -27,8 +27,7 @@ public class SpecialSkillPressed {
         if (entity instanceof LivingEntity livingEntity) {
             ItemStack itemstack = livingEntity.getItemBySlot(EquipmentSlot.MAINHAND);
             ItemStack armor = livingEntity.getItemBySlot(EquipmentSlot.HEAD);
-            int van = SimpleUse.VoidArmorNumber(livingEntity);
-            if (van == 4 && livingEntity.isShiftKeyDown()) {
+            if (SimpleUse.VoidArmorNumber(livingEntity) == 4 && livingEntity.isShiftKeyDown()) {
                 boolean tag = TagChange.getOrCreateComponent(armor, "Void", false);
                 TagChange.saveComponent(armor, "Void", !tag);
                 if (entity instanceof Player player) {
@@ -36,6 +35,15 @@ public class SpecialSkillPressed {
                         SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.skill_void_armor").append(Component.translatable("message.emeraldcraft.true")), true);
                     else
                         SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.skill_void_armor").append(Component.translatable("message.emeraldcraft.false")), true);
+                }
+            } else if (SimpleUse.GenesisArmorNumber(livingEntity) == 4 && livingEntity.isShiftKeyDown()) {
+                boolean tag = TagChange.getOrCreateComponent(armor, "PushAway", false);
+                TagChange.saveComponent(armor, "PushAway", !tag);
+                if (entity instanceof Player player) {
+                    if (!tag)
+                        SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.skill_genesis_armor").append(Component.translatable("message.emeraldcraft.true")), true);
+                    else
+                        SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.skill_genesis_armor").append(Component.translatable("message.emeraldcraft.false")), true);
                 }
             } else if (itemstack.is(ModItems.EMERALD_SWORD_T_3.get())) {
                 if (entity instanceof Player _player) {

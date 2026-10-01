@@ -130,11 +130,18 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.VOID_EMERALD_ARMOR_LEGGINGS.get())
                 .add(ModItems.VOID_EMERALD_ARMOR_BOOTS.get());
 
+        this.tag(ModTags.GENESIS_EMERALD_ARMOR)
+                .add(ModItems.GENESIS_EMERALD_ARMOR_HELMET.get())
+                .add(ModItems.GENESIS_EMERALD_ARMOR_CHESTPLATE.get())
+                .add(ModItems.GENESIS_EMERALD_ARMOR_LEGGINGS.get())
+                .add(ModItems.GENESIS_EMERALD_ARMOR_BOOTS.get());
+
         this.tag(ModTags.EMERALD_ARMOR)
                 .addTag(ModTags.REFINED_EMERALD_ARMOR)
                 .addTag(ModTags.REFINED_EMERALD_ARMOR_T2)
                 .addTag(ModTags.REFINED_EMERALD_ARMOR_T3)
-                .addTag(ModTags.VOID_EMERALD_ARMOR);
+                .addTag(ModTags.VOID_EMERALD_ARMOR)
+                .addTag(ModTags.GENESIS_EMERALD_ARMOR);
 
         this.tag(Tags.Items.TOOLS_SHIELD)
                 .add(ModItems.VOID_EMERALD_SHIELD.get())

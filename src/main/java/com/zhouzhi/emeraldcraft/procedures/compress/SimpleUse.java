@@ -358,7 +358,7 @@ public class SimpleUse {
     }
 
     /*
-    public int LavaArmorNumber(LivingEntity entity) {
+    public static int LavaArmorNumber(LivingEntity entity) {
         EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
         Item[] armorItems = {
             ModItems.LAVA_EMERALD_ARMOR_HELMET.asItem(),
@@ -376,6 +376,26 @@ public class SimpleUse {
         return count;
     }
     */
+
+    public static int GenesisArmorNumber(LivingEntity entity) {
+        EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+        Item[] armorItems = {
+                ModItems.GENESIS_EMERALD_ARMOR_HELMET.asItem(),
+                ModItems.GENESIS_EMERALD_ARMOR_CHESTPLATE.asItem(),
+                ModItems.GENESIS_EMERALD_ARMOR_LEGGINGS.asItem(),
+                ModItems.GENESIS_EMERALD_ARMOR_BOOTS.asItem()
+        };
+        int count = 0;
+        for (int i = 0; i < slots.length; i++) {
+            ItemStack stack = entity.getItemBySlot(slots[i]);
+            if (stack.is(armorItems[i])) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+
     public static final class Random_static {
         private Random_static() {
         } // 禁止实例化，预防发神经

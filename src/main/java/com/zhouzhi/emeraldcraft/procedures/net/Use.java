@@ -47,6 +47,95 @@ import java.util.List;
 import static com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse.Effect.round_plane;
 
 public class Use {
+
+    /**
+     * 该方法用于减少物品损耗值。
+     *
+     * @param stack 目标物品
+     * @param value 减少值
+     */
+    public static void subDamageValue(ItemStack stack, int value) {
+        if (stack.getDamageValue() > value) stack.setDamageValue(stack.getDamageValue() - value);
+        else stack.setDamageValue(0);
+    }
+
+    public static class Render {
+        public static boolean isBlocking(@NotNull Player player, ItemStack renderItem, Holder<Item> item) {
+            KeyMapping useKey = Minecraft.getInstance().options.keyUse;
+            if (useKey.isDown()) {
+                ItemStack main = player.getMainHandItem();
+                ItemStack off = player.getOffhandItem();
+                return (main == renderItem && main.is(item) && renderItem == player.getUseItem())
+                        || (off == renderItem && off.is(item) && renderItem == player.getUseItem());
+            }
+            return false;
+        }
+
+        public static void render(ItemDisplayContext context, PoseStack poseStack) {
+            if (context == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND) {
+                poseStack.mulPose(Axis.ZP.rotationDegrees(10F));
+                poseStack.translate(0.1F, -0.25F, -0.05F);
+            } else if (context == ItemDisplayContext.FIRST_PERSON_LEFT_HAND) {
+                poseStack.mulPose(Axis.ZN.rotationDegrees(10F));
+                poseStack.translate(-0.1F, -0.25F, -0.05F);
+            } else if (context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND) {
+                poseStack.mulPose(Axis.ZP.rotationDegrees(30.0F));
+                poseStack.mulPose(Axis.YP.rotationDegrees(60.0F));
+                poseStack.translate(-0.2F, 0.2F, -0.1F);
+                poseStack.scale(1.05F, 1.05F, 1.05F);
+            } else if (context == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND) {
+                poseStack.mulPose(Axis.ZN.rotationDegrees(30.0F));
+                poseStack.mulPose(Axis.YN.rotationDegrees(60.0F));
+                poseStack.translate(0.2F, 0.2F, -0.1F);
+                poseStack.scale(1.05F, 1.05F, 1.05F);
+            }
+        }
+    }
+
+    public static class ChooseEntity {
+        /**
+         * 获取眼前固定矩形范围内的所有生物
+         *
+         * @param source 源实体
+         * @param width  宽度（左右）
+         * @param height 高度（上下）
+         * @param depth  矩度（前后）
+         * @return 范围内的生物列表
+         */
+        public static List<LivingEntity> getEntitiesInRectangle(Entity source, double width, double height, double depth) {
+            Level level = source.level();
+            Vec3 forward = source.getLookAngle();
+            Vec3 worldUp = new Vec3(0, 1, 0);
+            Vec3 right = forward.cross(worldUp);
+            if (right.lengthSqr() < 1e-8) {
+                right = new Vec3(1, 0, 0);
+            } else {
+                right = right.normalize();
+            }
+            Vec3 up = right.cross(forward).normalize();
+            AABB searchBox = source.getBoundingBox().inflate(depth);
+            List<LivingEntity> candidates = level.getEntitiesOfClass(LivingEntity.class, searchBox,
+                    e -> e != source && e.isAlive());
+            List<LivingEntity> result = new ArrayList<>();
+            Vec3 eyePos = source.getEyePosition();
+            for (LivingEntity target : candidates) {
+                Vec3 targetPos = target.position().add(0, target.getBbHeight() * 0.5, 0);
+                Vec3 delta = targetPos.subtract(eyePos);
+                double localZ = delta.dot(forward);
+                double localX = delta.dot(right);
+                double localY = delta.dot(up);
+                if (localZ > 0 && localZ <= depth) {
+                    if (Math.abs(localX) <= width / 2.0) {
+                        if (Math.abs(localY) <= height / 2.0) {
+                            result.add(target);
+                        }
+                    }
+                }
+            }
+            return result;
+        }
+    }
+
     public static void EmeraldSwordHitLivingThings(LivingEntity entity) {
         entity.addEffect(new MobEffectInstance(ModMobEffects.SUPPRESS, 40, 1, false, true));
     }
@@ -510,94 +599,6 @@ public class Use {
                     subDamageValue(a, 100);
                 }
             }
-        }
-    }
-
-    /**
-     * 该方法用于减少物品损耗值。
-     *
-     * @param stack 目标物品
-     * @param value 减少值
-     */
-    public static void subDamageValue(ItemStack stack, int value) {
-        if (stack.getDamageValue() > value) stack.setDamageValue(stack.getDamageValue() - value);
-        else stack.setDamageValue(0);
-    }
-
-    public static class Render {
-        public static boolean isBlocking(@NotNull Player player, ItemStack renderItem, Holder<Item> item) {
-            KeyMapping useKey = Minecraft.getInstance().options.keyUse;
-            if (useKey.isDown()) {
-                ItemStack main = player.getMainHandItem();
-                ItemStack off = player.getOffhandItem();
-                return (main == renderItem && main.is(item) && renderItem == player.getUseItem())
-                        || (off == renderItem && off.is(item) && renderItem == player.getUseItem());
-            }
-            return false;
-        }
-
-        public static void render(ItemDisplayContext context, PoseStack poseStack) {
-            if (context == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND) {
-                poseStack.mulPose(Axis.ZP.rotationDegrees(10F));
-                poseStack.translate(0.1F, -0.25F, -0.05F);
-            } else if (context == ItemDisplayContext.FIRST_PERSON_LEFT_HAND) {
-                poseStack.mulPose(Axis.ZN.rotationDegrees(10F));
-                poseStack.translate(-0.1F, -0.25F, -0.05F);
-            } else if (context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND) {
-                poseStack.mulPose(Axis.ZP.rotationDegrees(30.0F));
-                poseStack.mulPose(Axis.YP.rotationDegrees(60.0F));
-                poseStack.translate(-0.2F, 0.2F, -0.1F);
-                poseStack.scale(1.05F, 1.05F, 1.05F);
-            } else if (context == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND) {
-                poseStack.mulPose(Axis.ZN.rotationDegrees(30.0F));
-                poseStack.mulPose(Axis.YN.rotationDegrees(60.0F));
-                poseStack.translate(0.2F, 0.2F, -0.1F);
-                poseStack.scale(1.05F, 1.05F, 1.05F);
-            }
-        }
-    }
-
-    public static class ChooseEntity {
-        /**
-         * 获取眼前固定矩形范围内的所有生物
-         *
-         * @param source 源实体
-         * @param width  宽度（左右）
-         * @param height 高度（上下）
-         * @param depth  矩度（前后）
-         * @return 范围内的生物列表
-         */
-        public static List<LivingEntity> getEntitiesInRectangle(Entity source, double width, double height, double depth) {
-            Level level = source.level();
-            Vec3 forward = source.getLookAngle();
-            Vec3 worldUp = new Vec3(0, 1, 0);
-            Vec3 right = forward.cross(worldUp);
-            if (right.lengthSqr() < 1e-8) {
-                right = new Vec3(1, 0, 0);
-            } else {
-                right = right.normalize();
-            }
-            Vec3 up = right.cross(forward).normalize();
-            AABB searchBox = source.getBoundingBox().inflate(depth);
-            List<LivingEntity> candidates = level.getEntitiesOfClass(LivingEntity.class, searchBox,
-                    e -> e != source && e.isAlive());
-            List<LivingEntity> result = new ArrayList<>();
-            Vec3 eyePos = source.getEyePosition();
-            for (LivingEntity target : candidates) {
-                Vec3 targetPos = target.position().add(0, target.getBbHeight() * 0.5, 0);
-                Vec3 delta = targetPos.subtract(eyePos);
-                double localZ = delta.dot(forward);
-                double localX = delta.dot(right);
-                double localY = delta.dot(up);
-                if (localZ > 0 && localZ <= depth) {
-                    if (Math.abs(localX) <= width / 2.0) {
-                        if (Math.abs(localY) <= height / 2.0) {
-                            result.add(target);
-                        }
-                    }
-                }
-            }
-            return result;
         }
     }
 }

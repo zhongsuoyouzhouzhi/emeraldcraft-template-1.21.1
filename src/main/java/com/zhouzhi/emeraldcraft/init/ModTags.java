@@ -86,6 +86,11 @@ public class ModTags {
             ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "void_emerald_armor")
     );
 
+    public static final TagKey<Item> GENESIS_EMERALD_ARMOR = TagKey.create(
+            Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "genesis_emerald_armor")
+    );
+
     public static final TagKey<Item> EMERALD_ARMOR = TagKey.create(
             Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "emerald_armor")

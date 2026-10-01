@@ -8,6 +8,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -42,7 +43,7 @@ public class MiningListening {
             ItemStack item = SimpleUse.getSmeltedResult(serverLevel, state.getBlock().asItem().getDefaultInstance());
             if (item.isEmpty()) return;
             if (mainHandItem.is(ModTags.LAVA_EMERALD_TOOLS) || mainHandItem.is(ModTags.LAVA_EMERALD_T2_TOOLS) || mainHandItem.is(ModTags.INFERNO_EMERALD_TOOLS)) {
-                if (!SimpleUse.isCurrentTool(mainHandItem,state)) return;
+                if (!SimpleUse.isCurrentTool(mainHandItem, state)) return;
             } else return;
             event.setCanceled(true);
             level.destroyBlock(event.getPos(), false, entity);
@@ -56,7 +57,7 @@ public class MiningListening {
             serverLevel.addFreshEntity(itemEntity);
             if (mainHandItem.is(ModTags.INFERNO_EMERALD_TOOLS)) {
                 Vec3 center = new Vec3(x, y, z);
-                Vec3 aimCenter = new Vec3(0.2,0.5,0);
+                Vec3 aimCenter = new Vec3(0.2, 0.5, 0);
                 SimpleUse.Effect.round_plane(serverLevel, ParticleTypes.FLAME, center, 0.5, 30, aimCenter, 0.1, true);
             } else {
                 serverLevel.sendParticles(ParticleTypes.LARGE_SMOKE, x, y, z, 24, 0.2, 0.2, 0.2, 0.05);
@@ -91,9 +92,9 @@ public class MiningListening {
                                 block -> SimpleUse.isCurrentTool(mainHandItem, block.defaultBlockState()),
                                 (block, X, Y, Z) -> {
                                     if (SimpleUse.Random_static.nextPercent(40)) {
-                                        infernoChange(X,Y,Z,pos,serverLevel);
+                                        infernoChange(X, Y, Z, pos, serverLevel);
                                         Vec3 center = new Vec3(X + 0.5, Y + 0.5, Z + 0.5);
-                                        Vec3 aimCenter = new Vec3(0.1,0.5,0);
+                                        Vec3 aimCenter = new Vec3(0.1, 0.5, 0);
                                         SimpleUse.Effect.round_plane(serverLevel, ParticleTypes.SMALL_FLAME, center, 0.5, 30, aimCenter, 0.2, true);
                                     }
                                 });
@@ -103,7 +104,7 @@ public class MiningListening {
         }
     }
 
-    public static void infernoChange(int X,int Y,int Z,BlockPos pos,ServerLevel serverLevel) {
+    public static void infernoChange(int X, int Y, int Z, BlockPos pos, ServerLevel serverLevel) {
         if (X == pos.getX() && Y == pos.getY() && Z == pos.getZ()) { //这踏马有病吧换成block.defaultBlockState().equals(state)整个方法就断不了点了我恨你
             return; //我就re个turn也犯毛病是不是 缺心眼儿啊?
         }
@@ -170,7 +171,7 @@ public class MiningListening {
     }
 
     @SubscribeEvent
-    public void GenesisEmeraldToolMining(BlockEvent.BreakEvent event){
+    public void GenesisEmeraldToolMining(BlockEvent.BreakEvent event) {
         Player entity = event.getPlayer();
         if (SimpleUse.GameTypeGetter.isCreativeOrSpectator(entity)) {
             return;
@@ -196,7 +197,7 @@ public class MiningListening {
             };
             if (weapon.is(ModTags.GENESIS_EMERALD_TOOLS)) {
                 if (weapon.is(ItemTags.AXES) && !state.is(BlockTags.MINEABLE_WITH_AXE)) return;
-                 else if (weapon.is(ItemTags.PICKAXES) && !state.is(BlockTags.MINEABLE_WITH_PICKAXE)) return;
+                else if (weapon.is(ItemTags.PICKAXES) && !state.is(BlockTags.MINEABLE_WITH_PICKAXE)) return;
                 else if (weapon.is(ItemTags.SHOVELS) && !state.is(BlockTags.MINEABLE_WITH_SHOVEL)) return;
                 else if (weapon.is(ItemTags.HOES) && !state.is(BlockTags.MINEABLE_WITH_HOE)) return;
             } else return;
@@ -219,6 +220,21 @@ public class MiningListening {
                 ItemEntity itemEntity = new ItemEntity(serverLevel, x, y, z, emeralds[index]);
                 itemEntity.setDefaultPickUpDelay();
                 serverLevel.addFreshEntity(itemEntity);
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public void GenesisEmeraldArmorMining(PlayerEvent.BreakSpeed event) {
+        Player entity = event.getEntity();
+        if (SimpleUse.GameTypeGetter.isCreativeOrSpectator(entity)) return;
+        Level level = entity.getCommandSenderWorld();
+        if (level.isClientSide) return;
+        if (level.dimension().equals(Level.OVERWORLD)) {
+            if (SimpleUse.GenesisArmorNumber(entity) == 4) {
+                event.setNewSpeed(event.getNewSpeed() * 2f);
+            } else if (entity.getItemBySlot(EquipmentSlot.LEGS).is(ModItems.GENESIS_EMERALD_ARMOR_LEGGINGS)) {
+                event.setNewSpeed(event.getNewSpeed() * 1.25f);
             }
         }
     }

@@ -36,7 +36,8 @@ public class EmeraldcraftCuriosIntegration {
                         if (slotContext.entity() instanceof LivingEntity living) {
                             living.addEffect(new MobEffectInstance(ModMobEffects.EMERALD_ATTACH, 40, 39, false, false));
                             living.addEffect(new MobEffectInstance(ModMobEffects.EMERALD_BONUS, 20, 19, false, false));
-                            living.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 40, 0, false, false));
+                            living.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0, false, false));
+                            living.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 600, 0, false, false));
                             if (living instanceof Player player) {
                                 if (player.getFoodData().getFoodLevel() < 20) {
                                     player.getFoodData().setFoodLevel(player.getFoodData().getFoodLevel() + 1);
@@ -94,7 +95,7 @@ public class EmeraldcraftCuriosIntegration {
                                 living.addEffect(new MobEffectInstance(ModMobEffects.EMERALD_ATTACH, 3, 59, false, false));
                                 living.addEffect(new MobEffectInstance(ModMobEffects.EMERALD_BONUS, 3, 49, false, false));
                             }
-                            living.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20, 0));
+                            living.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20, 0, false, false));
                             if (living.tickCount % 40 == 0) {
                                 var item_main = living.getMainHandItem();
                                 var item_off = living.getOffhandItem();

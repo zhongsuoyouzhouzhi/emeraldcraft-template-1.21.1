@@ -99,6 +99,10 @@ public class ModItems {
     public static final DeferredItem<Item> EMERALD_ARMOR_T_3_CHESTPLATE;
     public static final DeferredItem<Item> EMERALD_ARMOR_T_3_LEGGINGS;
     public static final DeferredItem<Item> EMERALD_ARMOR_T_3_BOOTS;
+    public static final DeferredItem<Item> GENESIS_EMERALD_ARMOR_HELMET;
+    public static final DeferredItem<Item> GENESIS_EMERALD_ARMOR_CHESTPLATE;
+    public static final DeferredItem<Item> GENESIS_EMERALD_ARMOR_LEGGINGS;
+    public static final DeferredItem<Item> GENESIS_EMERALD_ARMOR_BOOTS;
     public static final DeferredItem<Item> VOID_EMERALD_ARMOR_HELMET;
     public static final DeferredItem<Item> VOID_EMERALD_ARMOR_CHESTPLATE;
     public static final DeferredItem<Item> VOID_EMERALD_ARMOR_LEGGINGS;
@@ -196,6 +200,10 @@ public class ModItems {
         GENESIS_EMERALD_SHOVEL = REGISTRY.register("genesis_emerald_shovel", GenesisEmeraldShovelItem::new);
         GENESIS_EMERALD_HOE = REGISTRY.register("genesis_emerald_hoe", GenesisEmeraldHoeItem::new);
         GENESIS_EMERALD_BOW = REGISTRY.register("genesis_emerald_bow", GenesisEmeraldBowItem::new);
+        GENESIS_EMERALD_ARMOR_HELMET = REGISTRY.register("genesis_emerald_helmet", GenesisEmeraldArmorItem.Helmet::new);
+        GENESIS_EMERALD_ARMOR_CHESTPLATE = REGISTRY.register("genesis_emerald_chestplate", GenesisEmeraldArmorItem.Chestplate::new);
+        GENESIS_EMERALD_ARMOR_LEGGINGS = REGISTRY.register("genesis_emerald_leggings", GenesisEmeraldArmorItem.Leggings::new);
+        GENESIS_EMERALD_ARMOR_BOOTS = REGISTRY.register("genesis_emerald_boots", GenesisEmeraldArmorItem.Boots::new);
         INFERNO_EMERALD = REGISTRY.register("inferno_emerald", InfernoEmeraldItem::new);
         INFERNO_EMERALD_SWORD = REGISTRY.register("inferno_emerald_sword", InfernoEmeraldSwordItem::new);
         INFERNO_EMERALD_AXE = REGISTRY.register("inferno_emerald_axe", InfernoEmeraldAxeItem::new);

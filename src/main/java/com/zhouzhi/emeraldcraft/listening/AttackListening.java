@@ -437,4 +437,13 @@ public class AttackListening {
             TagChange.saveComponent(target, "ShouldBeKilled", false);
         }
     }
+
+    @SubscribeEvent
+    public void GenesisEmeraldArmorBeAttacked(LivingDamageEvent.Post event) {
+        LivingEntity target = event.getEntity();
+        if (target.level().isClientSide()) return;
+        if (SimpleUse.GenesisArmorNumber(target) == 4) {
+            target.setHealth(target.getHealth() + event.getNewDamage());
+        }
+    }
 }
