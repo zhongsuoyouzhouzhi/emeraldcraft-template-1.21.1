@@ -19,5 +19,5 @@
       "trigger": "minecraft:impossible"
     }
   },
-  "parent": "emeraldcraft:creaft_refined_emerald_plus"
+  "parent": "emeraldcraft:craft_refined_emerald_plus"
 }

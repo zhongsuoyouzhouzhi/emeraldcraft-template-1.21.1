@@ -71,7 +71,7 @@ public class VoidEmeraldHoeItem extends HoeItem {
     public InteractionResult useOn(UseOnContext context) {
         var result = super.useOn(context);
         Level level = context.getLevel();
-        if (result == InteractionResult.sidedSuccess(level.isClientSide)) {
+        if (result == InteractionResult.sidedSuccess(level.isClientSide())) {
             if (TagChange.getOrCreateComponent(context.getItemInHand(), "Scope", false)) {
                 BlockPos blockPos = context.getClickedPos();
                 OperateBlockPos(

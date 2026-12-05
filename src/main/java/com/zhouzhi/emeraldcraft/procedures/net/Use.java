@@ -2,10 +2,8 @@ package com.zhouzhi.emeraldcraft.procedures.net;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.zhouzhi.emeraldcraft.init.ModEntities;
-import com.zhouzhi.emeraldcraft.init.ModItems;
-import com.zhouzhi.emeraldcraft.init.ModMobEffects;
-import com.zhouzhi.emeraldcraft.init.ModTags;
+import com.zhouzhi.emeraldcraft.EmeraldCraft;
+import com.zhouzhi.emeraldcraft.init.*;
 import com.zhouzhi.emeraldcraft.procedures.compress.MobEffectALL;
 import com.zhouzhi.emeraldcraft.procedures.compress.PushAway;
 import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
@@ -14,16 +12,17 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
@@ -39,11 +38,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
 import org.jetbrains.annotations.NotNull;
+import org.joml.Vector3f;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse.CuriosAPI.hasCurios;
 import static com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse.Effect.round_plane;
 
 public class Use {
@@ -258,11 +261,9 @@ public class Use {
 
     public static void VoidEmeraldSwordHitLivingThings(ItemStack itemstack, LivingEntity entity, LivingEntity source) {
         if (source instanceof Player _player && !(_player.getCooldowns().isOnCooldown(itemstack.getItem()))) {
-            String[] b = {};
-            for (String a : entity.getTags().toArray(b)) {
-                if (a.equals("void")) {
-                    return;
-                }
+            // 性能：直接用 Set.contains，不再把标签集合复制成数组
+            if (entity.getTags().contains("void")) {
+                return;
             }
             entity.addTag("void");
         }
@@ -271,30 +272,35 @@ public class Use {
     public static void VoidEmeraldSwordRight_clickOnAir(ItemStack stack, Player source, Level world) {
         if (TagChange.getOrCreateComponent(stack, "Void_Open", true)) {
             if (world instanceof ServerLevel serverLevel) {
-                every_entity:
                 for (Entity entity : serverLevel.getAllEntities()) {
-                    String[] b = {};
-                    for (String a : entity.getTags().toArray(b)) {
-                        if (a.equals("void")) {
-                            entity.setInvisible(true);//隐身嗷
-                            entity.setInvulnerable(false);//别给我无敌嗷
-                            entity.setSilent(true);
-                            killEntity(entity, source);
-                            entity.removeTag("void");
-                            if (entity.getType().equals(EntityType.ENDER_DRAGON))
-                                continue every_entity;
-                            if (!world.isClientSide())
-                                serverLevel.sendParticles(
-                                        ParticleTypes.END_ROD,
-                                        entity.getX(), entity.getY(), entity.getZ(),
-                                        64,
-                                        0.5, 0.5, 0.5,
-                                        0
-                                );
-                            entity.removeTag("void");
-                            entity.moveTo(entity.getX(), -200, entity.getZ());
-                            break;
+                    if (entity == source || entity.getUUID().equals(source.getUUID())) continue;
+                    if (entity == source.getVehicle() || source.getPassengers().contains(entity)) continue;
+                    if (entity.getTags().contains("void")) {
+                        boolean A, B, C;
+                        A = entity.isSilent();
+                        B = entity.isInvisible();
+                        C = entity.isInvulnerable();
+                        entity.setInvisible(true);//隐身嗷
+                        entity.setInvulnerable(false);//别给我无敌嗷
+                        entity.setSilent(true);
+                        killEntity(entity, source);
+                        entity.removeTag("void");
+                        if (entity.getType().equals(EntityType.ENDER_DRAGON)) {
+                            entity.setSilent(A);
+                            entity.setInvisible(B);
+                            entity.setInvulnerable(C);
+                            continue;
                         }
+                        serverLevel.sendParticles(
+                                ParticleTypes.END_ROD,
+                                entity.getX(), entity.getY(), entity.getZ(),
+                                64,
+                                0.5, 0.5, 0.5,
+                                0
+                        );
+                        entity.setSilent(A);
+                        entity.setInvisible(B);
+                        entity.setInvulnerable(C);
                     }
                 }
                 if (!SimpleUse.GameTypeGetter.isCreativeOrSpectator(source)) {
@@ -307,18 +313,42 @@ public class Use {
     }
 
     public static void killEntity(Entity entity, LivingEntity source) {
+        if (entity.level().isClientSide()) return;
+        if (entity == source || entity.getUUID().equals(source.getUUID())) return;
         float damage = Float.MAX_VALUE;
         if (entity instanceof LivingEntity livingEntity) {
-            livingEntity.hurt(livingEntity.damageSources().mobAttack(source), damage);
-            if (!(livingEntity instanceof Player))
+            DamageSource mobAttack = livingEntity.damageSources().mobAttack(source);
+            boolean notPlayer = !(livingEntity instanceof Player);
+            livingEntity.hurt(mobAttack, damage);
+            if (notPlayer)
                 livingEntity.setHealth(0);
-            livingEntity.hurt(livingEntity.damageSources().mobAttack(source), damage);
-            if (!(livingEntity instanceof Player))
-                livingEntity.die(livingEntity.damageSources().mobAttack(source));
+            livingEntity.hurt(mobAttack, damage);
+            if (notPlayer)
+                livingEntity.die(mobAttack);
             if (livingEntity.getHealth() > 0f)
-                livingEntity.hurt(new DamageSource(entity.getCommandSenderWorld().holderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.parse("emeraldcraft:emerald_radiation")))), damage);
-            if (!(TagChange.getOrCreateComponent(livingEntity, "ShouldBeKilled", false) || livingEntity instanceof Player)) {
+                livingEntity.hurt(new DamageSource(
+                        source.level().registryAccess()
+                                .registryOrThrow(Registries.DAMAGE_TYPE)
+                                .getHolderOrThrow(ModDamageTypes.EMERALD_RADIATION),
+                        source
+                ), damage);
+            if (notPlayer && !TagChange.getOrCreateComponent(livingEntity, "ShouldBeKilled", false)) {
                 TagChange.saveComponent(livingEntity, "ShouldBeKilled", true);
+            }
+            if (notPlayer && livingEntity.isAlive()) {
+                EntityTeleportEvent teleportEvent = new EntityTeleportEvent(
+                        livingEntity,
+                        livingEntity.getX(),
+                        livingEntity.level().getMinBuildHeight() - 200.0,
+                        livingEntity.getZ()
+                );
+                if (!NeoForge.EVENT_BUS.post(teleportEvent).isCanceled()) {
+                    livingEntity.teleportTo(
+                            teleportEvent.getTargetX(),
+                            teleportEvent.getTargetY(),
+                            teleportEvent.getTargetZ()
+                    );
+                }
             }
         } else entity.kill();
     }
@@ -395,34 +425,30 @@ public class Use {
         }
 
         /**
-         * 自动解除暂停
+         * 推进单个被暂停生物的暂停状态
          *
-         * @param level 该生物所在level
-         * @param time  需要暂停的时间
+         * @param level        该生物所在level
+         * @param livingEntity 需要处理的生物
+         * @param currentTick  当前游戏刻
+         * @param time         需要暂停的时间（秒）
          */
-        public static void tickPausedEntities(ServerLevel level, int time) {
-            long currentTick = level.getGameTime();
-            for (Entity entity : level.getEntities().getAll()) {
-                if (entity instanceof LivingEntity livingEntity) {
-                    if (TagChange.getOrCreateComponent(entity, "PausedByGenesisEmeraldSword", false)) {
-                        long startTick = TagChange.getOrCreateComponent(entity, "PausedStartTickByGenesisEmeraldSword", currentTick);
-                        if (currentTick - startTick >= (long) time * 20) {
-                            livingEntity.setNoActionTime(0);
-                            livingEntity.setNoGravity(false);
-                            TagChange.saveComponent(livingEntity, "PausedByGenesisEmeraldSword", false);
-                            TagChange.saveComponent(livingEntity, "PausedStartTickByGenesisEmeraldSword", 0);
-                        } else {
-                            livingEntity.setDeltaMovement(Vec3.ZERO);
-                            Brain<?> brain = livingEntity.getBrain();
-                            ((Brain<LivingEntity>) brain).stopAll(level, livingEntity);
-                            brain.eraseMemory(MemoryModuleType.ATTACK_TARGET);
-                            brain.eraseMemory(MemoryModuleType.NEAREST_VISIBLE_ATTACKABLE_PLAYER);
-                            brain.eraseMemory(MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES);
-                            brain.eraseMemory(MemoryModuleType.ANGRY_AT);
-                        }
-                    }
-                }
+        public static void tickPausedEntity(ServerLevel level, LivingEntity livingEntity, long currentTick, int time) {
+            if (livingEntity instanceof Player) return;
+            long startTick = TagChange.getOrCreateComponent(livingEntity, "PausedStartTickByGenesisEmeraldSword", currentTick);
+            if (currentTick - startTick >= (long) time * 20) {
+                livingEntity.setNoActionTime(0);
+                livingEntity.setNoGravity(false);
+                TagChange.saveComponent(livingEntity, "PausedByGenesisEmeraldSword", false);
+                TagChange.saveComponent(livingEntity, "PausedStartTickByGenesisEmeraldSword", 0);
+                return;
             }
+            livingEntity.setDeltaMovement(Vec3.ZERO);
+            Brain<?> brain = livingEntity.getBrain();
+            ((Brain<LivingEntity>) brain).stopAll(level, livingEntity);
+            brain.eraseMemory(MemoryModuleType.ATTACK_TARGET);
+            brain.eraseMemory(MemoryModuleType.NEAREST_VISIBLE_ATTACKABLE_PLAYER);
+            brain.eraseMemory(MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES);
+            brain.eraseMemory(MemoryModuleType.ANGRY_AT);
         }
 
         /**
@@ -436,16 +462,22 @@ public class Use {
     }
 
     public static int OblivionEmeraldSwordRight_click(Player player) {
+        if (!(player.level() instanceof ServerLevel serverLevel)) return 0;
+        List<LivingEntity> targets = getEntitiesInCrosshair(player, 64, Math.PI / 6);
+        if (targets.isEmpty()) return 0;
         int count = 0;
-        for (LivingEntity entity : getEntitiesInCrosshair(player, 64, Math.PI / 6)) {
+        for (LivingEntity entity : targets) {
+            boolean a, b, c;
+            a = entity.isSilent();
+            b = entity.isInvisible();
+            c = entity.isInvulnerable();
             entity.setSilent(true);//你得禁音不然吵
             entity.setInvisible(true);//得隐身啊
             entity.setInvulnerable(false);//不能无敌啊，无敌那不白写下面一段了
             killEntity(entity, player);
             count++;
-            if (entity.getType().equals(EntityType.ENDER_DRAGON))
-                continue;
-            if (player.getCommandSenderWorld() instanceof ServerLevel serverLevel && !serverLevel.isClientSide()) {
+            if (!entity.getType().equals(EntityType.ENDER_DRAGON)) {
+                Laser.strike(serverLevel, player, entity);
                 serverLevel.sendParticles(
                         ParticleTypes.END_ROD,
                         entity.getX(), entity.getY(), entity.getZ(),
@@ -454,7 +486,9 @@ public class Use {
                         0.25
                 );
             }
-            entity.moveTo(entity.getX(), -200, entity.getZ());
+            entity.setSilent(a);
+            entity.setInvisible(b);
+            entity.setInvulnerable(c);
         }
         return count;
     }
@@ -464,23 +498,25 @@ public class Use {
         Level level = player.getCommandSenderWorld();
         Vec3 eyePos = player.getEyePosition();
         Vec3 lookVec = player.getViewVector(1.0F);
-        AABB area = new AABB(eyePos.x - maxDistance, eyePos.y - maxDistance, eyePos.z - maxDistance,
-                eyePos.x + maxDistance, eyePos.y + maxDistance, eyePos.z + maxDistance);
-        List<LivingEntity> candidates = level.getEntitiesOfClass(LivingEntity.class, area);
-        candidates.remove(player);
-        for (LivingEntity target : candidates) {
-            if (target.equals(player)) continue;
+        double cosLimit = Math.cos(angleThreshold);
+        Vec3 reach = eyePos.add(lookVec.scale(maxDistance));
+        double pad = maxDistance * Math.sin(angleThreshold) + 1.0;
+        AABB area = new AABB(
+                Math.min(eyePos.x, reach.x) - pad, Math.min(eyePos.y, reach.y) - pad, Math.min(eyePos.z, reach.z) - pad,
+                Math.max(eyePos.x, reach.x) + pad, Math.max(eyePos.y, reach.y) + pad, Math.max(eyePos.z, reach.z) + pad
+        );
+        Entity vehicle = player.getVehicle();
+        for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, area, e -> e != player && e.isAlive())) {
+            if (target == vehicle) continue;
+            if (!player.getPassengers().isEmpty() && player.getPassengers().contains(target)) continue;
             Vec3 targetPos = target.position().add(0, target.getBbHeight() * 0.5, 0);
             Vec3 toTarget = targetPos.subtract(eyePos);
             double distance = toTarget.length();
-            if (distance > maxDistance) continue;
-            Vec3 toTargetNorm = toTarget.scale(1.0 / distance);
-            double cosAngle = lookVec.dot(toTargetNorm);
-            if (cosAngle < Math.cos(angleThreshold)) continue;
+            if (distance <= 0.0 || distance > maxDistance) continue;
+            if (lookVec.dot(toTarget.scale(1.0 / distance)) < cosLimit) continue;
             ClipContext clipContext = new ClipContext(eyePos, targetPos,
                     ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player);
             var hitResult = level.clip(clipContext);
-
             if (hitResult.getType() == HitResult.Type.MISS) {
                 result.add(target);
             } else {
@@ -491,6 +527,56 @@ public class Use {
             }
         }
         return result;
+    }
+
+    public static final class Laser {
+        private static final int FALL_TICKS = 6;
+        private static final double SPAWN_HEIGHT = 12.0;
+        private static final double BEAM_HALF = 1.2;
+        private static final DustParticleOptions BEAM_DUST =
+                new DustParticleOptions(new Vector3f(0.62F, 0.12F, 0.95F), 1.15F);
+        private static final DustParticleOptions CORE_DUST =
+                new DustParticleOptions(new Vector3f(0.86F, 0.74F, 1.0F), 0.85F);
+
+        private Laser() {
+        }
+
+        public static void strike(ServerLevel level, Player caster, LivingEntity target) {
+            final ServerPlayer viewer = caster instanceof ServerPlayer serverPlayer ? serverPlayer : null;
+            final double x = target.getX();
+            final double z = target.getZ();
+            final double topY = target.getY() + target.getBbHeight();
+            final double startY = topY + SPAWN_HEIGHT;
+            for (int step = 1; step <= FALL_TICKS; step++) {
+                final int current = step;
+                EmeraldCraft.queueServerWork(step, () -> {
+                    if (level.isClientSide() || !level.isLoaded(BlockPos.containing(x, topY, z))) return;
+                    double progress = current / (double) FALL_TICKS;
+                    double headY = startY - (startY - topY) * progress;
+                    double midY = headY + BEAM_HALF;
+                    send(level, viewer, BEAM_DUST, x, midY, z, 14, 0.09, BEAM_HALF, 0.09, 0.0);
+                    send(level, viewer, CORE_DUST, x, midY, z, 10, 0.035, BEAM_HALF, 0.035, 0.0);
+                    send(level, viewer, ParticleTypes.END_ROD, x, headY, z, 4, 0.06, 0.05, 0.06, 0.01);
+                    send(level, viewer, ParticleTypes.ELECTRIC_SPARK, x, headY, z, 3, 0.25, 0.08, 0.25, 0.02);
+                    if (current == FALL_TICKS) {
+                        send(level, viewer, ParticleTypes.FLASH, x, topY, z, 1, 0.0, 0.0, 0.0, 0.0);
+                        send(level, viewer, BEAM_DUST, x, topY, z, 20, 0.75, 0.10, 0.75, 0.02);
+                        send(level, viewer, ParticleTypes.END_ROD, x, topY, z, 16, 0.55, 0.12, 0.55, 0.20);
+                        send(level, viewer, ParticleTypes.REVERSE_PORTAL, x, topY, z, 10, 0.55, 0.40, 0.55, 0.05);
+                    }
+                });
+            }
+        }
+
+        private static void send(ServerLevel level, ServerPlayer viewer, ParticleOptions type,
+                                 double x, double y, double z, int count,
+                                 double dx, double dy, double dz, double speed) {
+            if (viewer != null) {
+                level.sendParticles(viewer, type, true, x, y, z, count, dx, dy, dz, speed);
+            } else {
+                level.sendParticles(type, x, y, z, count, dx, dy, dz, speed);
+            }
+        }
     }
 
     public static boolean InfernoEmeraldSwordSpecialSkill(Level level, Player player) {
@@ -598,6 +684,37 @@ public class Use {
                 if (a.is(ModTags.VOID_EMERALD_ARMOR)) {
                     subDamageValue(a, 100);
                 }
+            }
+        }
+    }
+
+    public static void blood_boilBrand(Level level, LivingEntity target, LivingEntity sourceEntity, float damageRatio) {
+        int Blood_boil_Brand = TagChange.getOrCreateComponent(target, "Blood-boil Brand", 0);
+        TagChange.saveComponent(target, "Blood-boil Brand", ++Blood_boil_Brand);
+        if (Blood_boil_Brand >= 3) {
+            TagChange.saveComponent(target, "Blood-boil Brand", 0);
+            float k = damageRatio;
+            if (k < 1F)
+                k = 1F;
+            if (hasCurios(sourceEntity, ModItems.INFERNO_EMERALD.get())) {
+                k += 0.5F;
+            }
+            target.hurt(new DamageSource(
+                    level.registryAccess()
+                            .registryOrThrow(Registries.DAMAGE_TYPE)
+                            .getHolderOrThrow(ModDamageTypes.EMERALD_RADIATION),
+                    sourceEntity
+            ), 0.5F * k * (target.getMaxHealth() - target.getHealth()));
+            MobEffectInstance[] effects = new MobEffectInstance[]{
+                    new MobEffectInstance(MobEffects.WEAKNESS, 80, 7, false, true),
+                    new MobEffectInstance(MobEffects.BLINDNESS, 80, 4, false, true),
+            };
+            MobEffectALL.execute(target.getCommandSenderWorld(), effects, target);
+            if (level instanceof ServerLevel serverLevel && !serverLevel.isClientSide()) {
+                double x = target.getX();
+                double y = target.getY();
+                double z = target.getZ();
+                serverLevel.sendParticles(ParticleTypes.LAVA, x, y, z, 256, 0, 0.2, 0, 3);
             }
         }
     }

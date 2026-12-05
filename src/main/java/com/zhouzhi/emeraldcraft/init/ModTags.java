@@ -81,6 +81,16 @@ public class ModTags {
             ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "refined_emerald_armor_t3")
     );
 
+    public static final TagKey<Item> LAVA_EMERALD_ARMOR = TagKey.create(
+            Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "lava_emerald_armor")
+    );
+
+    public static final TagKey<Item> LAVA_EMERALD_ARMOR_T2 = TagKey.create(
+            Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "lava_emerald_armor_t2")
+    );
+
     public static final TagKey<Item> VOID_EMERALD_ARMOR = TagKey.create(
             Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "void_emerald_armor")
@@ -89,6 +99,16 @@ public class ModTags {
     public static final TagKey<Item> GENESIS_EMERALD_ARMOR = TagKey.create(
             Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "genesis_emerald_armor")
+    );
+
+    public static final TagKey<Item> INFERNO_EMERALD_ARMOR = TagKey.create(
+            Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "inferno_emerald_armor")
+    );
+
+    public static final TagKey<Item> OBLIVION_EMERALD_ARMOR = TagKey.create(
+            Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "oblivion_emerald_armor")
     );
 
     public static final TagKey<Item> EMERALD_ARMOR = TagKey.create(

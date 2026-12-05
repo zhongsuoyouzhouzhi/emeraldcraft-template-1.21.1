@@ -2,7 +2,9 @@
   "required": true,
   "package": "com.zhouzhi.emeraldcraft.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [],
+  "mixins": [
+    "LiquidBlockMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   },

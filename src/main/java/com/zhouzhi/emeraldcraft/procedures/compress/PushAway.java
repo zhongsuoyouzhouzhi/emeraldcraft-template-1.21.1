@@ -38,7 +38,7 @@ public class PushAway {
      */
     protected static void push(Level world, Entity sourceEntity, double x, double y, double z, double R, Function.Function_EntityOperation function_entityOperation) {
         if (world instanceof ServerLevel serverLevel) {
-            if (world.isClientSide) return;
+            if (world.isClientSide()) return;
             Vec3 center = new Vec3(x, y, z);
             for (Entity entity : serverLevel.getEntities().getAll()) {
                 if (entity == sourceEntity) continue;
@@ -76,7 +76,7 @@ public class PushAway {
      */
     protected static void push(Level world, Entity sourceEntity, double x, double y, double z, double R, Function.Function_EntityOperation function_entityOperation,com.google.common.base.Function<Entity,Boolean> function_condition) {
         if (world instanceof ServerLevel serverLevel) {
-            if (world.isClientSide) return;
+            if (world.isClientSide()) return;
             Vec3 center = new Vec3(x, y, z);
             for (Entity entity : serverLevel.getEntities().getAll()) {
                 if (entity == sourceEntity) continue;
@@ -113,7 +113,7 @@ public class PushAway {
      * @param function_entityOperation 推开后需要进行的操作
      */
     protected static void pushOnly(Level world, Entity targetEntity, double x, double y, double z, double R, Function.Function_EntityOperation function_entityOperation) {
-        if (world.isClientSide) return;
+        if (world.isClientSide()) return;
         Vec3 center = new Vec3(x, y, z);
         Vec3 pos = targetEntity.position();
         double dist = center.distanceTo(pos);

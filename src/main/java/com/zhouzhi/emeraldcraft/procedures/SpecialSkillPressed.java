@@ -45,6 +45,24 @@ public class SpecialSkillPressed {
                     else
                         SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.skill_genesis_armor").append(Component.translatable("message.emeraldcraft.false")), true);
                 }
+            } else if (SimpleUse.LavaArmorT2Number(livingEntity) == 4 && livingEntity.isShiftKeyDown()) {
+                boolean tag = TagChange.getOrCreateComponent(armor, "Lava", false);
+                TagChange.saveComponent(armor, "Lava", !tag);
+                if (entity instanceof Player player) {
+                    if (!tag)
+                        SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.skill_lava_armor").append(Component.translatable("message.emeraldcraft.true")), true);
+                    else
+                        SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.skill_lava_armor").append(Component.translatable("message.emeraldcraft.false")), true);
+                }
+            } else if (SimpleUse.InfernoArmorNumber(livingEntity) == 4 && livingEntity.isShiftKeyDown()) {
+                boolean tag = TagChange.getOrCreateComponent(armor, "Inferno", false);
+                TagChange.saveComponent(armor, "Inferno", !tag);
+                if (entity instanceof Player player) {
+                    if (!tag)
+                        SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.skill_inferno_armor").append(Component.translatable("message.emeraldcraft.true")), true);
+                    else
+                        SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.skill_inferno_armor").append(Component.translatable("message.emeraldcraft.false")), true);
+                }
             } else if (itemstack.is(ModItems.EMERALD_SWORD_T_3.get())) {
                 if (entity instanceof Player _player) {
                     if (!_player.getCooldowns().isOnCooldown(itemstack.getItem())) {

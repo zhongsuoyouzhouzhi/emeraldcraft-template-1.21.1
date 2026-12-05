@@ -3,7 +3,11 @@
     "#emeraldcraft:refined_emerald_armor",
     "#emeraldcraft:refined_emerald_armor_t2",
     "#emeraldcraft:refined_emerald_armor_t3",
+    "#emeraldcraft:lava_emerald_armor",
+    "#emeraldcraft:lava_emerald_armor_t2",
     "#emeraldcraft:void_emerald_armor",
-    "#emeraldcraft:genesis_emerald_armor"
+    "#emeraldcraft:genesis_emerald_armor",
+    "#emeraldcraft:inferno_emerald_armor",
+    "#emeraldcraft:oblivion_emerald_armor"
   ]
 }

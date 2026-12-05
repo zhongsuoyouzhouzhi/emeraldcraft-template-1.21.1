@@ -56,7 +56,7 @@ public class LavaEmeraldSwordItem extends SwordItem {
                         .attributes(SwordItem.createAttributes(TIER, 8f, -2.0f))
                         .component(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY)
                         .fireResistant()
-                        .rarity(Rarity.EPIC)
+                        .rarity(Rarity.RARE)
         );
     }
 

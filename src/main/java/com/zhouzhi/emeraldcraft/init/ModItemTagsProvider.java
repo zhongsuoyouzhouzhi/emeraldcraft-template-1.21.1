@@ -124,6 +124,18 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.EMERALD_ARMOR_T_3_LEGGINGS.get())
                 .add(ModItems.EMERALD_ARMOR_T_3_BOOTS.get());
 
+        this.tag(ModTags.LAVA_EMERALD_ARMOR)
+                .add(ModItems.LAVA_EMERALD_ARMOR_HELMET.get())
+                .add(ModItems.LAVA_EMERALD_ARMOR_CHESTPLATE.get())
+                .add(ModItems.LAVA_EMERALD_ARMOR_LEGGINGS.get())
+                .add(ModItems.LAVA_EMERALD_ARMOR_BOOTS.get());
+
+        this.tag(ModTags.LAVA_EMERALD_ARMOR_T2)
+                .add(ModItems.LAVA_EMERALD_ARMOR_T2_HELMET.get())
+                .add(ModItems.LAVA_EMERALD_ARMOR_T2_CHESTPLATE.get())
+                .add(ModItems.LAVA_EMERALD_ARMOR_T2_LEGGINGS.get())
+                .add(ModItems.LAVA_EMERALD_ARMOR_T2_BOOTS.get());
+
         this.tag(ModTags.VOID_EMERALD_ARMOR)
                 .add(ModItems.VOID_EMERALD_ARMOR_HELMET.get())
                 .add(ModItems.VOID_EMERALD_ARMOR_CHESTPLATE.get())
@@ -136,12 +148,28 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.GENESIS_EMERALD_ARMOR_LEGGINGS.get())
                 .add(ModItems.GENESIS_EMERALD_ARMOR_BOOTS.get());
 
+        this.tag(ModTags.INFERNO_EMERALD_ARMOR)
+                .add(ModItems.INFERNO_EMERALD_ARMOR_HELMET.get())
+                .add(ModItems.INFERNO_EMERALD_ARMOR_CHESTPLATE.get())
+                .add(ModItems.INFERNO_EMERALD_ARMOR_LEGGINGS.get())
+                .add(ModItems.INFERNO_EMERALD_ARMOR_BOOTS.get());
+
+        this.tag(ModTags.OBLIVION_EMERALD_ARMOR)
+                .add(ModItems.OBLIVION_EMERALD_ARMOR_HELMET.get())
+                .add(ModItems.OBLIVION_EMERALD_ARMOR_CHESTPLATE.get())
+                .add(ModItems.OBLIVION_EMERALD_ARMOR_LEGGINGS.get())
+                .add(ModItems.OBLIVION_EMERALD_ARMOR_BOOTS.get());
+
         this.tag(ModTags.EMERALD_ARMOR)
                 .addTag(ModTags.REFINED_EMERALD_ARMOR)
                 .addTag(ModTags.REFINED_EMERALD_ARMOR_T2)
                 .addTag(ModTags.REFINED_EMERALD_ARMOR_T3)
+                .addTag(ModTags.LAVA_EMERALD_ARMOR)
+                .addTag(ModTags.LAVA_EMERALD_ARMOR_T2)
                 .addTag(ModTags.VOID_EMERALD_ARMOR)
-                .addTag(ModTags.GENESIS_EMERALD_ARMOR);
+                .addTag(ModTags.GENESIS_EMERALD_ARMOR)
+                .addTag(ModTags.INFERNO_EMERALD_ARMOR)
+                .addTag(ModTags.OBLIVION_EMERALD_ARMOR);
 
         this.tag(Tags.Items.TOOLS_SHIELD)
                 .add(ModItems.VOID_EMERALD_SHIELD.get())

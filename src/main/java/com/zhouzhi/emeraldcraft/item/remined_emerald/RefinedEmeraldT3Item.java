@@ -51,7 +51,7 @@ public class RefinedEmeraldT3Item extends Item {
 			world.setBlock(BlockPos.containing(x, y, z), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
 			if (player != null) {
 				player.getCooldowns().addCooldown(itemstack.getItem(), 150);
-				if (!world.isClientSide) {
+				if (!world.isClientSide()) {
 					world.explode(null, x, y, z, 384, Level.ExplosionInteraction.BLOCK);
 					send(1, player);
 				}
