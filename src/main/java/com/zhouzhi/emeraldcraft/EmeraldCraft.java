@@ -21,6 +21,7 @@ import net.neoforged.fml.util.thread.SidedThreadGroups;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -87,13 +88,17 @@ public class EmeraldCraft {
 
     @SubscribeEvent
     public void tick(ServerTickEvent.Post event) {
-        List<Tuple<Runnable, Integer>> actions = new ArrayList<>();
-        workQueue.forEach(work -> {
+        if (workQueue.isEmpty()) return;
+        List<Tuple<Runnable, Integer>> actions = null;
+        for (Tuple<Runnable, Integer> work : workQueue) {
             work.setB(work.getB() - 1);
-            if (work.getB() == 0)
+            if (work.getB() == 0) {
+                if (actions == null) actions = new ArrayList<>();
                 actions.add(work);
-        });
-        actions.forEach(e -> e.getA().run());
+            }
+        }
+        if (actions == null) return;
+        for (Tuple<Runnable, Integer> action : actions) action.getA().run();
         workQueue.removeAll(actions);
     }
 
@@ -101,6 +106,7 @@ public class EmeraldCraft {
         DataGenerator generator = event.getGenerator();
         PackOutput output = generator.getPackOutput();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
+        ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
 
         RegistrySetBuilder registryBuilder = new RegistrySetBuilder()
                 .add(Registries.ENCHANTMENT, ModEnchantments::bootstrap)
@@ -108,20 +114,22 @@ public class EmeraldCraft {
                 .add(Registries.LEVEL_STEM, ModDimensions::bootstrapLevelStem)
                 .add(Registries.BIOME, ModBiomes::bootstrap)
                 .add(Registries.CONFIGURED_FEATURE, ModFeatures::bootstrapConfigured)
-                .add(Registries.PLACED_FEATURE, ModFeatures::bootstrapPlaced);
+                .add(Registries.PLACED_FEATURE, ModFeatures::bootstrapPlaced)
+                .add(Registries.DAMAGE_TYPE, ModDamageTypes::bootstrap);
 
-        generator.addProvider(
-                event.includeServer(),
-                new DatapackBuiltinEntriesProvider(
-                        output,
-                        lookupProvider,
-                        registryBuilder,
-                        Set.of(MOD_ID)
-                )
-        );
+        DatapackBuiltinEntriesProvider datapackProvider = new DatapackBuiltinEntriesProvider(
+                output, lookupProvider, registryBuilder, Set.of(MOD_ID));
+        generator.addProvider(event.includeServer(), datapackProvider);
+
+        CompletableFuture<HolderLookup.Provider> newLookup = datapackProvider.getRegistryProvider();
 
         BlockTagsProvider blockTagsProvider = event.createProvider(ModBlockTagsProvider::new);
-        generator.addProvider(event.includeServer(), new ModItemTagsProvider(output, lookupProvider, CompletableFuture.completedFuture(blockTagsProvider)));
+        generator.addProvider(event.includeServer(),
+                new ModItemTagsProvider(output, newLookup,
+                        CompletableFuture.completedFuture(blockTagsProvider)));
+
+        generator.addProvider(event.includeServer(),
+                new ModDamageTypeTagsProvider(output, newLookup, existingFileHelper));
     }
 
     private void registerPortal(FMLCommonSetupEvent event) {

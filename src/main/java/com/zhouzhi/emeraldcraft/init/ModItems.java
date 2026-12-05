@@ -112,6 +112,22 @@ public class ModItems {
     public static final DeferredItem<Item> LAVA_EMERALD_PICKAXE_T2;
     public static final DeferredItem<Item> LAVA_EMERALD_SHOVEL_T2;
     public static final DeferredItem<Item> LAVA_EMERALD_HOE_T2;
+    public static final DeferredItem<Item> LAVA_EMERALD_ARMOR_HELMET;
+    public static final DeferredItem<Item> LAVA_EMERALD_ARMOR_CHESTPLATE;
+    public static final DeferredItem<Item> LAVA_EMERALD_ARMOR_LEGGINGS;
+    public static final DeferredItem<Item> LAVA_EMERALD_ARMOR_BOOTS;
+    public static final DeferredItem<Item> LAVA_EMERALD_ARMOR_T2_HELMET;
+    public static final DeferredItem<Item> LAVA_EMERALD_ARMOR_T2_CHESTPLATE;
+    public static final DeferredItem<Item> LAVA_EMERALD_ARMOR_T2_LEGGINGS;
+    public static final DeferredItem<Item> LAVA_EMERALD_ARMOR_T2_BOOTS;
+    public static final DeferredItem<Item> INFERNO_EMERALD_ARMOR_HELMET;
+    public static final DeferredItem<Item> INFERNO_EMERALD_ARMOR_CHESTPLATE;
+    public static final DeferredItem<Item> INFERNO_EMERALD_ARMOR_LEGGINGS;
+    public static final DeferredItem<Item> INFERNO_EMERALD_ARMOR_BOOTS;
+    public static final DeferredItem<Item> OBLIVION_EMERALD_ARMOR_HELMET;
+    public static final DeferredItem<Item> OBLIVION_EMERALD_ARMOR_CHESTPLATE;
+    public static final DeferredItem<Item> OBLIVION_EMERALD_ARMOR_LEGGINGS;
+    public static final DeferredItem<Item> OBLIVION_EMERALD_ARMOR_BOOTS;
     // region 特殊工具
     public static final DeferredItem<Item> GENESIS_EMERALD_BOW;
     public static final DeferredItem<Item> VOID_EMERALD_SHIELD;
@@ -186,12 +202,20 @@ public class ModItems {
         LAVA_EMERALD_PICKAXE = REGISTRY.register("lava_emerald_pickaxe", LavaEmeraldPickaxeItem::new);
         LAVA_EMERALD_SHOVEL = REGISTRY.register("lava_emerald_shovel", LavaEmeraldShovelItem::new);
         LAVA_EMERALD_HOE = REGISTRY.register("lava_emerald_hoe", LavaEmeraldHoeItem::new);
+        LAVA_EMERALD_ARMOR_HELMET = REGISTRY.register("lava_emerald_helmet", LavaEmeraldArmorItem.Helmet::new);
+        LAVA_EMERALD_ARMOR_CHESTPLATE = REGISTRY.register("lava_emerald_chestplate", LavaEmeraldArmorItem.Chestplate::new);
+        LAVA_EMERALD_ARMOR_LEGGINGS = REGISTRY.register("lava_emerald_leggings", LavaEmeraldArmorItem.Leggings::new);
+        LAVA_EMERALD_ARMOR_BOOTS = REGISTRY.register("lava_emerald_boots", LavaEmeraldArmorItem.Boots::new);
         LAVA_EMERALD_T2 = REGISTRY.register("lava_emerald_t2", LavaEmeraldT2Item::new);
         LAVA_EMERALD_SWORD_T2 = REGISTRY.register("lava_emerald_sword_t2", LavaEmeraldSwordT2Item::new);
         LAVA_EMERALD_AXE_T2 = REGISTRY.register("lava_emerald_axe_t2", LavaEmeraldAxeT2Item::new);
         LAVA_EMERALD_PICKAXE_T2 = REGISTRY.register("lava_emerald_pickaxe_t2", LavaEmeraldPickaxeT2Item::new);
         LAVA_EMERALD_SHOVEL_T2 = REGISTRY.register("lava_emerald_shovel_t2", LavaEmeraldShovelT2Item::new);
         LAVA_EMERALD_HOE_T2 = REGISTRY.register("lava_emerald_hoe_t2", LavaEmeraldHoeT2Item::new);
+        LAVA_EMERALD_ARMOR_T2_HELMET = REGISTRY.register("lava_emerald_t2_helmet", LavaEmeraldArmorT2Item.Helmet::new);
+        LAVA_EMERALD_ARMOR_T2_CHESTPLATE = REGISTRY.register("lava_emerald_t2_chestplate", LavaEmeraldArmorT2Item.Chestplate::new);
+        LAVA_EMERALD_ARMOR_T2_LEGGINGS = REGISTRY.register("lava_emerald_t2_leggings", LavaEmeraldArmorT2Item.Leggings::new);
+        LAVA_EMERALD_ARMOR_T2_BOOTS = REGISTRY.register("lava_emerald_t2_boots", LavaEmeraldArmorT2Item.Boots::new);
         EMERALD_UPGRADE_CORE = REGISTRY.register("emerald_upgrade_core", EmeraldUpgradeCore::new);
         GENESIS_EMERALD = REGISTRY.register("genesis_emerald", GenesisEmeraldItem::new);
         GENESIS_EMERALD_SWORD = REGISTRY.register("genesis_emerald_sword", GenesisEmeraldSwordItem::new);
@@ -216,6 +240,10 @@ public class ModItems {
                         .rarity(Rarity.EPIC)
                         .stacksTo(1)
                         .fireResistant()));
+        INFERNO_EMERALD_ARMOR_HELMET = REGISTRY.register("inferno_emerald_helmet", InfernoEmeraldArmorItem.Helmet::new);
+        INFERNO_EMERALD_ARMOR_CHESTPLATE = REGISTRY.register("inferno_emerald_chestplate", InfernoEmeraldArmorItem.Chestplate::new);
+        INFERNO_EMERALD_ARMOR_LEGGINGS = REGISTRY.register("inferno_emerald_leggings", InfernoEmeraldArmorItem.Leggings::new);
+        INFERNO_EMERALD_ARMOR_BOOTS = REGISTRY.register("inferno_emerald_boots", InfernoEmeraldArmorItem.Boots::new);
         OBLIVION_EMERALD = REGISTRY.register("oblivion_emerald", OblivionEmeraldItem::new);
         OBLIVION_EMERALD_SWORD = REGISTRY.register("oblivion_emerald_sword", OblivionEmeraldSwordItem::new);
         OBLIVION_EMERALD_AXE = REGISTRY.register("oblivion_emerald_axe", OblivionEmeraldAxeItem::new);
@@ -223,6 +251,10 @@ public class ModItems {
         OBLIVION_EMERALD_SHOVEL = REGISTRY.register("oblivion_emerald_shovel", OblivionEmeraldShovelItem::new);
         OBLIVION_EMERALD_HOE = REGISTRY.register("oblivion_emerald_hoe", OblivionEmeraldHoeItem::new);
         OBLIVION_EMERALD_SHIELD = REGISTRY.register("oblivion_emerald_shield", OblivionEmeraldShieldItem::new);
+        OBLIVION_EMERALD_ARMOR_HELMET = REGISTRY.register("oblivion_emerald_helmet", OblivionEmeraldArmorItem.Helmet::new);
+        OBLIVION_EMERALD_ARMOR_CHESTPLATE = REGISTRY.register("oblivion_emerald_chestplate", OblivionEmeraldArmorItem.Chestplate::new);
+        OBLIVION_EMERALD_ARMOR_LEGGINGS = REGISTRY.register("oblivion_emerald_leggings", OblivionEmeraldArmorItem.Leggings::new);
+        OBLIVION_EMERALD_ARMOR_BOOTS = REGISTRY.register("oblivion_emerald_boots", OblivionEmeraldArmorItem.Boots::new);
         EMERALD_GUARDIAN_SPAWN_EGG = REGISTRY.register("emerald_guardian_spawn_egg", () ->
                 new SpawnEggItem(ModEntities.EMERALD_GUARDIAN.get(),
                         0x22814C,

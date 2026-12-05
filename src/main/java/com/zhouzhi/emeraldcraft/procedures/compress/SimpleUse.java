@@ -327,7 +327,7 @@ public class SimpleUse {
     }
 
     public static ItemStack getSmeltedResult(Level level, ItemStack input) {
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             return ItemStack.EMPTY;
         }
 
@@ -357,14 +357,13 @@ public class SimpleUse {
         return count;
     }
 
-    /*
     public static int LavaArmorNumber(LivingEntity entity) {
         EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
         Item[] armorItems = {
-            ModItems.LAVA_EMERALD_ARMOR_HELMET.asItem(),
-            ModItems.LAVA_EMERALD_ARMOR_CHESTPLATE.asItem(),
-            ModItems.LAVA_EMERALD_ARMOR_LEGGINGS.asItem(),
-            ModItems.LAVA_EMERALD_ARMOR_BOOTS.asItem()
+                ModItems.LAVA_EMERALD_ARMOR_HELMET.asItem(),
+                ModItems.LAVA_EMERALD_ARMOR_CHESTPLATE.asItem(),
+                ModItems.LAVA_EMERALD_ARMOR_LEGGINGS.asItem(),
+                ModItems.LAVA_EMERALD_ARMOR_BOOTS.asItem()
         };
         int count = 0;
         for (int i = 0; i < slots.length; i++) {
@@ -375,7 +374,25 @@ public class SimpleUse {
         }
         return count;
     }
-    */
+
+    public static int LavaArmorT2Number(LivingEntity entity) {
+        EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+        Item[] armorItems = {
+                ModItems.LAVA_EMERALD_ARMOR_T2_HELMET.asItem(),
+                ModItems.LAVA_EMERALD_ARMOR_T2_CHESTPLATE.asItem(),
+                ModItems.LAVA_EMERALD_ARMOR_T2_LEGGINGS.asItem(),
+                ModItems.LAVA_EMERALD_ARMOR_T2_BOOTS.asItem()
+        };
+        int count = 0;
+        for (int i = 0; i < slots.length; i++) {
+            ItemStack stack = entity.getItemBySlot(slots[i]);
+            if (stack.is(armorItems[i])) {
+                count++;
+            }
+        }
+        return count;
+    }
+
 
     public static int GenesisArmorNumber(LivingEntity entity) {
         EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
@@ -384,6 +401,42 @@ public class SimpleUse {
                 ModItems.GENESIS_EMERALD_ARMOR_CHESTPLATE.asItem(),
                 ModItems.GENESIS_EMERALD_ARMOR_LEGGINGS.asItem(),
                 ModItems.GENESIS_EMERALD_ARMOR_BOOTS.asItem()
+        };
+        int count = 0;
+        for (int i = 0; i < slots.length; i++) {
+            ItemStack stack = entity.getItemBySlot(slots[i]);
+            if (stack.is(armorItems[i])) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    public static int InfernoArmorNumber(LivingEntity entity) {
+        EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+        Item[] armorItems = {
+                ModItems.INFERNO_EMERALD_ARMOR_HELMET.asItem(),
+                ModItems.INFERNO_EMERALD_ARMOR_CHESTPLATE.asItem(),
+                ModItems.INFERNO_EMERALD_ARMOR_LEGGINGS.asItem(),
+                ModItems.INFERNO_EMERALD_ARMOR_BOOTS.asItem()
+        };
+        int count = 0;
+        for (int i = 0; i < slots.length; i++) {
+            ItemStack stack = entity.getItemBySlot(slots[i]);
+            if (stack.is(armorItems[i])) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    public static int OblivionArmorNumber(LivingEntity entity) {
+        EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+        Item[] armorItems = {
+                ModItems.OBLIVION_EMERALD_ARMOR_HELMET.asItem(),
+                ModItems.OBLIVION_EMERALD_ARMOR_CHESTPLATE.asItem(),
+                ModItems.OBLIVION_EMERALD_ARMOR_LEGGINGS.asItem(),
+                ModItems.OBLIVION_EMERALD_ARMOR_BOOTS.asItem()
         };
         int count = 0;
         for (int i = 0; i < slots.length; i++) {

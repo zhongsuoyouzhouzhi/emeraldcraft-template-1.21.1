@@ -27,7 +27,9 @@ public class VoidMobEffect extends MobEffect {
         this.addAttributeModifier(Attributes.FLYING_SPEED, ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "effect.void_4"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         this.addAttributeModifier(Attributes.ATTACK_SPEED, ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "effect.void_5"), 0.075, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         this.addAttributeModifier(Attributes.STEP_HEIGHT, ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "effect.void_6"), 0.5, AttributeModifier.Operation.ADD_VALUE);
-        this.addAttributeModifier(Attributes.GRAVITY, ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "effect.void_7"), -0.075, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        this.addAttributeModifier(Attributes.GRAVITY, ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "effect.void_7"),
+                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL,
+                amplifier -> -Math.min(0.075 * (amplifier + 1), 0.9));
         this.addAttributeModifier(Attributes.KNOCKBACK_RESISTANCE, ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "effect.void_8"), 0.25, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         this.addAttributeModifier(Attributes.BURNING_TIME, ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "effect.void_9"), -1, AttributeModifier.Operation.ADD_VALUE);
         this.addAttributeModifier(Attributes.SNEAKING_SPEED, ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "effect.void_10"), 0.1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);

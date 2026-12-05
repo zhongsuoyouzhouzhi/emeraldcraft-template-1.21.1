@@ -67,7 +67,7 @@ public class ModEnchantments {
                 10,
                 2,
                 Enchantment.dynamicCost(5,5),
-                Enchantment.dynamicCost(20,5),
+                Enchantment.dynamicCost(30,5),
                 2,
                 EquipmentSlotGroup.MAINHAND
         );
@@ -101,7 +101,7 @@ public class ModEnchantments {
                 10,
                 2,
                 Enchantment.dynamicCost(5,5),
-                Enchantment.dynamicCost(20,5),
+                Enchantment.dynamicCost(30,5),
                 7,
                 EquipmentSlotGroup.MAINHAND
         );

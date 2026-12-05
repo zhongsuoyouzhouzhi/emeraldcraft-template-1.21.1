@@ -76,7 +76,7 @@ public class OblivionEmeraldSwordItem extends SwordItem {
 	public InteractionResultHolder<ItemStack> use(@ParametersAreNonnullByDefault Level world,@ParametersAreNonnullByDefault Player entity,@ParametersAreNonnullByDefault InteractionHand hand) {
 		InteractionResultHolder<ItemStack> itemStackInteractionResultHolder = super.use(world, entity, hand);
 		ItemStack itemStack = entity.getItemInHand(hand);
-		if (Use.OblivionEmeraldSwordRight_click(entity) != 0) {
+		if (!world.isClientSide() && Use.OblivionEmeraldSwordRight_click(entity) != 0) {
 			entity.getCooldowns().addCooldown(this, 80);
 			if (!SimpleUse.GameTypeGetter.isCreativeOrSpectator(entity) && entity.level() instanceof ServerLevel serverLevel) {
 				itemStack.hurtAndBreak(250, serverLevel, entity, item -> {

@@ -4,7 +4,7 @@
     "translate": "enchantment.emeraldcraft.lighting"
   },
   "max_cost": {
-    "base": 20,
+    "base": 30,
     "per_level_above_first": 5
   },
   "max_level": 2,
