@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "emeraldcraft",
+  "category": "equipment",
+  "pattern": [
+    " G ",
+    "GEG",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "E": {
+      "item": "emeraldcraft:refined_emerald"
+    }
+  },
+  "result": {
+    "id": "emeraldcraft:pattern_emerald",
+    "count": 1
+  }
+}

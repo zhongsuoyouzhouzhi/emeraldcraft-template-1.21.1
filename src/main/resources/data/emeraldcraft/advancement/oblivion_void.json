@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "emeraldcraft:oblivion_emerald"
+    },
+    "title": {
+      "translate": "advancements.oblivion_void.title"
+    },
+    "description": {
+      "translate": "advancements.oblivion_void.descr"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "oblivion_void_0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 500
+  },
+  "parent": "emeraldcraft:fourth_enhancement"
+}

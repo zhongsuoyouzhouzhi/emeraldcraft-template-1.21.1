@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "emeraldcraft:block/emerald_lamp",
+    "particle": "emeraldcraft:block/emerald_lamp"
+  },
+  "render_type": "solid"
+}

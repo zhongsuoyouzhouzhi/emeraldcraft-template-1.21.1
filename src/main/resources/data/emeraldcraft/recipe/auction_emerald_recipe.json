@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "emeraldcraft",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "GEG",
+    " C "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:emerald"
+    },
+    "E": {
+      "item": "emeraldcraft:refined_emerald"
+    },
+    "C": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "id": "emeraldcraft:auction_emerald",
+    "count": 1
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "emeraldcraft",
+  "category": "misc",
+  "pattern": [
+    "#B#",
+    "BEB",
+    "#B#"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:paper"
+    },
+    "B": {
+      "item": "emeraldcraft:emerald_token"
+    },
+    "E": {
+      "item": "emeraldcraft:refined_emerald"
+    }
+  },
+  "result": {
+    "id": "emeraldcraft:ledger_emerald",
+    "count": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "emeraldcraft:emerald_token"
+    },
+    "title": {
+      "translate": "advancements.first_commission.title"
+    },
+    "description": {
+      "translate": "advancements.first_commission.descr"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "first_commission_0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 50
+  },
+  "parent": "emeraldcraft:root"
+}

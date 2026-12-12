@@ -1,9 +1,13 @@
 package com.zhouzhi.emeraldcraft;
 
+import com.zhouzhi.emeraldcraft.commands.TrustCommand;
 import com.zhouzhi.emeraldcraft.init.*;
 import com.zhouzhi.emeraldcraft.listening.*;
+import com.zhouzhi.emeraldcraft.network.TrustSyncMessage;
 import com.zhouzhi.emeraldcraft.procedures.enchantment.EnchantmentEffect;
-import net.kyrptonaught.customportalapi.api.CustomPortalBuilder;
+import com.zhouzhi.emeraldcraft.trade.AuctionSessions;
+import com.zhouzhi.emeraldcraft.trade.EmeraldTrades;
+import com.zhouzhi.emeraldcraft.trade.VanillaEmeraldTradeListening;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
@@ -15,8 +19,9 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.util.Tuple;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.util.thread.SidedThreadGroups;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
@@ -39,7 +44,8 @@ public class EmeraldCraft {
     public static final Logger LOGGER = LogManager.getLogger(EmeraldCraft.class);
     public static final String MOD_ID = "emeraldcraft";
 
-    public EmeraldCraft(IEventBus modEventBus) {
+    public EmeraldCraft(IEventBus modEventBus, ModContainer modContainer) {
+        modContainer.registerConfig(ModConfig.Type.COMMON, TrustConfig.SPEC);
         NeoForge.EVENT_BUS.register(this);
         ModBlocks.REGISTRY.register(modEventBus);
         ModItems.REGISTRY.register(modEventBus);
@@ -53,8 +59,16 @@ public class EmeraldCraft {
         NeoForge.EVENT_BUS.register(new AttackListening());
         NeoForge.EVENT_BUS.register(new MiningListening());
         NeoForge.EVENT_BUS.register(new TickListening());
+        NeoForge.EVENT_BUS.register(new ArmorVisualListening());
+        NeoForge.EVENT_BUS.register(new AdvancementListening());
         NeoForge.EVENT_BUS.register(new TargetListening());
-        modEventBus.addListener(this::registerPortal);
+        NeoForge.EVENT_BUS.register(new EmeraldTrades());
+        NeoForge.EVENT_BUS.register(new VanillaEmeraldTradeListening());
+        NeoForge.EVENT_BUS.register(new AuctionSessions());
+        NeoForge.EVENT_BUS.register(new VillageTrustListening());
+        NeoForge.EVENT_BUS.register(new VillagerAuraListening());
+        NeoForge.EVENT_BUS.register(new VillagerCommissionListening());
+        NeoForge.EVENT_BUS.register(new TrustCommand());
         modEventBus.addListener(this::registerNetworking);
         modEventBus.addListener(this::onGatherData);
     }
@@ -76,6 +90,7 @@ public class EmeraldCraft {
     private void registerNetworking(final RegisterPayloadHandlersEvent event) {
         final PayloadRegistrar registrar = event.registrar(MOD_ID);
         MESSAGES.forEach((id, networkMessage) -> registrar.playBidirectional(id, ((NetworkMessage) networkMessage).reader(), ((NetworkMessage) networkMessage).handler()));
+        registrar.playBidirectional(TrustSyncMessage.TYPE, TrustSyncMessage.STREAM_CODEC, TrustSyncMessage::handleData);
         networkingRegistered = true;
     }
 
@@ -110,9 +125,6 @@ public class EmeraldCraft {
 
         RegistrySetBuilder registryBuilder = new RegistrySetBuilder()
                 .add(Registries.ENCHANTMENT, ModEnchantments::bootstrap)
-                .add(Registries.DIMENSION_TYPE, ModDimensions::bootstrap)
-                .add(Registries.LEVEL_STEM, ModDimensions::bootstrapLevelStem)
-                .add(Registries.BIOME, ModBiomes::bootstrap)
                 .add(Registries.CONFIGURED_FEATURE, ModFeatures::bootstrapConfigured)
                 .add(Registries.PLACED_FEATURE, ModFeatures::bootstrapPlaced)
                 .add(Registries.DAMAGE_TYPE, ModDamageTypes::bootstrap);
@@ -132,13 +144,4 @@ public class EmeraldCraft {
                 new ModDamageTypeTagsProvider(output, newLookup, existingFileHelper));
     }
 
-    private void registerPortal(FMLCommonSetupEvent event) {
-        CustomPortalBuilder builder = CustomPortalBuilder.beginPortal()
-                .frameBlock(ModBlocks.REFINED_EMERALD_BLOCK.get())
-                .destDimID(ModDimensions.EMERALD_WORLD.location())
-                .onlyLightInOverworld()
-                .lightWithItem(ModItems.CONFLICT_EMERALD.get())
-                .tintColor(0x04FF4F);
-        builder.registerPortal();
-    }
 }

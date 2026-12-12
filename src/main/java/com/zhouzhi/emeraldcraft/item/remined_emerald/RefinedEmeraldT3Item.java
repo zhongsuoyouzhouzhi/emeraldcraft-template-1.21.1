@@ -1,5 +1,6 @@
 package com.zhouzhi.emeraldcraft.item.remined_emerald;
 
+import com.zhouzhi.emeraldcraft.explosion.EmeraldBlastQueue;
 import com.zhouzhi.emeraldcraft.init.ModBlocks;
 import com.zhouzhi.emeraldcraft.init.ModItems;
 import net.minecraft.MethodsReturnNonnullByDefault;
@@ -18,6 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
@@ -52,7 +54,7 @@ public class RefinedEmeraldT3Item extends Item {
 			if (player != null) {
 				player.getCooldowns().addCooldown(itemstack.getItem(), 150);
 				if (!world.isClientSide()) {
-					world.explode(null, x, y, z, 384, Level.ExplosionInteraction.BLOCK);
+					EmeraldBlastQueue.detonate(world, new Vec3(x + 0.5D, y + 0.5D, z + 0.5D), 384.0F);
 					send(1, player);
 				}
 			}
@@ -65,8 +67,8 @@ public class RefinedEmeraldT3Item extends Item {
 			if (world.isClientSide())
 				Minecraft.getInstance().gameRenderer.displayItemActivation(itemstack);
 			world.setBlock(BlockPos.containing(x, y, z), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
-			if (world instanceof Level _level && !_level.isClientSide())
-				_level.explode(null, x, y, z, 192, Level.ExplosionInteraction.BLOCK);
+			if (!world.isClientSide())
+				EmeraldBlastQueue.detonate(world, new Vec3(x + 0.5D, y + 0.5D, z + 0.5D), 192.0F);
 			if (player instanceof Player _player && !_player.level().isClientSide())
 				send(2, _player);
 		} else if ((world.getBlockState(BlockPos.containing(x, y, z))).getBlock() == ModBlocks.REFINED_EMERALD_BLOCK.get()) {
@@ -76,8 +78,8 @@ public class RefinedEmeraldT3Item extends Item {
 			if (world.isClientSide())
 				Minecraft.getInstance().gameRenderer.displayItemActivation(itemstack);
 			world.setBlock(BlockPos.containing(x, y, z), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
-			if (world instanceof Level _level && !_level.isClientSide())
-				_level.explode(null, x, y, z, 96, Level.ExplosionInteraction.BLOCK);
+			if (!world.isClientSide())
+				EmeraldBlastQueue.detonate(world, new Vec3(x + 0.5D, y + 0.5D, z + 0.5D), 96.0F);
 			if (player instanceof Player _player && !_player.level().isClientSide())
 				send(3, _player);
 		} else if ((world.getBlockState(BlockPos.containing(x, y, z))).getBlock() == net.minecraft.world.level.block.Blocks.EMERALD_BLOCK) {
@@ -87,8 +89,8 @@ public class RefinedEmeraldT3Item extends Item {
 			if (world.isClientSide())
 				Minecraft.getInstance().gameRenderer.displayItemActivation(itemstack);
 			world.setBlock(BlockPos.containing(x, y, z), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
-			if (world instanceof Level _level && !_level.isClientSide())
-				_level.explode(null, x, y, z, 32, Level.ExplosionInteraction.BLOCK);
+			if (!world.isClientSide())
+				EmeraldBlastQueue.detonate(world, new Vec3(x + 0.5D, y + 0.5D, z + 0.5D), 32.0F);
 			if (player instanceof Player _player && !_player.level().isClientSide())
 				send(4, _player);
 		} else if ((world.getBlockState(BlockPos.containing(x, y, z))).getBlock() == net.minecraft.world.level.block.Blocks.BEDROCK) {
@@ -98,8 +100,8 @@ public class RefinedEmeraldT3Item extends Item {
 			if (world.isClientSide())
 				Minecraft.getInstance().gameRenderer.displayItemActivation(itemstack);
 			world.setBlock(BlockPos.containing(x, y, z), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
-			if (world instanceof Level _level && !_level.isClientSide())
-				_level.explode(null, x, y, z, 768, Level.ExplosionInteraction.BLOCK);
+			if (!world.isClientSide())
+				EmeraldBlastQueue.detonate(world, new Vec3(x + 0.5D, y + 0.5D, z + 0.5D), 768.0F);
 			if (player instanceof Player _player && !_player.level().isClientSide()) {
 				Component name1 = Component.translatable("message.emeraldcraft.warning_5_1");
 				Component name2 = Component.translatable("message.emeraldcraft.warning_5_2");

@@ -1,6 +1,10 @@
 package com.zhouzhi.emeraldcraft.init;
 
 import com.zhouzhi.emeraldcraft.EmeraldCraft;
+import com.zhouzhi.emeraldcraft.item.building.ArchitectEmeraldItem;
+import com.zhouzhi.emeraldcraft.item.building.PatternEmeraldItem;
+import com.zhouzhi.emeraldcraft.item.combat.FrostEmeraldItem;
+import com.zhouzhi.emeraldcraft.item.combat.ThunderEmeraldItem;
 import com.zhouzhi.emeraldcraft.item.conflict_emerald.ConflictEmeraldItem;
 import com.zhouzhi.emeraldcraft.item.genesis_emerald.*;
 import com.zhouzhi.emeraldcraft.item.inferno_emerald.*;
@@ -9,6 +13,15 @@ import com.zhouzhi.emeraldcraft.item.oblivion_emerald.*;
 import com.zhouzhi.emeraldcraft.item.other.ConflictFragmentItem;
 import com.zhouzhi.emeraldcraft.item.other.EmeraldUpgradeCore;
 import com.zhouzhi.emeraldcraft.item.remined_emerald.*;
+import com.zhouzhi.emeraldcraft.item.support.EchoEmeraldItem;
+import com.zhouzhi.emeraldcraft.item.support.PassageEmeraldItem;
+import com.zhouzhi.emeraldcraft.item.support.WayfarerEmeraldItem;
+import com.zhouzhi.emeraldcraft.item.tools.HarvestEmeraldItem;
+import com.zhouzhi.emeraldcraft.item.tools.VeinEmeraldItem;
+import com.zhouzhi.emeraldcraft.item.trade.AuctionEmeraldItem;
+import com.zhouzhi.emeraldcraft.item.trade.BrokerEmeraldItem;
+import com.zhouzhi.emeraldcraft.item.trade.EmeraldLedgerItem;
+import com.zhouzhi.emeraldcraft.item.trade.EmeraldTokenItem;
 import com.zhouzhi.emeraldcraft.item.void_emerald.*;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -139,6 +152,41 @@ public class ModItems {
     public static final DeferredItem<Item> CONFLICT_FRAGMENT;
 
     // endregion
+    // region 其它绿宝石
+    public static final DeferredItem<Item> LEDGER_EMERALD;
+    public static final DeferredItem<Item> BROKER_EMERALD;
+    public static final DeferredItem<Item> AUCTION_EMERALD;
+    public static final DeferredItem<Item> EMERALD_TOKEN;
+    public static final DeferredItem<Item> VEIN_EMERALD;
+    public static final DeferredItem<Item> HARVEST_EMERALD;
+    public static final DeferredItem<Item> FROST_EMERALD;
+    public static final DeferredItem<Item> THUNDER_EMERALD;
+    public static final DeferredItem<Item> WAYFARER_EMERALD;
+    public static final DeferredItem<Item> ECHO_EMERALD;
+    public static final DeferredItem<Item> ARCHITECT_EMERALD;
+    public static final DeferredItem<Item> PATTERN_EMERALD;
+    public static final DeferredItem<Item> PASSAGE_EMERALD;
+    public static final DeferredItem<Item> EMERALD_LAMP;
+    public static final DeferredItem<Item> EMERALD_GLASS;
+
+    public static final DeferredItem<Item> VEIN_EMERALD_ORE_ITEM;
+    public static final DeferredItem<Item> HARVEST_EMERALD_ORE_ITEM;
+    public static final DeferredItem<Item> FROST_EMERALD_ORE_ITEM;
+    public static final DeferredItem<Item> THUNDER_EMERALD_ORE_ITEM;
+    public static final DeferredItem<Item> WAYFARER_EMERALD_ORE_ITEM;
+    public static final DeferredItem<Item> ECHO_EMERALD_ORE_ITEM;
+    public static final DeferredItem<Item> ARCHITECT_EMERALD_ORE_ITEM;
+    public static final DeferredItem<Item> PATTERN_EMERALD_ORE_ITEM;
+    public static final DeferredItem<Item> DEEPSLATE_VEIN_EMERALD_ORE_ITEM;
+    public static final DeferredItem<Item> DEEPSLATE_HARVEST_EMERALD_ORE_ITEM;
+    public static final DeferredItem<Item> DEEPSLATE_FROST_EMERALD_ORE_ITEM;
+    public static final DeferredItem<Item> DEEPSLATE_THUNDER_EMERALD_ORE_ITEM;
+    public static final DeferredItem<Item> DEEPSLATE_WAYFARER_EMERALD_ORE_ITEM;
+    public static final DeferredItem<Item> DEEPSLATE_ECHO_EMERALD_ORE_ITEM;
+    public static final DeferredItem<Item> DEEPSLATE_ARCHITECT_EMERALD_ORE_ITEM;
+    public static final DeferredItem<Item> DEEPSLATE_PATTERN_EMERALD_ORE_ITEM;
+
+    // endregion
     static {
         REFINED_EMERALD = REGISTRY.register("refined_emerald", RefinedEmeraldItem::new);
         REFINED_EMERALD_BLOCK = block(ModBlocks.REFINED_EMERALD_BLOCK, new Item.Properties().rarity(Rarity.RARE));
@@ -264,7 +312,39 @@ public class ModItems {
         );
         CONFLICT_FRAGMENT = REGISTRY.register("conflict_fragment", ConflictFragmentItem::new);
         CONFLICT_EMERALD = REGISTRY.register("conflict_emerald", ConflictEmeraldItem::new);
+        LEDGER_EMERALD = REGISTRY.register("ledger_emerald", EmeraldLedgerItem::new);
+        BROKER_EMERALD = REGISTRY.register("broker_emerald", BrokerEmeraldItem::new);
+        AUCTION_EMERALD = REGISTRY.register("auction_emerald", AuctionEmeraldItem::new);
+        EMERALD_TOKEN = REGISTRY.register("emerald_token", EmeraldTokenItem::new);
+        VEIN_EMERALD = REGISTRY.register("vein_emerald", VeinEmeraldItem::new);
+        HARVEST_EMERALD = REGISTRY.register("harvest_emerald", HarvestEmeraldItem::new);
+        FROST_EMERALD = REGISTRY.register("frost_emerald", FrostEmeraldItem::new);
+        THUNDER_EMERALD = REGISTRY.register("thunder_emerald", ThunderEmeraldItem::new);
+        WAYFARER_EMERALD = REGISTRY.register("wayfarer_emerald", WayfarerEmeraldItem::new);
+        ECHO_EMERALD = REGISTRY.register("echo_emerald", EchoEmeraldItem::new);
+        ARCHITECT_EMERALD = REGISTRY.register("architect_emerald", ArchitectEmeraldItem::new);
+        PATTERN_EMERALD = REGISTRY.register("pattern_emerald", PatternEmeraldItem::new);
+        PASSAGE_EMERALD = REGISTRY.register("passage_emerald", PassageEmeraldItem::new);
+        EMERALD_LAMP = block(ModBlocks.EMERALD_LAMP, new Item.Properties().rarity(Rarity.RARE));
+        EMERALD_GLASS = block(ModBlocks.EMERALD_GLASS, new Item.Properties().rarity(Rarity.UNCOMMON));
+        VEIN_EMERALD_ORE_ITEM = block(ModBlocks.VEIN_EMERALD_ORE);
+        HARVEST_EMERALD_ORE_ITEM = block(ModBlocks.HARVEST_EMERALD_ORE);
+        FROST_EMERALD_ORE_ITEM = block(ModBlocks.FROST_EMERALD_ORE);
+        THUNDER_EMERALD_ORE_ITEM = block(ModBlocks.THUNDER_EMERALD_ORE);
+        WAYFARER_EMERALD_ORE_ITEM = block(ModBlocks.WAYFARER_EMERALD_ORE);
+        ECHO_EMERALD_ORE_ITEM = block(ModBlocks.ECHO_EMERALD_ORE);
+        ARCHITECT_EMERALD_ORE_ITEM = block(ModBlocks.ARCHITECT_EMERALD_ORE);
+        PATTERN_EMERALD_ORE_ITEM = block(ModBlocks.PATTERN_EMERALD_ORE);
+        DEEPSLATE_VEIN_EMERALD_ORE_ITEM = block(ModBlocks.DEEPSLATE_VEIN_EMERALD_ORE);
+        DEEPSLATE_HARVEST_EMERALD_ORE_ITEM = block(ModBlocks.DEEPSLATE_HARVEST_EMERALD_ORE);
+        DEEPSLATE_FROST_EMERALD_ORE_ITEM = block(ModBlocks.DEEPSLATE_FROST_EMERALD_ORE);
+        DEEPSLATE_THUNDER_EMERALD_ORE_ITEM = block(ModBlocks.DEEPSLATE_THUNDER_EMERALD_ORE);
+        DEEPSLATE_WAYFARER_EMERALD_ORE_ITEM = block(ModBlocks.DEEPSLATE_WAYFARER_EMERALD_ORE);
+        DEEPSLATE_ECHO_EMERALD_ORE_ITEM = block(ModBlocks.DEEPSLATE_ECHO_EMERALD_ORE);
+        DEEPSLATE_ARCHITECT_EMERALD_ORE_ITEM = block(ModBlocks.DEEPSLATE_ARCHITECT_EMERALD_ORE);
+        DEEPSLATE_PATTERN_EMERALD_ORE_ITEM = block(ModBlocks.DEEPSLATE_PATTERN_EMERALD_ORE);
     }
+
 
     private static DeferredItem<Item> block(DeferredHolder<Block, Block> block) {
         return block(block, new Item.Properties());

@@ -129,7 +129,23 @@ public class ModTabs {
                 tabData.accept(ModItems.OBLIVION_EMERALD_ARMOR_BOOTS.get());
                 tabData.accept(ModItems.CONFLICT_FRAGMENT.get());
                 tabData.accept(ModItems.CONFLICT_EMERALD.get());
+                tabData.accept(ModItems.LEDGER_EMERALD.get());
+                tabData.accept(ModItems.BROKER_EMERALD.get());
+                tabData.accept(ModItems.AUCTION_EMERALD.get());
+                tabData.accept(ModItems.EMERALD_TOKEN.get());
+                tabData.accept(ModItems.VEIN_EMERALD.get());
+                tabData.accept(ModItems.HARVEST_EMERALD.get());
+                tabData.accept(ModItems.FROST_EMERALD.get());
+                tabData.accept(ModItems.THUNDER_EMERALD.get());
+                tabData.accept(ModItems.WAYFARER_EMERALD.get());
+                tabData.accept(ModItems.ECHO_EMERALD.get());
+                tabData.accept(ModItems.ARCHITECT_EMERALD.get());
+                tabData.accept(ModItems.PATTERN_EMERALD.get());
+                tabData.accept(ModItems.PASSAGE_EMERALD.get());
+                tabData.accept(ModBlocks.EMERALD_LAMP.get().asItem());
+                tabData.accept(ModBlocks.EMERALD_GLASS.get().asItem());
             }).withSearchBar().build());
+
 
     @SubscribeEvent
     public static void buildTabContentsVanilla(BuildCreativeModeTabContentsEvent tabData) {

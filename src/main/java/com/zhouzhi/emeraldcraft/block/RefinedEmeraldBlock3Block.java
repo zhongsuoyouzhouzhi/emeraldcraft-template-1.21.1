@@ -1,6 +1,8 @@
 package com.zhouzhi.emeraldcraft.block;
 
+import com.zhouzhi.emeraldcraft.explosion.EmeraldBlastQueue;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
@@ -10,6 +12,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
 public class RefinedEmeraldBlock3Block extends Block {
@@ -26,23 +29,7 @@ public class RefinedEmeraldBlock3Block extends Block {
 	@Override
 	public void wasExploded(@NotNull Level world, @NotNull BlockPos pos, @NotNull Explosion e) {
 		super.wasExploded(world, pos, e);
-		double x = pos.getX();
-		double y = pos.getY();
-		double z = pos.getZ();
-		if (!world.isClientSide()) {
-			boom(world, x, y, z);
-			_boom(world, x , y, z, 1);
-			_boom(world, x, y, z, -1);
-		}
-	}
-
-	private static void boom(Level level, double x, double y, double z) {
-		level.explode(null, x, y, z, 128, Level.ExplosionInteraction.BLOCK);
-	}
-	private static void _boom(Level level, double x, double y, double z,int i) {
-		final int a = 16;
-		boom(level,x + i * a, y, z);
-		boom(level, x, y + i * a, z);
-		boom(level, x, y, z + i * a);
+		if (world.isClientSide() || !(world instanceof ServerLevel level)) return;
+		EmeraldBlastQueue.startCascade(level, new Vec3(pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D), 144.0F);
 	}
 }

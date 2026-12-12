@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "emeraldcraft:genesis_emerald"
+    },
+    "title": {
+      "translate": "advancements.genesis_grace.title"
+    },
+    "description": {
+      "translate": "advancements.genesis_grace.descr"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "genesis_grace_0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 500
+  },
+  "parent": "emeraldcraft:fourth_enhancement"
+}

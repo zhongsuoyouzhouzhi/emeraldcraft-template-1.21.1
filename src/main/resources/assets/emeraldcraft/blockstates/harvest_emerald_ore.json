@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "emeraldcraft:block/harvest_emerald_ore"
+    }
+  }
+}

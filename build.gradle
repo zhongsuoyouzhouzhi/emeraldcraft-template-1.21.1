@@ -11,7 +11,6 @@ ext {
     rei_version = "lZgX5u2n"
     curios_api_version = "yohfFbgD"
     geckolib_version = "5874016" //4.7
-    custom_portal_version = "cpapireforged-neo-1.21.1:1.2.2"
 }
 
 tasks.named('wrapper', Wrapper).configure {
@@ -26,8 +25,12 @@ tasks.named('wrapper', Wrapper).configure {
 version = mod_version
 group = mod_group_id
 
+repositories.clear()
 repositories {
     // Add here additional repositories if required by some of the dependencies below.
+    maven { url = "https://neoforged.forgecdn.net/releases" }
+    maven { url = "https://neoforged.forgecdn.net/mojang-meta" }
+    maven { url = "https://libraries.minecraft.net/" }
     maven {
         name = "Jared's maven"
         url = "https://maven.blamejared.com/"
@@ -46,10 +49,6 @@ repositories {
     maven {
         name = "Shedaniel"
         url = "https://maven.shedaniel.me/"
-    }
-    maven {
-        name = "AzureDoom Mods"
-        url = "https://maven.azuredoom.com/mods"
     }
 }
 
@@ -156,8 +155,6 @@ dependencies {
     // endregion
 
 
-
-
     // region 仅开发使用
 
     localRuntime "mezz.jei:jei-${mc_version}-neoforge:${jei_version}"           //JEI
@@ -174,7 +171,6 @@ dependencies {
     // region 前置
     implementation "maven.modrinth:vvuO3ImH:${curios_api_version}"              //Curios API
     implementation "curse.maven:geckolib-388172:${geckolib_version}"            //Geckolib
-    implementation "net.kyrptonaught.customportalapi:${custom_portal_version}"  //Custom Portal API
     // endregion
 
 

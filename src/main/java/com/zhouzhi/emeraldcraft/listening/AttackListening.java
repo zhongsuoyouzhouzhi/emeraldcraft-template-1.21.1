@@ -552,4 +552,18 @@ public class AttackListening {
             target.setHealth(target.getHealth() + event.getNewDamage());
         }
     }
+
+    @SubscribeEvent
+    public void FrostEmeraldAttack(LivingDamageEvent.Pre event) {
+        LivingEntity target = event.getEntity();
+        if (target.level().isClientSide()) return;
+        if (!(event.getSource().getEntity() instanceof LivingEntity attacker)) return;
+        if (!attacker.getMainHandItem().is(ModItems.FROST_EMERALD.get())) return;
+        target.setTicksFrozen(Math.min(target.getTicksFrozen() + 100, target.getTicksRequiredToFreeze() * 2));
+        if (target.level() instanceof ServerLevel serverLevel) {
+            serverLevel.sendParticles(ParticleTypes.SNOWFLAKE,
+                    target.getX(), target.getY() + target.getBbHeight() * 0.5D, target.getZ(),
+                    8, 0.3D, 0.4D, 0.3D, 0.01D);
+        }
+    }
 }

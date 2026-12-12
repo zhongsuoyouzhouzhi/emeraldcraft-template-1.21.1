@@ -273,19 +273,12 @@ public class Use {
                     if (entity == source || entity.getUUID().equals(source.getUUID())) continue;
                     if (entity == source.getVehicle() || source.getPassengers().contains(entity)) continue;
                     if (entity.getTags().contains("void")) {
-                        boolean A, B, C;
-                        A = entity.isSilent();
-                        B = entity.isInvisible();
-                        C = entity.isInvulnerable();
                         entity.setInvisible(true);//隐身嗷
                         entity.setInvulnerable(false);//别给我无敌嗷
                         entity.setSilent(true);
                         killEntity(entity, source);
                         entity.removeTag("void");
                         if (entity.getType().equals(EntityType.ENDER_DRAGON)) {
-                            entity.setSilent(A);
-                            entity.setInvisible(B);
-                            entity.setInvulnerable(C);
                             continue;
                         }
                         serverLevel.sendParticles(
@@ -298,9 +291,6 @@ public class Use {
                         if (!entity.isAlive()) {
                             entity.moveTo(entity.getX(), -200, entity.getZ());
                         }
-                        entity.setSilent(A);
-                        entity.setInvisible(B);
-                        entity.setInvulnerable(C);
                     }
                 }
                 if (!SimpleUse.GameTypeGetter.isCreativeOrSpectator(source)) {
@@ -452,10 +442,6 @@ public class Use {
         if (targets.isEmpty()) return 0;
         int count = 0;
         for (LivingEntity entity : targets) {
-            boolean a, b, c;
-            a = entity.isSilent();
-            b = entity.isInvisible();
-            c = entity.isInvulnerable();
             entity.setSilent(true);//你得禁音不然吵
             entity.setInvisible(true);//得隐身啊
             entity.setInvulnerable(false);//不能无敌啊，无敌那不白写下面一段了
@@ -474,9 +460,6 @@ public class Use {
                     entity.moveTo(entity.getX(), -200, entity.getZ());
                 }
             }
-            entity.setSilent(a);
-            entity.setInvisible(b);
-            entity.setInvulnerable(c);
         }
         return count;
     }

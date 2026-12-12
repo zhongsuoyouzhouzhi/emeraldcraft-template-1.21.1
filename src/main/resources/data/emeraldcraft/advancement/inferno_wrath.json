@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "emeraldcraft:inferno_emerald"
+    },
+    "title": {
+      "translate": "advancements.inferno_wrath.title"
+    },
+    "description": {
+      "translate": "advancements.inferno_wrath.descr"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "inferno_wrath_0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 500
+  },
+  "parent": "emeraldcraft:fourth_enhancement"
+}

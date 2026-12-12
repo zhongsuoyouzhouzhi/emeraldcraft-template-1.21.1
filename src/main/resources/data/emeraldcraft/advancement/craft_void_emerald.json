@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "emeraldcraft:void_emerald"
+    },
+    "title": {
+      "translate": "advancements.craft_void_emerald.title"
+    },
+    "description": {
+      "translate": "advancements.craft_void_emerald.descr"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "craft_void_emerald_0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  },
+  "parent": "emeraldcraft:craft_refined_emerald"
+}
