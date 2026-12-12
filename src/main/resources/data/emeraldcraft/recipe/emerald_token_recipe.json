@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "emeraldcraft",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "emeraldcraft:refined_emerald"
+    }
+  ],
+  "result": {
+    "id": "emeraldcraft:emerald_token",
+    "count": 4
+  }
+}

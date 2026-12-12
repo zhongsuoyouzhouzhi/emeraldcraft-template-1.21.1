@@ -1,7 +1,6 @@
 package com.zhouzhi.emeraldcraft.listening;
 
 import com.zhouzhi.emeraldcraft.EmeraldCraft;
-import com.zhouzhi.emeraldcraft.entity.EmeraldGuardianEntity;
 import com.zhouzhi.emeraldcraft.init.ModEntities;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -13,12 +12,9 @@ import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 public class RegisterSpawnPlacementsListening {
     @SubscribeEvent
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {
-        event.register(
-                ModEntities.EMERALD_GUARDIAN.get(),
-                SpawnPlacementTypes.ON_GROUND,
+        event.register(ModEntities.EMERALD_GUARDIAN.get(), SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                EmeraldGuardianEntity::checkMobSpawnRules,
-                RegisterSpawnPlacementsEvent.Operation.REPLACE
-        );
+                (type, level, spawnType, pos, random) -> level.getBlockState(pos.below()).isSolidRender(level, pos.below()),
+                RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 }

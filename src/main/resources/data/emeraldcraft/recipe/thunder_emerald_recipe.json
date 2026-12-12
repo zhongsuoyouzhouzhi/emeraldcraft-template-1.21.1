@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "emeraldcraft",
+  "category": "equipment",
+  "pattern": [
+    " C ",
+    "CEC",
+    " L "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "E": {
+      "item": "emeraldcraft:refined_emerald"
+    },
+    "L": {
+      "item": "minecraft:lightning_rod"
+    }
+  },
+  "result": {
+    "id": "emeraldcraft:thunder_emerald",
+    "count": 1
+  }
+}

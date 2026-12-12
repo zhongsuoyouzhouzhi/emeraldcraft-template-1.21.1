@@ -1,6 +1,22 @@
 {
   "replace": false,
   "values": [
-    "emeraldcraft:refined_emerald_block"
+    "emeraldcraft:refined_emerald_block",
+    "emeraldcraft:vein_emerald_ore",
+    "emeraldcraft:harvest_emerald_ore",
+    "emeraldcraft:frost_emerald_ore",
+    "emeraldcraft:thunder_emerald_ore",
+    "emeraldcraft:wayfarer_emerald_ore",
+    "emeraldcraft:echo_emerald_ore",
+    "emeraldcraft:architect_emerald_ore",
+    "emeraldcraft:pattern_emerald_ore",
+    "emeraldcraft:deepslate_vein_emerald_ore",
+    "emeraldcraft:deepslate_harvest_emerald_ore",
+    "emeraldcraft:deepslate_frost_emerald_ore",
+    "emeraldcraft:deepslate_thunder_emerald_ore",
+    "emeraldcraft:deepslate_wayfarer_emerald_ore",
+    "emeraldcraft:deepslate_echo_emerald_ore",
+    "emeraldcraft:deepslate_architect_emerald_ore",
+    "emeraldcraft:deepslate_pattern_emerald_ore"
   ]
 }

@@ -150,6 +150,31 @@ public class EmeraldcraftCuriosIntegration {
                 },
                 ModItems.OBLIVION_EMERALD.get()
         );
+
+        event.registerItem(
+                CuriosCapability.ITEM,
+                (stack, context) -> new ICurio() {
+                    @Override
+                    public ItemStack getStack() {
+                        return stack;
+                    }
+
+                    @Override
+                    public void curioTick(SlotContext slotContext) {
+                        if (slotContext.entity() instanceof LivingEntity living) {
+                            living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 1, false, false));
+                            living.addEffect(new MobEffectInstance(MobEffects.JUMP, 40, 0, false, false));
+                            living.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 40, 0, false, false));
+                        }
+                    }
+
+                    @Override
+                    public boolean canEquip(SlotContext slotContext) {
+                        return true;
+                    }
+                },
+                ModItems.WAYFARER_EMERALD.get()
+        );
     }
 
     private static void infernoEmerald(LivingEntity living) {

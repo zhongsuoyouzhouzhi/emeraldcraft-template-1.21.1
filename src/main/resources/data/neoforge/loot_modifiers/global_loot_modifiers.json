@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "entries": [
+    "emeraldcraft:add_enchant_book",
+    "emeraldcraft:functional_gems_mansion",
+    "emeraldcraft:functional_gems_plains",
+    "emeraldcraft:functional_gems_desert",
+    "emeraldcraft:functional_gems_library"
+  ]
+}

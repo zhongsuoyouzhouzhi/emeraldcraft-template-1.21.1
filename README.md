@@ -8,12 +8,6 @@ to use their special skills.
 
 ---
 
-$$
-damage = time^2-10*time+10
-$$
-
----
-
 ## License
 
 Mod License:Apache License

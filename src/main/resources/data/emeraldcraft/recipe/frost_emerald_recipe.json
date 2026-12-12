@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "emeraldcraft",
+  "category": "equipment",
+  "pattern": [
+    "IPI",
+    "PEP",
+    "IPI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:blue_ice"
+    },
+    "P": {
+      "item": "minecraft:packed_ice"
+    },
+    "E": {
+      "item": "emeraldcraft:refined_emerald"
+    }
+  },
+  "result": {
+    "id": "emeraldcraft:frost_emerald",
+    "count": 1
+  }
+}

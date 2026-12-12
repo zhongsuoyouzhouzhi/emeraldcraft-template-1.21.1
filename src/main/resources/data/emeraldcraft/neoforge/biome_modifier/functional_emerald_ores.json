@@ -1,0 +1,15 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "emeraldcraft:vein_emerald_ore_pf",
+    "emeraldcraft:harvest_emerald_ore_pf",
+    "emeraldcraft:frost_emerald_ore_pf",
+    "emeraldcraft:thunder_emerald_ore_pf",
+    "emeraldcraft:wayfarer_emerald_ore_pf",
+    "emeraldcraft:echo_emerald_ore_pf",
+    "emeraldcraft:architect_emerald_ore_pf",
+    "emeraldcraft:pattern_emerald_ore_pf"
+  ],
+  "step": "underground_ores"
+}

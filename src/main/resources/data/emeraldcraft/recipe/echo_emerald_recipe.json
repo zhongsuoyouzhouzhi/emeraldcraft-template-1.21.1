@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "emeraldcraft",
+  "category": "equipment",
+  "pattern": [
+    " S ",
+    "SES",
+    " P "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:echo_shard"
+    },
+    "E": {
+      "item": "emeraldcraft:refined_emerald"
+    },
+    "P": {
+      "item": "minecraft:ender_pearl"
+    }
+  },
+  "result": {
+    "id": "emeraldcraft:echo_emerald",
+    "count": 1
+  }
+}

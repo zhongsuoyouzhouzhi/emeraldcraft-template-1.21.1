@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "emeraldcraft",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "GEG",
+    " T "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:emerald"
+    },
+    "E": {
+      "item": "emeraldcraft:refined_emerald"
+    },
+    "T": {
+      "item": "emeraldcraft:emerald_token"
+    }
+  },
+  "result": {
+    "id": "emeraldcraft:broker_emerald",
+    "count": 1
+  }
+}
