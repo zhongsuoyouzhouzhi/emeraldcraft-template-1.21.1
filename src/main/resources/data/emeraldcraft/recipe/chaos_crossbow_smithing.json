@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "emeraldcraft:chaos_emerald"
+  },
+  "base": {
+    "tag": "emeraldcraft:crossbows"
+  },
+  "addition": {
+    "tag": "emeraldcraft:mushrooms"
+  },
+  "result": {
+    "id": "emeraldcraft:chaos_crossbow",
+    "count": 1
+  }
+}

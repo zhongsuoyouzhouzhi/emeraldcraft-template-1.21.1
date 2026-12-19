@@ -24,6 +24,7 @@ public class ModMobEffects {
     public static final DeferredHolder<MobEffect, MobEffect> SUPPRESS = REGISTRY.register("suppress", SuppressMobEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> THROUGH_FLAME = REGISTRY.register("through_flame", ThroughFlameMobEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> VOID = REGISTRY.register("void", VoidMobEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> CHAOS = REGISTRY.register("chaos", ChaosMobEffect::new);
 
     @SubscribeEvent
     public static void onEffectRemoved(MobEffectEvent.Remove event) {

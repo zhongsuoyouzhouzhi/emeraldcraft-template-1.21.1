@@ -1,0 +1,6 @@
+{
+  "parent": "emeraldcraft:item/chaos_crossbow",
+  "textures": {
+    "layer0": "emeraldcraft:item/chaos_crossbow_pulling_0"
+  }
+}

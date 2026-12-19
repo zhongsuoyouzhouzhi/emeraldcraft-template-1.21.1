@@ -3,20 +3,23 @@
   "group": "emeraldcraft",
   "category": "misc",
   "pattern": [
-    "aa",
-    "b ",
-    "b "
+    "aba",
+    "bcb",
+    "aba"
   ],
   "key": {
     "a": {
       "item": "emeraldcraft:refined_emerald_t_2"
     },
     "b": {
-      "item": "minecraft:stick"
+      "item": "minecraft:amethyst_shard"
+    },
+    "c": {
+      "item": "minecraft:nether_star"
     }
   },
   "result": {
-    "id": "emeraldcraft:emerald_hoe_t_2",
-    "count": 1
+    "id": "emeraldcraft:mutation_emerald",
+    "count": 2
   }
 }

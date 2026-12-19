@@ -272,5 +272,21 @@
   "block.emeraldcraft.deepslate_wayfarer_emerald_ore": "Deepslate Wayfarer Emerald Ore",
   "block.emeraldcraft.deepslate_echo_emerald_ore": "Deepslate Echo Emerald Ore",
   "block.emeraldcraft.deepslate_architect_emerald_ore": "Deepslate Architect Emerald Ore",
-  "block.emeraldcraft.deepslate_pattern_emerald_ore": "Deepslate Pattern Emerald Ore"
+  "block.emeraldcraft.deepslate_pattern_emerald_ore": "Deepslate Pattern Emerald Ore",
+  "item.emeraldcraft.chaos_emerald": "Chaos Emerald",
+  "item.emeraldcraft.chaos_crossbow": "Chaos Emerald Crossbow",
+  "effect.emeraldcraft.chaos": "Chaos",
+  "tooltip.emeraldcraft.chaos_crossbow.base_damage": "Base Damage: %s",
+  "item.minecraft.potion.effect.chaos_potion": "Potion of Chaos",
+  "item.minecraft.splash_potion.effect.chaos_potion": "Splash Potion of Chaos",
+  "item.minecraft.lingering_potion.effect.chaos_potion": "Lingering Potion of Chaos",
+  "item.minecraft.tipped_arrow.effect.chaos_potion": "Arrow of Chaos",
+  "advancements.craft_chaos_crossbow.title": "Chaos Unleashed",
+  "advancements.craft_chaos_crossbow.descr": "Forge a Chaos Crossbow",
+  "item.emeraldcraft.mutation_emerald": "Mutation Emerald",
+  "mutation.emeraldcraft.storm": "Storm",
+  "mutation.emeraldcraft.avalanche": "Avalanche",
+  "mutation.emeraldcraft.meltdown": "Meltdown",
+  "mutation.emeraldcraft.inundate": "Inundation",
+  "mutation.emeraldcraft.burial": "Burial"
 }

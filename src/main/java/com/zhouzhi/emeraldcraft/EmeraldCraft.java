@@ -3,6 +3,7 @@ package com.zhouzhi.emeraldcraft;
 import com.zhouzhi.emeraldcraft.commands.TrustCommand;
 import com.zhouzhi.emeraldcraft.init.*;
 import com.zhouzhi.emeraldcraft.listening.*;
+import com.zhouzhi.emeraldcraft.network.MutationDisguiseMessage;
 import com.zhouzhi.emeraldcraft.network.TrustSyncMessage;
 import com.zhouzhi.emeraldcraft.procedures.enchantment.EnchantmentEffect;
 import com.zhouzhi.emeraldcraft.trade.AuctionSessions;
@@ -53,6 +54,7 @@ public class EmeraldCraft {
         ModTabs.REGISTRY.register(modEventBus);
         ModPotions.REGISTRY.register(modEventBus);
         ModMobEffects.REGISTRY.register(modEventBus);
+        ModDataComponents.REGISTRY.register(modEventBus);
         ModAttributes.REGISTRY.register(modEventBus);
         NeoForge.EVENT_BUS.register(new ShieldBlockListening());
         NeoForge.EVENT_BUS.register(new EnchantmentEffect());
@@ -91,6 +93,7 @@ public class EmeraldCraft {
         final PayloadRegistrar registrar = event.registrar(MOD_ID);
         MESSAGES.forEach((id, networkMessage) -> registrar.playBidirectional(id, ((NetworkMessage) networkMessage).reader(), ((NetworkMessage) networkMessage).handler()));
         registrar.playBidirectional(TrustSyncMessage.TYPE, TrustSyncMessage.STREAM_CODEC, TrustSyncMessage::handleData);
+        registrar.playBidirectional(MutationDisguiseMessage.TYPE, MutationDisguiseMessage.STREAM_CODEC, MutationDisguiseMessage::handle);
         networkingRegistered = true;
     }
 

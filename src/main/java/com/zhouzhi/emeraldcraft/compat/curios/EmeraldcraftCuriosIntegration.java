@@ -175,6 +175,22 @@ public class EmeraldcraftCuriosIntegration {
                 },
                 ModItems.WAYFARER_EMERALD.get()
         );
+
+        event.registerItem(
+                CuriosCapability.ITEM,
+                (stack, context) -> new ICurio() {
+                    @Override
+                    public ItemStack getStack() {
+                        return stack;
+                    }
+
+                    @Override
+                    public boolean canEquip(SlotContext slotContext) {
+                        return true;
+                    }
+                },
+                ModItems.MUTATION_EMERALD.get()
+        );
     }
 
     private static void infernoEmerald(LivingEntity living) {

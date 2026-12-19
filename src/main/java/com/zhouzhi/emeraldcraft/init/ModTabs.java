@@ -6,6 +6,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
@@ -129,6 +131,12 @@ public class ModTabs {
                 tabData.accept(ModItems.OBLIVION_EMERALD_ARMOR_BOOTS.get());
                 tabData.accept(ModItems.CONFLICT_FRAGMENT.get());
                 tabData.accept(ModItems.CONFLICT_EMERALD.get());
+                tabData.accept(ModItems.CHAOS_EMERALD.get());
+                tabData.accept(ModItems.CHAOS_CROSSBOW.get());
+                tabData.accept(PotionContents.createItemStack(Items.POTION, ModPotions.CHAOS_POTION));
+                tabData.accept(PotionContents.createItemStack(Items.SPLASH_POTION, ModPotions.CHAOS_POTION));
+                tabData.accept(PotionContents.createItemStack(Items.LINGERING_POTION, ModPotions.CHAOS_POTION));
+                tabData.accept(ModItems.MUTATION_EMERALD.get());
                 tabData.accept(ModItems.LEDGER_EMERALD.get());
                 tabData.accept(ModItems.BROKER_EMERALD.get());
                 tabData.accept(ModItems.AUCTION_EMERALD.get());
@@ -193,6 +201,7 @@ public class ModTabs {
             tabData.accept(ModItems.OBLIVION_EMERALD_SHOVEL.get());
             tabData.accept(ModItems.OBLIVION_EMERALD_HOE.get());
         } else if (tabData.getTabKey() == CreativeModeTabs.COMBAT) {
+            tabData.accept(ModItems.CHAOS_CROSSBOW.get());
             tabData.accept(ModItems.IRON_SWORD_INLAID_WITH_REFINED_EMERALD.get());
             tabData.accept(ModItems.EMERALD_SWORD.get());
             tabData.accept(ModItems.IRON_SWORD_INLAID_WITH_REFINED_EMERALD_T2.get());
@@ -268,6 +277,8 @@ public class ModTabs {
             tabData.accept(ModItems.INFERNO_EMERALD.get());
             tabData.accept(ModItems.OBLIVION_EMERALD.get());
             tabData.accept(ModItems.CONFLICT_EMERALD.get());
+            tabData.accept(ModItems.CHAOS_EMERALD.get());
+            tabData.accept(ModItems.MUTATION_EMERALD.get());
         } else if (tabData.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             tabData.accept(ModItems.EMERALD_GUARDIAN_SPAWN_EGG.get());
         }

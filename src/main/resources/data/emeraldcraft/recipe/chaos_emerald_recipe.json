@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "emeraldcraft",
+  "category": "misc",
+  "pattern": [
+    "a b",
+    "dcd",
+    "b a"
+  ],
+  "key": {
+    "a": {
+      "tag": "emeraldcraft:mushrooms"
+    },
+    "b": {
+      "item": "minecraft:bone_meal"
+    },
+    "c": {
+      "item": "emeraldcraft:refined_emerald"
+    },
+    "d": {
+      "item": "emeraldcraft:emerald_token"
+    }
+  },
+  "result": {
+    "id": "emeraldcraft:chaos_emerald",
+    "count": 1
+  }
+}

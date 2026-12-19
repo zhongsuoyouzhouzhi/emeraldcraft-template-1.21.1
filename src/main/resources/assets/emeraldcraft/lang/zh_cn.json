@@ -272,5 +272,21 @@
   "block.emeraldcraft.deepslate_wayfarer_emerald_ore": "深层旅者绿宝石矿石",
   "block.emeraldcraft.deepslate_echo_emerald_ore": "深层回声绿宝石矿石",
   "block.emeraldcraft.deepslate_architect_emerald_ore": "深层建筑师绿宝石矿石",
-  "block.emeraldcraft.deepslate_pattern_emerald_ore": "深层纹样绿宝石矿石"
+  "block.emeraldcraft.deepslate_pattern_emerald_ore": "深层纹样绿宝石矿石",
+  "item.emeraldcraft.chaos_emerald": "混乱绿宝石",
+  "item.emeraldcraft.chaos_crossbow": "混乱绿宝石弩",
+  "effect.emeraldcraft.chaos": "混乱",
+  "tooltip.emeraldcraft.chaos_crossbow.base_damage": "基础伤害：%s",
+  "item.minecraft.potion.effect.chaos_potion": "混乱药水",
+  "item.minecraft.splash_potion.effect.chaos_potion": "喷溅型混乱药水",
+  "item.minecraft.lingering_potion.effect.chaos_potion": "滞留型混乱药水",
+  "item.minecraft.tipped_arrow.effect.chaos_potion": "混乱之箭",
+  "advancements.craft_chaos_crossbow.title": "混乱降临",
+  "advancements.craft_chaos_crossbow.descr": "锻造一把混乱弩",
+  "item.emeraldcraft.mutation_emerald": "异变绿宝石",
+  "mutation.emeraldcraft.storm": "风暴",
+  "mutation.emeraldcraft.avalanche": "雪崩",
+  "mutation.emeraldcraft.meltdown": "熔毁",
+  "mutation.emeraldcraft.inundate": "淹没",
+  "mutation.emeraldcraft.burial": "埋葬"
 }

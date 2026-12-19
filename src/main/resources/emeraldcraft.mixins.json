@@ -3,6 +3,7 @@
   "package": "com.zhouzhi.emeraldcraft.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "HighEnchantabilityMixin",
     "LiquidBlockMixin"
   ],
   "injectors": {
@@ -10,5 +11,11 @@
   },
   "overwrites": {
     "requireAnnotations": true
-  }
+  },
+  "client": [
+    "client.EntityDisguiseRenderMixin",
+    "client.KeyboardInputMixin",
+    "client.MinecraftMixin",
+    "client.MouseHandlerMixin"
+  ]
 }

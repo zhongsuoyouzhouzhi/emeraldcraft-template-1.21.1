@@ -1,10 +1,7 @@
 package com.zhouzhi.emeraldcraft.init;
 
 import com.zhouzhi.emeraldcraft.EmeraldCraft;
-import com.zhouzhi.emeraldcraft.entity.EmeraldGuardianEntity;
-import com.zhouzhi.emeraldcraft.entity.EmeraldProjectileEntity;
-import com.zhouzhi.emeraldcraft.entity.GenesisEmeraldArrow;
-import com.zhouzhi.emeraldcraft.entity.ThrownInfernoEmeraldTrident;
+import com.zhouzhi.emeraldcraft.entity.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -42,6 +39,23 @@ public class ModEntities {
                             .clientTrackingRange(4)
                             .updateInterval(20)
                             .build("genesis_emerald_arrow"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ChaosArrow>> CHAOS_ARROW =
+            REGISTRY.register("chaos_arrow",
+                    () -> EntityType.Builder.<ChaosArrow>of(ChaosArrow::new, MobCategory.MISC)
+                            .sized(0.5F, 0.5F)
+                            .clientTrackingRange(4)
+                            .updateInterval(20)
+                            .build("chaos_arrow"));
+
+
+    public static final DeferredHolder<EntityType<?>, EntityType<MutationEmeraldProjectile>> MUTATION_EMERALD_PROJECTILE =
+            REGISTRY.register("mutation_emerald_projectile",
+                    () -> EntityType.Builder.<MutationEmeraldProjectile>of(MutationEmeraldProjectile::new, MobCategory.MISC)
+                            .sized(0.25F, 0.25F)
+                            .clientTrackingRange(4)
+                            .updateInterval(10)
+                            .build("mutation_emerald_projectile"));
 
     // Start of user code block custom entities
     // End of user code block custom entities

@@ -272,5 +272,21 @@
   "block.emeraldcraft.deepslate_wayfarer_emerald_ore": "深層旅者綠寶石礦石",
   "block.emeraldcraft.deepslate_echo_emerald_ore": "深層迴聲綠寶石礦石",
   "block.emeraldcraft.deepslate_architect_emerald_ore": "深層建築師綠寶石礦石",
-  "block.emeraldcraft.deepslate_pattern_emerald_ore": "深層紋樣綠寶石礦石"
+  "block.emeraldcraft.deepslate_pattern_emerald_ore": "深層紋樣綠寶石礦石",
+  "item.emeraldcraft.chaos_emerald": "混亂綠寶石",
+  "item.emeraldcraft.chaos_crossbow": "混亂綠寶石弩",
+  "effect.emeraldcraft.chaos": "混亂",
+  "tooltip.emeraldcraft.chaos_crossbow.base_damage": "基礎傷害：%s",
+  "item.minecraft.potion.effect.chaos_potion": "混亂藥水",
+  "item.minecraft.splash_potion.effect.chaos_potion": "噴濺型混亂藥水",
+  "item.minecraft.lingering_potion.effect.chaos_potion": "滯留型混亂藥水",
+  "item.minecraft.tipped_arrow.effect.chaos_potion": "混亂之箭",
+  "advancements.craft_chaos_crossbow.title": "混亂降臨",
+  "advancements.craft_chaos_crossbow.descr": "鍛造一把混亂弩",
+  "item.emeraldcraft.mutation_emerald": "異變綠寶石",
+  "mutation.emeraldcraft.storm": "風暴",
+  "mutation.emeraldcraft.avalanche": "雪崩",
+  "mutation.emeraldcraft.meltdown": "熔毀",
+  "mutation.emeraldcraft.inundate": "淹沒",
+  "mutation.emeraldcraft.burial": "埋葬"
 }

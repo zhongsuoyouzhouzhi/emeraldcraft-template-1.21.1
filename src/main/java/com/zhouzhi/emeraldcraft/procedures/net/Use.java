@@ -564,10 +564,14 @@ public class Use {
         Vec3 center = player.position().add(0, 1, 0); //中心获取
         AABB aabb = AABB.ofSize(center, 8, 2, 8);
 
-        List<LivingEntity> targets = serverLevel.getEntitiesOfClass(LivingEntity.class, aabb, e -> e != player && !e.isInvulnerable()); //伤害部分
+        List<LivingEntity> targets = serverLevel.getEntitiesOfClass(LivingEntity.class, aabb, e -> e != player && e.isAlive() && !e.isInvulnerable()); //伤害部分
         for (LivingEntity target : targets) {
+            if (!target.isAlive()) {
+                continue;
+            }
             target.igniteForSeconds(6);
-            target.hurt(target.damageSources().inFire(), 40);
+            target.invulnerableTime = 0;
+            target.hurt(player.damageSources().playerAttack(player), 40.0F);
         }
 
         for (double r = 0.5; r <= 4.5; r += 0.5) { //特效部分

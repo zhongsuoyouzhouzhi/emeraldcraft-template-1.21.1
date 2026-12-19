@@ -1,6 +1,7 @@
 package com.zhouzhi.emeraldcraft.init;
 
 import com.zhouzhi.emeraldcraft.EmeraldCraft;
+import com.zhouzhi.emeraldcraft.client.renderer.ChaosArrowRenderer;
 import com.zhouzhi.emeraldcraft.client.renderer.CustomTridentRenderer;
 import com.zhouzhi.emeraldcraft.client.renderer.EmeraldGuardianRenderer;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -16,6 +17,8 @@ public class ModEntityRenderers {
     @SubscribeEvent
     public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.EMERALD_PROJECTILE.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(ModEntities.MUTATION_EMERALD_PROJECTILE.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(ModEntities.CHAOS_ARROW.get(), ChaosArrowRenderer::new);
         event.registerEntityRenderer(ModEntities.EMERALD_GUARDIAN.get(), EmeraldGuardianRenderer::new);
     }
 
