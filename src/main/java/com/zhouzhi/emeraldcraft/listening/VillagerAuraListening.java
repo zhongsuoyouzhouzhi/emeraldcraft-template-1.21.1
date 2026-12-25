@@ -9,7 +9,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
@@ -26,10 +26,10 @@ public class VillagerAuraListening {
             boolean oblivion = VillageTrust.hasOblivionPower(player);
             boolean inferno = VillageTrust.hasInfernoPower(player);
             if (!genesis && !oblivion && !inferno) continue;
-            List<Villager> villagers = VillageTrust.villagersNear(level, player, 16.0D);
-            for (Villager villager : villagers) {
+            List<LivingEntity> villagers = VillageTrust.villagersLikeNear(level, player.position(), 16.0D);
+            for (LivingEntity villager : villagers) {
                 if (genesis) {
-                    VillageTrust.add(villager, player, TrustConfig.GENESIS_GAIN.get());
+                    VillageTrust.addEntity(villager, player, TrustConfig.GENESIS_GAIN.get(), true);
                     level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
                             villager.getX(), villager.getY() + 2.0D, villager.getZ(),
                             3, 0.3D, 0.3D, 0.3D, 0.0D);
@@ -39,7 +39,7 @@ public class VillagerAuraListening {
                     int max = Math.max(min, TrustConfig.OBLIVION_MAX.get());
                     int amount = min + level.getRandom().nextInt(max - min + 1);
                     boolean positive = level.getRandom().nextBoolean();
-                    VillageTrust.add(villager, player, positive ? amount : -amount);
+                    VillageTrust.addEntity(villager, player, positive ? amount : -amount, true);
                     level.sendParticles(ParticleTypes.WITCH,
                             villager.getX(), villager.getY() + 1.8D, villager.getZ(),
                             3, 0.4D, 0.4D, 0.4D, 0.01D);
@@ -63,7 +63,7 @@ public class VillagerAuraListening {
                 level.sendParticles(ParticleTypes.FLAME,
                         player.getX(), player.getY() + 1.0D, player.getZ(),
                         4, 0.5D, 0.6D, 0.5D, 0.01D);
-                for (Villager villager : villagers) {
+                for (LivingEntity villager : villagers) {
                     if (level.getRandom().nextInt(4) == 0) {
                         level.playSound(null, villager.blockPosition(), SoundEvents.VILLAGER_NO, SoundSource.NEUTRAL, 0.6F, 1.3F);
                     }

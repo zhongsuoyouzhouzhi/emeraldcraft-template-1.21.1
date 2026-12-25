@@ -1,7 +1,8 @@
 package com.zhouzhi.emeraldcraft.listening;
 
+
 import com.zhouzhi.emeraldcraft.init.ModItems;
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
+import com.zhouzhi.emeraldcraft.util.entity.ArmorUtils;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -35,11 +36,11 @@ public class AdvancementListening {
             return;
         }
         for (ServerPlayer player : event.getServer().getPlayerList().getPlayers()) {
-            if (SimpleUse.GenesisArmorNumber(player) == 4) {
+            if (ArmorUtils.GenesisArmorNumber(player) == 4) {
                 award(player, "genesis_grace");
-            } else if (SimpleUse.InfernoArmorNumber(player) == 4) {
+            } else if (ArmorUtils.InfernoArmorNumber(player) == 4) {
                 award(player, "inferno_wrath");
-            } else if (SimpleUse.OblivionArmorNumber(player) == 4) {
+            } else if (ArmorUtils.OblivionArmorNumber(player) == 4) {
                 award(player, "oblivion_void");
             }
         }

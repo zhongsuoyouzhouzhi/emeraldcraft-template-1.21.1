@@ -1,6 +1,8 @@
 package com.zhouzhi.emeraldcraft.item.support;
 
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
+
+import com.zhouzhi.emeraldcraft.util.entity.GameModeUtils;
+import com.zhouzhi.emeraldcraft.util.message.MessageUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -44,7 +46,7 @@ public class PassageEmeraldItem extends Item {
         }
         Vec3 destination = findDestination(serverLevel, player);
         if (destination == null) {
-            SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.passage_failed"), true);
+            MessageUtils.send(player, Component.translatable("message.emeraldcraft.passage_failed"), true);
             return InteractionResultHolder.fail(stack);
         }
         Vec3 origin = player.position();
@@ -60,11 +62,11 @@ public class PassageEmeraldItem extends Item {
                 destination.x, destination.y + 1.0D, destination.z,
                 60, 0.5D, 1.0D, 0.5D, 0.3D);
         serverLevel.playSound(null, destination.x, destination.y, destination.z, SoundEvents.PORTAL_TRAVEL, SoundSource.PLAYERS, 1.0F, 1.0F);
-        if (!SimpleUse.GameTypeGetter.isCreativeOrSpectator(player)) {
+        if (!GameModeUtils.isCreativeOrSpectator(player)) {
             stack.shrink(1);
         }
         player.getCooldowns().addCooldown(this, 40);
-        SimpleUse.Message.send(player, Component.translatable(
+        MessageUtils.send(player, Component.translatable(
                 "message.emeraldcraft.passage_teleport",
                 (int) Math.floor(destination.x),
                 (int) Math.floor(destination.z)

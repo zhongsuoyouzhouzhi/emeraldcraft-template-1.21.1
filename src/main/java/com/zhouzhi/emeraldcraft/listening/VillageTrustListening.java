@@ -1,10 +1,12 @@
 package com.zhouzhi.emeraldcraft.listening;
 
+
+import com.zhouzhi.emeraldcraft.compat.mca.VillagerCompat;
 import com.zhouzhi.emeraldcraft.init.TrustConfig;
 import com.zhouzhi.emeraldcraft.network.TrustSyncMessage;
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
-import com.zhouzhi.emeraldcraft.procedures.compress.TagChange;
 import com.zhouzhi.emeraldcraft.trade.VillageTrust;
+import com.zhouzhi.emeraldcraft.util.ComponentData;
+import com.zhouzhi.emeraldcraft.util.message.MessageUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -37,21 +39,22 @@ public class VillageTrustListening {
     public void onVillagerDamage(LivingDamageEvent.Pre event) {
         LivingEntity target = event.getEntity();
         if (target.level().isClientSide()) return;
-        if (!(target instanceof Villager villager)) return;
+        if (!VillagerCompat.isVillager(target)) return;
+        LivingEntity villager = target;
         if (event.getNewDamage() <= 0.0F) return;
         if (!(event.getSource().getEntity() instanceof Player player)) return;
         if (!(target.level() instanceof ServerLevel level)) return;
         if (event.getNewDamage() >= target.getHealth()) return;
-        VillageTrust.add(villager, player, -effectivePenalty(villager, player, TrustConfig.ATTACK_VICTIM_PENALTY.get()));
+        VillageTrust.addEntity(villager, player, -effectivePenalty(villager, player, TrustConfig.ATTACK_VICTIM_PENALTY.get()), true);
         int witnesses = penalizeWitnesses(level, villager, player, TrustConfig.ATTACK_WITNESS_PENALTY.get());
         level.sendParticles(ParticleTypes.ANGRY_VILLAGER,
                 villager.getX(), villager.getY() + 2.0D, villager.getZ(),
                 6, 0.3D, 0.2D, 0.3D, 0.0D);
         level.playSound(null, villager.blockPosition(), SoundEvents.VILLAGER_NO, SoundSource.NEUTRAL, 1.0F, 1.0F);
         if (witnesses > 0) {
-            SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.trust_down_nearby", witnesses), true);
+            MessageUtils.send(player, Component.translatable("message.emeraldcraft.trust_down_nearby", witnesses), true);
         } else {
-            SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.trust_down_victim"), true);
+            MessageUtils.send(player, Component.translatable("message.emeraldcraft.trust_down_victim"), true);
         }
         angerGolems(level, villager.position(), player);
     }
@@ -60,7 +63,8 @@ public class VillageTrustListening {
     public void onVillagerDeath(LivingDeathEvent event) {
         LivingEntity target = event.getEntity();
         if (target.level().isClientSide()) return;
-        if (!(target instanceof Villager villager)) return;
+        if (!VillagerCompat.isVillager(target)) return;
+        LivingEntity villager = target;
         if (!(event.getSource().getEntity() instanceof Player player)) return;
         if (!(target.level() instanceof ServerLevel level)) return;
         int witnesses = penalizeWitnesses(level, villager, player, TrustConfig.KILL_WITNESS_PENALTY.get());
@@ -72,7 +76,7 @@ public class VillageTrustListening {
                 8, 0.3D, 0.3D, 0.3D, 0.01D);
         level.playSound(null, villager.blockPosition(), SoundEvents.VILLAGER_NO, SoundSource.NEUTRAL, 1.4F, 0.8F);
         if (witnesses > 0) {
-            SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.trust_down_nearby", witnesses), true);
+            MessageUtils.send(player, Component.translatable("message.emeraldcraft.trust_down_nearby", witnesses), true);
         }
         angerGolems(level, villager.position(), player);
     }
@@ -83,8 +87,8 @@ public class VillageTrustListening {
         if (!event.getEffectInstance().getEffect().is(MobEffects.HERO_OF_THE_VILLAGE)) return;
         if (!(player.level() instanceof ServerLevel level)) return;
         int day = (int) (level.getDayTime() / 24000L);
-        if (TagChange.getOrCreateComponent(player, "hero_trust_day", -1) == day) return;
-        TagChange.saveComponent(player, "hero_trust_day", day);
+        if (ComponentData.getOrCreateComponent(player, "hero_trust_day", -1) == day) return;
+        ComponentData.saveComponent(player, "hero_trust_day", day);
         List<Villager> villagers = VillageTrust.villagersNear(level, player.position(), TrustConfig.HERO_RADIUS.get());
         for (Villager villager : villagers) {
             VillageTrust.add(villager, player, TrustConfig.HERO_GAIN.get());
@@ -96,7 +100,7 @@ public class VillageTrustListening {
                 player.getX(), player.getY() + 1.0D, player.getZ(),
                 20, 1.5D, 1.0D, 1.5D, 0.2D);
         level.playSound(null, player.blockPosition(), SoundEvents.VILLAGER_CELEBRATE, SoundSource.NEUTRAL, 1.0F, 1.0F);
-        SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.hero_trust", TrustConfig.HERO_GAIN.get()), false);
+        MessageUtils.send(player, Component.translatable("message.emeraldcraft.hero_trust", TrustConfig.HERO_GAIN.get()), false);
     }
 
     @SubscribeEvent
@@ -144,12 +148,12 @@ public class VillageTrustListening {
                 }
                 fearing = true;
             }
-            boolean shown = TagChange.getOrCreateComponent(player, "trust_fear_shown", false);
+            boolean shown = ComponentData.getOrCreateComponent(player, "trust_fear_shown", false);
             if (fearing && !shown) {
-                TagChange.saveComponent(player, "trust_fear_shown", true);
-                SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.trust_fear"), true);
+                ComponentData.saveComponent(player, "trust_fear_shown", true);
+                MessageUtils.send(player, Component.translatable("message.emeraldcraft.trust_fear"), true);
             } else if (!fearing && shown) {
-                TagChange.saveComponent(player, "trust_fear_shown", false);
+                ComponentData.saveComponent(player, "trust_fear_shown", false);
             }
             angerGolemsIfHated(level, player);
         }
@@ -160,9 +164,9 @@ public class VillageTrustListening {
             if (!(player.level() instanceof ServerLevel level)) continue;
             List<TrustSyncMessage.Entry> entries = new java.util.ArrayList<>();
             if (TrustConfig.NAMEPLATE_ENABLED.get()) {
-                for (Villager villager : VillageTrust.villagersNear(level, player, TrustConfig.NAMEPLATE_RANGE.get())) {
+                for (LivingEntity villager : VillageTrust.villagersLikeNear(level, player.position(), TrustConfig.NAMEPLATE_RANGE.get())) {
                     entries.add(new TrustSyncMessage.Entry(String.valueOf(villager.getId()),
-                            VillageTrust.get(villager, player)));
+                            VillageTrust.getEntity(villager, player)));
                 }
             }
             PacketDistributor.sendToPlayer(player, new TrustSyncMessage(TrustSyncMessage.MODE_ENTITY, entries));
@@ -173,7 +177,7 @@ public class VillageTrustListening {
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             if (!(player.level() instanceof ServerLevel level)) continue;
             int day = (int) (level.getDayTime() / 24000L);
-            int lastDay = TagChange.getOrCreateComponent(player, "raid_day", -10000);
+            int lastDay = ComponentData.getOrCreateComponent(player, "raid_day", -10000);
             if (day - lastDay < TrustConfig.RAID_COOLDOWN_DAYS.get()) continue;
             List<Villager> villagers = VillageTrust.villagersNear(level, player, 32.0D);
             if (villagers.isEmpty()) continue;
@@ -183,9 +187,9 @@ public class VillageTrustListening {
             if (level.getRandom().nextDouble() >= TrustConfig.RAID_CHANCE.get()) continue;
             BlockPos pos = villagers.get(0).blockPosition();
             if (level.getRaids().createOrExtendRaid(player, pos) != null) {
-                TagChange.saveComponent(player, "raid_day", day);
+                ComponentData.saveComponent(player, "raid_day", day);
                 level.playSound(null, player.blockPosition(), SoundEvents.PILLAGER_AMBIENT, SoundSource.NEUTRAL, 1.5F, 0.8F);
-                SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.raid_triggered"), false);
+                MessageUtils.send(player, Component.translatable("message.emeraldcraft.raid_triggered"), false);
             }
         }
     }
@@ -213,22 +217,22 @@ public class VillageTrustListening {
         }
     }
 
-    private static int effectivePenalty(Villager villager, Player player, int base) {
-        if (VillageTrust.get(villager, player) >= TrustConfig.TRUST_ELITE_THRESHOLD.get()) {
+    private static int effectivePenalty(LivingEntity villager, Player player, int base) {
+        if (VillageTrust.getEntity(villager, player) >= TrustConfig.TRUST_ELITE_THRESHOLD.get()) {
             return Math.max(TrustConfig.ELITE_PENALTY_FLOOR.get(),
                     base / Math.max(1, TrustConfig.ELITE_PENALTY_DIVISOR.get()));
         }
         return base;
     }
 
-    private int penalizeWitnesses(ServerLevel level, Villager victim, Player player, int penalty) {
-        List<Villager> villagers = VillageTrust.villagersNear(level, victim.position(), TrustConfig.WITNESS_RADIUS.get());
+    private int penalizeWitnesses(ServerLevel level, LivingEntity victim, Player player, int penalty) {
+        List<LivingEntity> villagers = VillageTrust.villagersLikeNear(level, victim.position(), TrustConfig.WITNESS_RADIUS.get());
         villagers.sort(Comparator.comparingDouble(villager -> villager.distanceToSqr(victim)));
         int affected = 0;
-        for (Villager witness : villagers) {
+        for (LivingEntity witness : villagers) {
             if (witness == victim || witness.isSleeping()) continue;
             if (affected >= TrustConfig.WITNESS_CAP.get()) break;
-            VillageTrust.add(witness, player, -effectivePenalty(witness, player, penalty));
+            VillageTrust.addEntity(witness, player, -effectivePenalty(witness, player, penalty), true);
             affected++;
         }
         return affected;

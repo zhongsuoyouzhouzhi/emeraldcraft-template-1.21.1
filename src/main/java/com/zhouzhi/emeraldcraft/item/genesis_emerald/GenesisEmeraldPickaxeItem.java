@@ -1,7 +1,8 @@
 package com.zhouzhi.emeraldcraft.item.genesis_emerald;
 
+
 import com.zhouzhi.emeraldcraft.init.ModItems;
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
+import com.zhouzhi.emeraldcraft.util.block.BlockBreaker;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
@@ -69,7 +70,7 @@ public class GenesisEmeraldPickaxeItem extends PickaxeItem {
                     for (int dz = -radius; dz <= radius; dz++) {
                         var pos = position.north(dx).below(dy).west(dz);
                         var state = world.getBlockState(pos);
-                        if (SimpleUse.isStone(state.getBlock())) {
+                        if (BlockBreaker.isStone(state.getBlock())) {
                             serverPlayer.gameMode.destroyBlock(pos);
                             world.levelEvent(2001, pos, Block.getId(state));
                         }

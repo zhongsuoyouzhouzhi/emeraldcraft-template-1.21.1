@@ -1,6 +1,8 @@
 package com.zhouzhi.emeraldcraft.item.support;
 
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
+
+import com.zhouzhi.emeraldcraft.util.entity.GameModeUtils;
+import com.zhouzhi.emeraldcraft.util.message.MessageUtils;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -43,7 +45,7 @@ public class WayfarerEmeraldItem extends Item {
         BlockHitResult hit = serverLevel.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
         Vec3 target = hit.getType() == HitResult.Type.MISS ? to : hit.getLocation().subtract(look.scale(0.5D));
         if (!serverLevel.noCollision(player, player.getBoundingBox().move(target.subtract(player.position())))) {
-            SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.wayfarer_blocked"), true);
+            MessageUtils.send(player, Component.translatable("message.emeraldcraft.wayfarer_blocked"), true);
             return InteractionResultHolder.fail(stack);
         }
         serverLevel.sendParticles(ParticleTypes.PORTAL,
@@ -54,7 +56,7 @@ public class WayfarerEmeraldItem extends Item {
                 target.x, target.y + 1.0D, target.z,
                 24, 0.3D, 0.6D, 0.3D, 0.05D);
         serverLevel.playSound(null, target.x, target.y, target.z, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.8F, 1.2F);
-        if (!SimpleUse.GameTypeGetter.isCreativeOrSpectator(player)) {
+        if (!GameModeUtils.isCreativeOrSpectator(player)) {
             stack.hurtAndBreak(10, serverLevel, player, item -> {
             });
         }

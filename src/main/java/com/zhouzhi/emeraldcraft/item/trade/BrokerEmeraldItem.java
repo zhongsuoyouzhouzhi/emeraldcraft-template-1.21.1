@@ -1,7 +1,9 @@
 package com.zhouzhi.emeraldcraft.item.trade;
 
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
+
 import com.zhouzhi.emeraldcraft.trade.VillageTrust;
+import com.zhouzhi.emeraldcraft.util.entity.GameModeUtils;
+import com.zhouzhi.emeraldcraft.util.message.MessageUtils;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -38,7 +40,7 @@ public class BrokerEmeraldItem extends Item {
         }
         MerchantOffers offers = villager.getOffers();
         if (offers.isEmpty()) {
-            SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.broker_no_offer"), true);
+            MessageUtils.send(player, Component.translatable("message.emeraldcraft.broker_no_offer"), true);
             return InteractionResult.CONSUME;
         }
         villager.restock();
@@ -50,14 +52,14 @@ public class BrokerEmeraldItem extends Item {
                 villager.getX(), villager.getY() + 1.2D, villager.getZ(),
                 16, 0.5D, 0.6D, 0.5D, 0.02D);
         serverLevel.playSound(null, villager.blockPosition(), SoundEvents.VILLAGER_TRADE, SoundSource.NEUTRAL, 1.0F, 1.0F);
-        if (!SimpleUse.GameTypeGetter.isCreativeOrSpectator(player)) {
+        if (!GameModeUtils.isCreativeOrSpectator(player)) {
             stack.hurtAndBreak(4, serverLevel, player, item -> {
             });
         }
         player.getCooldowns().addCooldown(this, 600);
         int trust = VillageTrust.add(villager, player, 8);
-        SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.broker_success", 3), true);
-        SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.trust_up_villager", trust), true);
+        MessageUtils.send(player, Component.translatable("message.emeraldcraft.broker_success", 3), true);
+        MessageUtils.send(player, Component.translatable("message.emeraldcraft.trust_up_villager", trust), true);
         return InteractionResult.CONSUME;
     }
 }

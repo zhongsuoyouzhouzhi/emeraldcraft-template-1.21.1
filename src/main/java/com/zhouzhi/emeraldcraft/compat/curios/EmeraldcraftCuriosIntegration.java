@@ -1,14 +1,21 @@
 package com.zhouzhi.emeraldcraft.compat.curios;
 
+
+import com.google.common.collect.Multimap;
+import com.zhouzhi.emeraldcraft.compat.ironsspellbooks.IronsAttributesCompat;
 import com.zhouzhi.emeraldcraft.init.ModItems;
 import com.zhouzhi.emeraldcraft.init.ModMobEffects;
 import com.zhouzhi.emeraldcraft.init.ModTags;
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
-import com.zhouzhi.emeraldcraft.procedures.net.Use;
+import com.zhouzhi.emeraldcraft.util.entity.ArmorUtils;
+import com.zhouzhi.emeraldcraft.util.item.ItemUtils;
+import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
@@ -51,10 +58,10 @@ public class EmeraldcraftCuriosIntegration {
                                 var item_main = living.getMainHandItem();
                                 var item_off = living.getOffhandItem();
                                 if (item_main.is(ModTags.GENESIS_EMERALD_TOOLS) && item_main.isDamaged()) {
-                                    Use.subDamageValue(item_main, 100);
+                                    ItemUtils.subDamageValue(item_main, 100);
                                 }
                                 if (item_off.is(ModTags.GENESIS_EMERALD_TOOLS) && item_off.isDamaged()) {
-                                    Use.subDamageValue(item_off, 100);
+                                    ItemUtils.subDamageValue(item_off, 100);
                                 }
                             }
                             if (living.isUnderWater()) {
@@ -63,6 +70,11 @@ public class EmeraldcraftCuriosIntegration {
                                 }
                             }
                         }
+                    }
+
+                    @Override
+                    public Multimap<Holder<Attribute>, AttributeModifier> getAttributeModifiers(SlotContext slotContext, ResourceLocation slotId) {
+                        return IronsAttributesCompat.curioModifiers("genesis_emerald", slotId);
                     }
 
                     @Override
@@ -91,7 +103,7 @@ public class EmeraldcraftCuriosIntegration {
                             } else if (living.getItemInHand(InteractionHand.MAIN_HAND).is(ModTags.INFERNO_EMERALD_TOOLS) || living.getItemInHand(InteractionHand.OFF_HAND).is(ModTags.INFERNO_EMERALD_TOOLS)) {
                                 living.extinguishFire();
                                 infernoEmerald(living);
-                            } else if (SimpleUse.InfernoArmorNumber(living) == 4) {
+                            } else if (ArmorUtils.InfernoArmorNumber(living) == 4) {
                                 infernoEmerald(living);
                                 living.addEffect(new MobEffectInstance(MobEffects.HEAL, 1, 4, false, false));
                             }
@@ -100,13 +112,18 @@ public class EmeraldcraftCuriosIntegration {
                                 var item_main = living.getMainHandItem();
                                 var item_off = living.getOffhandItem();
                                 if (item_main.is(ModTags.INFERNO_EMERALD_TOOLS) && item_main.isDamaged()) {
-                                    Use.subDamageValue(item_main, 50);
+                                    ItemUtils.subDamageValue(item_main, 50);
                                 }
                                 if (item_off.is(ModTags.INFERNO_EMERALD_TOOLS) && item_off.isDamaged()) {
-                                    Use.subDamageValue(item_off, 50);
+                                    ItemUtils.subDamageValue(item_off, 50);
                                 }
                             }
                         }
+                    }
+
+                    @Override
+                    public Multimap<Holder<Attribute>, AttributeModifier> getAttributeModifiers(SlotContext slotContext, ResourceLocation slotId) {
+                        return IronsAttributesCompat.curioModifiers("inferno_emerald", slotId);
                     }
 
                     @Override
@@ -130,7 +147,7 @@ public class EmeraldcraftCuriosIntegration {
                         if (slotContext.entity() instanceof LivingEntity living) {
                             living.addEffect(new MobEffectInstance(ModMobEffects.VOID, 10, 8, false, false));
                             if (living.isInWaterRainOrBubble()) {
-                                Use.subDamageValue(stack, 1);
+                                ItemUtils.subDamageValue(stack, 1);
                                 checkAndDamageTool(living.getMainHandItem());
                                 checkAndDamageTool(living.getOffhandItem());
                             }
@@ -139,8 +156,13 @@ public class EmeraldcraftCuriosIntegration {
 
                     private void checkAndDamageTool(ItemStack item) {
                         if (item.is(ModTags.OBLIVION_EMERALD_TOOLS) && item.isDamaged()) {
-                            Use.subDamageValue(item, 5);
+                            ItemUtils.subDamageValue(item, 5);
                         }
+                    }
+
+                    @Override
+                    public Multimap<Holder<Attribute>, AttributeModifier> getAttributeModifiers(SlotContext slotContext, ResourceLocation slotId) {
+                        return IronsAttributesCompat.curioModifiers("oblivion_emerald", slotId);
                     }
 
                     @Override

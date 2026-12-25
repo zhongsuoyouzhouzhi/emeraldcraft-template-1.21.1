@@ -1,9 +1,11 @@
 package com.zhouzhi.emeraldcraft.client.renderer;
 
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.zhouzhi.emeraldcraft.client.ShieldRenderCompat;
+import com.zhouzhi.emeraldcraft.client.ShieldRenderUtils;
 import com.zhouzhi.emeraldcraft.init.ModItems;
-import com.zhouzhi.emeraldcraft.procedures.net.Use;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.ShieldModel;
 import net.minecraft.client.model.geom.ModelLayers;
@@ -39,11 +41,11 @@ public class CustomVoidEmeraldShieldRenderer extends BlockEntityWithoutLevelRend
         boolean blocking = false;
         var player = mc.player;
         if (player != null) {
-            blocking = Use.Render.isBlocking(player, stack, ModItems.VOID_EMERALD_SHIELD);
+            blocking = ShieldRenderUtils.isBlocking(player, stack, ModItems.VOID_EMERALD_SHIELD);
         }
 
-        if (blocking) {
-            Use.Render.render(context, poseStack);
+        if (blocking && !ShieldRenderCompat.externalHandlesBlockingRender(stack.getItem())) {
+            ShieldRenderUtils.render(context, poseStack);
         }
 
         VertexConsumer vertexConsumer = ItemRenderer.getFoilBufferDirect(

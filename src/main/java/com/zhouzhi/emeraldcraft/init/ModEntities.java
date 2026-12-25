@@ -57,6 +57,31 @@ public class ModEntities {
                             .updateInterval(10)
                             .build("mutation_emerald_projectile"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<GiantThrownTrident>> GIANT_TRIDENT =
+            REGISTRY.register("giant_trident",
+                    () -> EntityType.Builder.<GiantThrownTrident>of(GiantThrownTrident::new, MobCategory.MISC)
+                            .sized(GiantThrownTrident.RENDER_SCALE * 0.5F, GiantThrownTrident.RENDER_SCALE * 0.5F)
+                            .setShouldReceiveVelocityUpdates(true)
+                            .clientTrackingRange(32)
+                            .updateInterval(1)
+                            .build("giant_trident"));
+    public static final DeferredHolder<EntityType<?>, EntityType<FlyingSwordEntity>> FLYING_SWORD =
+            REGISTRY.register("flying_sword",
+                    () -> EntityType.Builder.<FlyingSwordEntity>of(FlyingSwordEntity::new, MobCategory.MISC)
+                            .sized(0.8F, 0.8F)
+                            .setShouldReceiveVelocityUpdates(false)
+                            .clientTrackingRange(16)
+                            .updateInterval(1)
+                            .build("flying_sword"));
+    public static final DeferredHolder<EntityType<?>, EntityType<GiantSwordEntity>> GIANT_SWORD =
+            REGISTRY.register("giant_sword",
+                    () -> EntityType.Builder.<GiantSwordEntity>of(GiantSwordEntity::new, MobCategory.MISC)
+                            .sized(4.0F, 4.0F)
+                            .setShouldReceiveVelocityUpdates(false)
+                            .clientTrackingRange(32)
+                            .updateInterval(1)
+                            .build("giant_sword"));
+
     // Start of user code block custom entities
     // End of user code block custom entities
     private static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> register(String registryname, EntityType.Builder<T> entityTypeBuilder) {

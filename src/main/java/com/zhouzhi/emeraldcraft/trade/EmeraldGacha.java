@@ -1,7 +1,8 @@
 package com.zhouzhi.emeraldcraft.trade;
 
+
 import com.zhouzhi.emeraldcraft.init.ModItems;
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
+import com.zhouzhi.emeraldcraft.util.message.MessageUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -169,7 +170,7 @@ public final class EmeraldGacha {
             case RARE -> ChatFormatting.AQUA;
             case EPIC -> ChatFormatting.LIGHT_PURPLE;
         };
-        SimpleUse.Message.send(player, Component.translatable(
+        MessageUtils.send(player, Component.translatable(
                 "message.emeraldcraft.gacha_result",
                 lot.stack().getHoverName(),
                 lot.stack().getCount()
@@ -189,7 +190,7 @@ public final class EmeraldGacha {
             if (i > 0) text.append(Component.literal("、"));
             text.append(Component.literal(lot.stack().getHoverName().getString() + "×" + lot.stack().getCount()));
         }
-        SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.gacha_summary", text).withStyle(color), false);
+        MessageUtils.send(player, Component.translatable("message.emeraldcraft.gacha_summary", text).withStyle(color), false);
     }
 
     public static void playEffect(Player player, ServerLevel level, boolean big) {

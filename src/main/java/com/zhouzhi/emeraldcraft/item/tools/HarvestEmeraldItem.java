@@ -1,6 +1,7 @@
 package com.zhouzhi.emeraldcraft.item.tools;
 
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
+
+import com.zhouzhi.emeraldcraft.util.entity.GameModeUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -62,7 +63,7 @@ public class HarvestEmeraldItem extends Item {
                 24, RADIUS * 0.8D, 1.0D, RADIUS * 0.8D, 0.02D);
         serverLevel.playSound(null, origin, SoundEvents.BONE_MEAL_USE, SoundSource.BLOCKS, 1.0F, 0.9F);
         if (player != null) {
-            if (!SimpleUse.GameTypeGetter.isCreativeOrSpectator(player)) {
+            if (!GameModeUtils.isCreativeOrSpectator(player)) {
                 stack.hurtAndBreak(5, serverLevel, player, item -> {
                 });
             }

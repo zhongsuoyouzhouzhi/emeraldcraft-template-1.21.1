@@ -1,12 +1,13 @@
 package com.zhouzhi.emeraldcraft.item.remined_emerald;
 
+
 import com.zhouzhi.emeraldcraft.explosion.EmeraldBlastQueue;
 import com.zhouzhi.emeraldcraft.init.ModAttributes;
 import com.zhouzhi.emeraldcraft.init.ModBlocks;
 import com.zhouzhi.emeraldcraft.init.ModItems;
 import com.zhouzhi.emeraldcraft.init.ModMobEffects;
-import com.zhouzhi.emeraldcraft.procedures.compress.DamageALL;
-import com.zhouzhi.emeraldcraft.procedures.compress.MobEffectALL;
+import com.zhouzhi.emeraldcraft.util.combat.AreaDamageUtils;
+import com.zhouzhi.emeraldcraft.util.effect.AreaEffectUtils;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementProgress;
@@ -179,13 +180,13 @@ public class RefinedEmeraldPlusItem extends Item {
     public boolean hurtEnemy(@ParametersAreNonnullByDefault ItemStack itemstack, @ParametersAreNonnullByDefault LivingEntity entity, @ParametersAreNonnullByDefault LivingEntity sourceEntity) {
         boolean r = super.hurtEnemy(itemstack, entity, sourceEntity);
         Level world = entity.level();
-        DamageALL.execute(world, sourceEntity, 22.5f, 10, 10, 10, false);
+        AreaDamageUtils.execute(world, sourceEntity, 22.5f, 10, 10, 10, false);
         MobEffectInstance[] effects = new MobEffectInstance[]{
                 new MobEffectInstance(MobEffects.POISON, 300, 5, false, false),
                 new MobEffectInstance(MobEffects.BLINDNESS, 360, 3, false, false),
                 new MobEffectInstance(ModMobEffects.SUPPRESS, 360, 5, false, false)
         };
-        MobEffectALL.execute(world, entity.getX(), entity.getY(), entity.getZ(), effects, 15, 15, 15, sourceEntity);
+        AreaEffectUtils.execute(world, entity.getX(), entity.getY(), entity.getZ(), effects, 15, 15, 15, sourceEntity);
         return r;
     }
 }

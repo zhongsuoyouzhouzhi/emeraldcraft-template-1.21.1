@@ -4,7 +4,9 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "HighEnchantabilityMixin",
-    "LiquidBlockMixin"
+    "LiquidBlockMixin",
+    "TridentItemMixin",
+    "VillagerTradeMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -14,6 +16,7 @@
   },
   "client": [
     "client.EntityDisguiseRenderMixin",
+    "client.ItemRendererMixin",
     "client.KeyboardInputMixin",
     "client.MinecraftMixin",
     "client.MouseHandlerMixin"

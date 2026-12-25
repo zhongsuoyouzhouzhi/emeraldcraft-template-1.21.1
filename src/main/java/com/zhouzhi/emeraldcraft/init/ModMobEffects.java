@@ -1,9 +1,10 @@
 package com.zhouzhi.emeraldcraft.init;
 
+
 import com.zhouzhi.emeraldcraft.EmeraldCraft;
 import com.zhouzhi.emeraldcraft.potion.*;
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
-import com.zhouzhi.emeraldcraft.procedures.compress.TagChange;
+import com.zhouzhi.emeraldcraft.util.ComponentData;
+import com.zhouzhi.emeraldcraft.util.entity.EntityEffectUtils;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
@@ -27,9 +28,20 @@ public class ModMobEffects {
     public static final DeferredHolder<MobEffect, MobEffect> CHAOS = REGISTRY.register("chaos", ChaosMobEffect::new);
 
     @SubscribeEvent
+    public static void onEffectAdded(MobEffectEvent.Added event) {
+        MobEffectInstance effectInstance = event.getEffectInstance();
+        if (effectInstance != null && event.getEntity() instanceof Player player) {
+            FlightAbilityManager.onAdded(player, effectInstance.getEffect().value());
+        }
+    }
+
+    @SubscribeEvent
     public static void onEffectRemoved(MobEffectEvent.Remove event) {
         MobEffectInstance effectInstance = event.getEffectInstance();
         if (effectInstance != null) {
+            if (event.getEntity() instanceof Player player) {
+                FlightAbilityManager.onRemoved(player, effectInstance.getEffect().value());
+            }
             expireEffects(event.getEntity(), effectInstance);
         }
     }
@@ -38,58 +50,31 @@ public class ModMobEffects {
     public static void onEffectExpired(MobEffectEvent.Expired event) {
         MobEffectInstance effectInstance = event.getEffectInstance();
         if (effectInstance != null) {
+            if (event.getEntity() instanceof Player player) {
+                FlightAbilityManager.onRemoved(player, effectInstance.getEffect().value());
+            }
             expireEffects(event.getEntity(), effectInstance);
         }
     }
 
     private static void expireEffects(Entity entity, MobEffectInstance effectInstance) {
-        if (effectInstance.getEffect().is(EMERALD_ATTACH)) {
-            if (entity instanceof Player player) {
-                if (!player.getAbilities().instabuild) {
-                    if (!(player.hasEffect(VOID) || player.hasEffect(THROUGH_FLAME))) {
-                        player.getAbilities().mayfly = false;
-                        player.getAbilities().flying = false;
-                        player.onUpdateAbilities();
-                    }
-                }
-            }
-        } else if (effectInstance.getEffect().is(SUPPRESS)) {
+        if (effectInstance.getEffect().is(SUPPRESS)) {
             if (!entity.getCommandSenderWorld().isClientSide()) {
                 DamageSource magicDamage = entity.getCommandSenderWorld().damageSources().magic();
-                int num = TagChange.getOrCreateComponent(entity, "suppress", 0);
+                int num = ComponentData.getOrCreateComponent(entity, "suppress", 0);
                 if (num >= 3) {
-                    float damage = 0.72f * ((SimpleUse.getEffectLevel(entity, ModMobEffects.SUPPRESS) + 7.5f) * 2);//12.24,13.68,15.12
-                    num = TagChange.getOrCreateComponent(entity, "suppress_end", 0);
-                    TagChange.saveComponent(entity, "suppress_end", num);
+                    float damage = 0.72f * ((EntityEffectUtils.getEffectLevel(entity, ModMobEffects.SUPPRESS) + 7.5f) * 2);
+                    num = ComponentData.getOrCreateComponent(entity, "suppress_end", 0);
+                    ComponentData.saveComponent(entity, "suppress_end", num);
                     if (num >= 6) {
-                        entity.hurt(magicDamage, damage * 0.35f);//25.704,28.728,31.752
-                        TagChange.saveComponent(entity, "suppress_end", 0);
+                        entity.hurt(magicDamage, damage * 0.35f);
+                        ComponentData.saveComponent(entity, "suppress_end", 0);
                     } else {
                         entity.hurt(magicDamage, damage);
-                        TagChange.saveComponent(entity, "suppress_end", ++num);
+                        ComponentData.saveComponent(entity, "suppress_end", ++num);
                     }
                 } else {
-                    entity.hurt(magicDamage, 0.05f * ((SimpleUse.getEffectLevel(entity, ModMobEffects.SUPPRESS) + 8) * 9));//4.05,4.5,4.95
-                }
-            }
-        } else if (effectInstance.getEffect().is(VOID)) {
-            if (entity instanceof Player player) {
-                if (!player.getAbilities().instabuild) {
-                    if (!(player.hasEffect(EMERALD_ATTACH) || player.hasEffect(THROUGH_FLAME))) {
-                        player.getAbilities().mayfly = false;
-                        player.getAbilities().flying = false;
-                        player.onUpdateAbilities();
-                    }
-                }
-            }
-        } else if (effectInstance.getEffect().is(THROUGH_FLAME)) {
-            if (entity instanceof Player player) {
-                if (!player.getAbilities().instabuild) {
-                    if (!(player.hasEffect(EMERALD_ATTACH) || player.hasEffect(VOID))) {
-                        player.getAbilities().mayfly = false;
-                        player.getAbilities().flying = false;
-                        player.onUpdateAbilities();
-                    }
+                    entity.hurt(magicDamage, 0.05f * ((EntityEffectUtils.getEffectLevel(entity, ModMobEffects.SUPPRESS) + 8) * 9));
                 }
             }
         }

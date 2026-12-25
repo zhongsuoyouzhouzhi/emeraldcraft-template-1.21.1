@@ -1,5 +1,8 @@
 package com.zhouzhi.emeraldcraft.item.inferno_emerald;
 
+import com.zhouzhi.emeraldcraft.compat.epicfight.EpicFightCompat;
+import com.zhouzhi.emeraldcraft.entity.GiantThrownTrident;
+import com.zhouzhi.emeraldcraft.entity.GiantTridentFactory;
 import com.zhouzhi.emeraldcraft.entity.ThrownInfernoEmeraldTrident;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -20,6 +23,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.projectile.ThrownTrident;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TridentItem;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
@@ -35,7 +39,8 @@ public class InfernoEmeraldTridentItem extends TridentItem {
     private static final float ATTACK_DAMAGE = 15.0F;
     private static final float ATTACK_SPEED = -2.8F;
     private static final int BAR_COLOR = FastColor.ARGB32.color(0, 225, 52, 29);
-    public InfernoEmeraldTridentItem(Properties  properties) {
+
+    public InfernoEmeraldTridentItem(Properties properties) {
         super(properties);
     }
 
@@ -63,32 +68,40 @@ public class InfernoEmeraldTridentItem extends TridentItem {
                     if (!level.isClientSide) {
                         stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
                         if (f == 0.0F) {
-                            ThrownInfernoEmeraldTrident trident = new ThrownInfernoEmeraldTrident(level, player, stack);
+                            ThrownTrident trident;
+                            if (GiantTridentFactory.isGiantTrident(level, stack)) {
+                                trident = new GiantThrownTrident(level, player, stack);
+                            } else {
+                                ThrownInfernoEmeraldTrident infernoTrident = new ThrownInfernoEmeraldTrident(level, player, stack);
+                                infernoTrident.setPickupItemStackFromItem(stack.copy());
+                                trident = infernoTrident;
+                            }
                             trident.setPos(player.getX(), player.getEyeY() - 0.1, player.getZ());
                             trident.setOwner(player);
-                            trident.setPickupItemStackFromItem(stack.copy());
-                            trident.pickup = AbstractArrow.Pickup.ALLOWED;
-
-                            // 设置忠诚
-                            int loyaltyLevel = EnchantmentHelper.getTridentReturnToOwnerAcceleration((ServerLevel) level, stack, trident);
-                            if (loyaltyLevel > 0) {
-                                trident.setLoyalty(loyaltyLevel);
+                            if (trident instanceof ThrownInfernoEmeraldTrident infernoTrident) {
+                                infernoTrident.pickup = AbstractArrow.Pickup.ALLOWED;
+                                int loyaltyLevel = EnchantmentHelper.getTridentReturnToOwnerAcceleration((ServerLevel) level, stack, trident);
+                                if (loyaltyLevel > 0) {
+                                    infernoTrident.setLoyalty(loyaltyLevel);
+                                }
+                                if (stack.hasFoil()) {
+                                    infernoTrident.setFoil(true);
+                                }
                             }
-                            // 设置附魔光效
-                            if (stack.hasFoil()) {
-                                trident.setFoil(true);
-                            }
-
                             trident.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 2.5F, 1.0F);
                             if (player.hasInfiniteMaterials()) {
                                 trident.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
                             }
                             level.addFreshEntity(trident);
+                            EpicFightCompat.playShootingAnimation(player);
                             level.playSound(null, trident, holder.value(), SoundSource.PLAYERS, 1.0F, 1.0F);
                             if (!player.hasInfiniteMaterials()) {
                                 player.getInventory().removeItem(stack);
                             }
                         }
+                    }
+                    if (level.isClientSide && f == 0.0F) {
+                        EpicFightCompat.playShootingAnimation(player);
                     }
                     player.awardStat(Stats.ITEM_USED.get(this));
                 }

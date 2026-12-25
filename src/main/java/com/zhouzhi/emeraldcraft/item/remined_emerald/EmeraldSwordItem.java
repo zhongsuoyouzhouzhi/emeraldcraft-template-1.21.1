@@ -1,7 +1,8 @@
 package com.zhouzhi.emeraldcraft.item.remined_emerald;
 
+
+import com.zhouzhi.emeraldcraft.feature.combat.SwordEffects;
 import com.zhouzhi.emeraldcraft.init.ModItems;
-import com.zhouzhi.emeraldcraft.procedures.net.Use;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
@@ -59,7 +60,7 @@ public class EmeraldSwordItem extends SwordItem {
     @Override
     public boolean hurtEnemy(@ParametersAreNonnullByDefault ItemStack itemstack, @ParametersAreNonnullByDefault LivingEntity entity, @ParametersAreNonnullByDefault LivingEntity sourceEntity) {
         boolean r = super.hurtEnemy(itemstack, entity, sourceEntity);
-        Use.EmeraldSwordHitLivingThings(entity);
+        SwordEffects.EmeraldSwordHitLivingThings(entity);
         return r;
     }
 

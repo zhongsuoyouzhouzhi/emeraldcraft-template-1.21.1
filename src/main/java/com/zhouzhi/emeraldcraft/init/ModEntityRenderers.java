@@ -1,9 +1,9 @@
 package com.zhouzhi.emeraldcraft.init;
 
 import com.zhouzhi.emeraldcraft.EmeraldCraft;
-import com.zhouzhi.emeraldcraft.client.renderer.ChaosArrowRenderer;
-import com.zhouzhi.emeraldcraft.client.renderer.CustomTridentRenderer;
-import com.zhouzhi.emeraldcraft.client.renderer.EmeraldGuardianRenderer;
+import com.zhouzhi.emeraldcraft.client.renderer.*;
+import com.zhouzhi.emeraldcraft.entity.FlyingSwordEntity;
+import com.zhouzhi.emeraldcraft.entity.GiantSwordEntity;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.resources.ResourceLocation;
@@ -20,6 +20,12 @@ public class ModEntityRenderers {
         event.registerEntityRenderer(ModEntities.MUTATION_EMERALD_PROJECTILE.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(ModEntities.CHAOS_ARROW.get(), ChaosArrowRenderer::new);
         event.registerEntityRenderer(ModEntities.EMERALD_GUARDIAN.get(), EmeraldGuardianRenderer::new);
+        event.registerEntityRenderer(ModEntities.GIANT_TRIDENT.get(), GiantTridentRenderer::new);
+        event.registerEntityRenderer(ModEntities.FLYING_SWORD.get(), context -> new SwordEntityRenderer<FlyingSwordEntity>(
+                context, FlyingSwordEntity::getSwordStack, entity -> 1.8F,
+                entity -> entity.tickCount * 32.0F + entity.getSwordIndex() * 40.0F, false));
+        event.registerEntityRenderer(ModEntities.GIANT_SWORD.get(), context -> new SwordEntityRenderer<GiantSwordEntity>(
+                context, GiantSwordEntity::getSwordStack, GiantSwordEntity::getRenderScale, GiantSwordEntity::getSpinAngle, true));
     }
 
     @SubscribeEvent

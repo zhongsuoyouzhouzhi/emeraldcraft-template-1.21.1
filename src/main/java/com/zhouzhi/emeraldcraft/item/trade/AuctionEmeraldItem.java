@@ -1,7 +1,8 @@
 package com.zhouzhi.emeraldcraft.item.trade;
 
-import com.zhouzhi.emeraldcraft.procedures.compress.TagChange;
+
 import com.zhouzhi.emeraldcraft.trade.AuctionSessions;
+import com.zhouzhi.emeraldcraft.util.ComponentData;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -22,7 +23,7 @@ public class AuctionEmeraldItem extends Item {
         if (!(player instanceof ServerPlayer serverPlayer)) {
             return InteractionResultHolder.success(stack);
         }
-        if (TagChange.getOrCreateComponent(stack, "auction_active", false)) {
+        if (ComponentData.getOrCreateComponent(stack, "auction_active", false)) {
             AuctionSessions.bid(serverPlayer, stack);
             return InteractionResultHolder.success(stack);
         }

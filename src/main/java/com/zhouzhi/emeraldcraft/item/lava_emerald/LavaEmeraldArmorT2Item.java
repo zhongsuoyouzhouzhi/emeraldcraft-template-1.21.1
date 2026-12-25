@@ -1,10 +1,11 @@
 package com.zhouzhi.emeraldcraft.item.lava_emerald;
 
+
 import com.google.common.collect.Iterables;
 import com.zhouzhi.emeraldcraft.init.ModItems;
 import com.zhouzhi.emeraldcraft.init.ModMobEffects;
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
-import com.zhouzhi.emeraldcraft.procedures.compress.TagChange;
+import com.zhouzhi.emeraldcraft.util.ComponentData;
+import com.zhouzhi.emeraldcraft.util.entity.ArmorUtils;
 import net.minecraft.Util;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -136,7 +137,7 @@ public abstract class LavaEmeraldArmorT2Item extends ArmorItem {
     }
 
     private static void PerTick(Level level, LivingEntity living) {
-        int n = SimpleUse.LavaArmorT2Number(living);
+        int n = ArmorUtils.LavaArmorT2Number(living);
         if (n == 4) {
             living.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20, 0, false, false));
         }
@@ -147,7 +148,7 @@ public abstract class LavaEmeraldArmorT2Item extends ArmorItem {
     }
 
     private static void HelmetPerTick(LivingEntity living, ItemStack itemstack) {
-        if (SimpleUse.LavaArmorT2Number(living) == 4 && TagChange.getOrCreateComponent(itemstack, "Lava", false)) {
+        if (ArmorUtils.LavaArmorT2Number(living) == 4 && ComponentData.getOrCreateComponent(itemstack, "Lava", false)) {
             living.addEffect(new MobEffectInstance(ModMobEffects.THROUGH_FLAME, 10, 1, false, false));
         }
     }

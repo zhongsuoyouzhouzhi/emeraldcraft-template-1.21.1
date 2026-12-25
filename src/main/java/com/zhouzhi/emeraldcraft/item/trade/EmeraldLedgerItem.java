@@ -1,8 +1,10 @@
 package com.zhouzhi.emeraldcraft.item.trade;
 
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
-import com.zhouzhi.emeraldcraft.procedures.compress.TagChange;
+
 import com.zhouzhi.emeraldcraft.trade.EmeraldGacha;
+import com.zhouzhi.emeraldcraft.util.ComponentData;
+import com.zhouzhi.emeraldcraft.util.entity.GameModeUtils;
+import com.zhouzhi.emeraldcraft.util.message.MessageUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
@@ -35,10 +37,10 @@ public class EmeraldLedgerItem extends Item {
         boolean ten = player.isShiftKeyDown();
         int cost = ten ? 8 : 1;
         if (!EmeraldGacha.payEmeralds(player, cost)) {
-            SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.gacha_insufficient", cost), true);
+            MessageUtils.send(player, Component.translatable("message.emeraldcraft.gacha_insufficient", cost), true);
             return InteractionResultHolder.fail(stack);
         }
-        int pity = TagChange.getOrCreateComponent(stack, PITY, 0);
+        int pity = ComponentData.getOrCreateComponent(stack, PITY, 0);
         int rolls = ten ? 10 : 1;
         List<EmeraldGacha.Lot> lots = new ArrayList<>(rolls);
         boolean big = ten;
@@ -57,14 +59,14 @@ public class EmeraldLedgerItem extends Item {
             EmeraldGacha.give(player, lot.stack());
             lots.add(lot);
         }
-        TagChange.saveComponent(stack, PITY, pity);
+        ComponentData.saveComponent(stack, PITY, pity);
         EmeraldGacha.playEffect(player, serverLevel, big);
         if (ten) {
             EmeraldGacha.showSummary(player, lots);
         } else {
             EmeraldGacha.showResult(player, lots.get(0));
         }
-        if (!SimpleUse.GameTypeGetter.isCreativeOrSpectator(player)) {
+        if (!GameModeUtils.isCreativeOrSpectator(player)) {
             stack.hurtAndBreak(ten ? 2 : 1, serverLevel, player, item -> {
             });
         }

@@ -1,6 +1,7 @@
 package com.zhouzhi.emeraldcraft.item.oblivion_emerald;
 
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
+
+import com.zhouzhi.emeraldcraft.util.entity.GameModeUtils;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -36,7 +37,7 @@ public class OblivionEmeraldItem extends Item {
         explode(world,pos,player,9);
         context.getItemInHand().shrink(1);
         if (player != null) {
-            if (!SimpleUse.GameTypeGetter.isCreativeOrSpectator(player)) {
+            if (!GameModeUtils.isCreativeOrSpectator(player)) {
                 context.getItemInHand().hurtAndBreak(1,player, EquipmentSlot.MAINHAND);
             }
         }

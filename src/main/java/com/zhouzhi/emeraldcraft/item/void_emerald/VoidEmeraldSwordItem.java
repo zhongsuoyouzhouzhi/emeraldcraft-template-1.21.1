@@ -1,7 +1,9 @@
 package com.zhouzhi.emeraldcraft.item.void_emerald;
 
+
+import com.zhouzhi.emeraldcraft.feature.combat.SwordEffects;
+import com.zhouzhi.emeraldcraft.feature.combat.VoidEmeraldAbilities;
 import com.zhouzhi.emeraldcraft.init.ModItems;
-import com.zhouzhi.emeraldcraft.procedures.net.Use;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.tags.BlockTags;
@@ -70,7 +72,7 @@ public class VoidEmeraldSwordItem extends SwordItem {
 	@Override
 	public boolean hurtEnemy(@ParametersAreNonnullByDefault ItemStack itemstack, @ParametersAreNonnullByDefault LivingEntity entity,@ParametersAreNonnullByDefault LivingEntity sourceEntity) {
 		boolean r = super.hurtEnemy(itemstack, entity, sourceEntity);
-        Use.VoidEmeraldSwordHitLivingThings(itemstack, entity, sourceEntity);
+        SwordEffects.VoidEmeraldSwordHitLivingThings(itemstack, entity, sourceEntity);
 		return r;
 	}
 
@@ -78,7 +80,7 @@ public class VoidEmeraldSwordItem extends SwordItem {
 	@MethodsReturnNonnullByDefault
 	public InteractionResultHolder<ItemStack> use(@ParametersAreNonnullByDefault Level world,@ParametersAreNonnullByDefault Player entity,@ParametersAreNonnullByDefault InteractionHand hand) {
 		InteractionResultHolder<ItemStack> ar = super.use(world, entity, hand);
-        Use.VoidEmeraldSwordRight_clickOnAir(ar.getObject(),entity,world);
+        VoidEmeraldAbilities.VoidEmeraldSwordRight_clickOnAir(ar.getObject(),entity,world);
 		return ar;
 	}
 

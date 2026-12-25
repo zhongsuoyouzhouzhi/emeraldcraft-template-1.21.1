@@ -10,12 +10,15 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.neoforged.neoforge.common.Tags;
 
 public class ModEnchantments {
+    public static final TagKey<Item> GIANTIFICATION_SUPPORTED = ItemTags.create(
+            ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "giantification_supported"));
     public static final ResourceKey<Enchantment> VOID_EMERALD_ATTACH =
             ResourceKey.create(
                     Registries.ENCHANTMENT,
@@ -38,6 +41,12 @@ public class ModEnchantments {
             ResourceKey.create(
                     Registries.ENCHANTMENT,
                     ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "heavy")
+            );
+
+    public static final ResourceKey<Enchantment> GIANTIFICATION =
+            ResourceKey.create(
+                    Registries.ENCHANTMENT,
+                    ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "giantification")
             );
 
     public static void bootstrap(BootstrapContext<Enchantment> context) {
@@ -113,10 +122,28 @@ public class ModEnchantments {
                 effects
         );
 
+        Enchantment.EnchantmentDefinition giantification_definition = Enchantment.definition(
+                itemGetter.getOrThrow(GIANTIFICATION_SUPPORTED),
+                itemGetter.getOrThrow(GIANTIFICATION_SUPPORTED),
+                1,
+                1,
+                Enchantment.dynamicCost(30, 50),
+                Enchantment.dynamicCost(80, 50),
+                8,
+                EquipmentSlotGroup.MAINHAND
+        );
+        Enchantment giantification_enchantment = new Enchantment(
+                Component.translatable("enchantment." + EmeraldCraft.MOD_ID + ".giantification"),
+                giantification_definition,
+                exclusiveSet,
+                effects
+        );
+
         context.register(VOID_EMERALD_ATTACH, void_emerald_attach_enchantment);
         context.register(LIGHTING, lighting_enchantment);
         context.register(REBOUND, rebound_enchantment);
         context.register(HEAVY, heavy_enchantment);
+        context.register(GIANTIFICATION, giantification_enchantment);
     }
 
 }

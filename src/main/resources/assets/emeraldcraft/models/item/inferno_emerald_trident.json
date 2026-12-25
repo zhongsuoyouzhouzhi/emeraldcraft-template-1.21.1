@@ -1,6 +1,6 @@
 {
-  "parent": "item/handheld",
-  "textures": {
-    "layer0": "emeraldcraft:item/inferno_emerald_trident"
-  }
+    "parent": "minecraft:item/generated",
+    "textures": {
+        "layer0": "emeraldcraft:item/inferno_emerald_trident"
+    }
 }

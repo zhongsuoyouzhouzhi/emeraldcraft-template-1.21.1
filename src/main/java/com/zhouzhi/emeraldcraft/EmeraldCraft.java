@@ -1,11 +1,12 @@
 package com.zhouzhi.emeraldcraft;
 
 import com.zhouzhi.emeraldcraft.commands.TrustCommand;
+import com.zhouzhi.emeraldcraft.enchantment.EnchantmentEffectHandler;
 import com.zhouzhi.emeraldcraft.init.*;
 import com.zhouzhi.emeraldcraft.listening.*;
+import com.zhouzhi.emeraldcraft.network.GiantTridentShakeMessage;
 import com.zhouzhi.emeraldcraft.network.MutationDisguiseMessage;
 import com.zhouzhi.emeraldcraft.network.TrustSyncMessage;
-import com.zhouzhi.emeraldcraft.procedures.enchantment.EnchantmentEffect;
 import com.zhouzhi.emeraldcraft.trade.AuctionSessions;
 import com.zhouzhi.emeraldcraft.trade.EmeraldTrades;
 import com.zhouzhi.emeraldcraft.trade.VanillaEmeraldTradeListening;
@@ -47,6 +48,7 @@ public class EmeraldCraft {
 
     public EmeraldCraft(IEventBus modEventBus, ModContainer modContainer) {
         modContainer.registerConfig(ModConfig.Type.COMMON, TrustConfig.SPEC);
+        modContainer.registerConfig(ModConfig.Type.COMMON, CompatConfig.SPEC, "emeraldcraft-compat.toml");
         NeoForge.EVENT_BUS.register(this);
         ModBlocks.REGISTRY.register(modEventBus);
         ModItems.REGISTRY.register(modEventBus);
@@ -57,7 +59,7 @@ public class EmeraldCraft {
         ModDataComponents.REGISTRY.register(modEventBus);
         ModAttributes.REGISTRY.register(modEventBus);
         NeoForge.EVENT_BUS.register(new ShieldBlockListening());
-        NeoForge.EVENT_BUS.register(new EnchantmentEffect());
+        NeoForge.EVENT_BUS.register(new EnchantmentEffectHandler());
         NeoForge.EVENT_BUS.register(new AttackListening());
         NeoForge.EVENT_BUS.register(new MiningListening());
         NeoForge.EVENT_BUS.register(new TickListening());
@@ -94,6 +96,7 @@ public class EmeraldCraft {
         MESSAGES.forEach((id, networkMessage) -> registrar.playBidirectional(id, ((NetworkMessage) networkMessage).reader(), ((NetworkMessage) networkMessage).handler()));
         registrar.playBidirectional(TrustSyncMessage.TYPE, TrustSyncMessage.STREAM_CODEC, TrustSyncMessage::handleData);
         registrar.playBidirectional(MutationDisguiseMessage.TYPE, MutationDisguiseMessage.STREAM_CODEC, MutationDisguiseMessage::handle);
+        registrar.playToClient(GiantTridentShakeMessage.TYPE, GiantTridentShakeMessage.STREAM_CODEC, GiantTridentShakeMessage::handle);
         networkingRegistered = true;
     }
 

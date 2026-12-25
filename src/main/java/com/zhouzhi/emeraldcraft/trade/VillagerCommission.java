@@ -1,10 +1,11 @@
 package com.zhouzhi.emeraldcraft.trade;
 
+
 import com.zhouzhi.emeraldcraft.init.ModItems;
 import com.zhouzhi.emeraldcraft.init.TrustConfig;
 import com.zhouzhi.emeraldcraft.listening.AdvancementListening;
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
-import com.zhouzhi.emeraldcraft.procedures.compress.TagChange;
+import com.zhouzhi.emeraldcraft.util.ComponentData;
+import com.zhouzhi.emeraldcraft.util.message.MessageUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -55,11 +56,11 @@ public final class VillagerCommission {
     }
 
     public static boolean hasActive(ServerPlayer player) {
-        return !TagChange.getOrCreateComponent(player, VILLAGER_KEY, "").isEmpty();
+        return !ComponentData.getOrCreateComponent(player, VILLAGER_KEY, "").isEmpty();
     }
 
     public static UUID targetUuid(ServerPlayer player) {
-        String raw = TagChange.getOrCreateComponent(player, VILLAGER_KEY, "");
+        String raw = ComponentData.getOrCreateComponent(player, VILLAGER_KEY, "");
         if (raw.isEmpty()) {
             return null;
         }
@@ -71,9 +72,9 @@ public final class VillagerCommission {
     }
 
     public static void clear(ServerPlayer player) {
-        TagChange.saveComponent(player, VILLAGER_KEY, "");
-        TagChange.saveComponent(player, TYPE_KEY, 0);
-        TagChange.saveComponent(player, COUNT_KEY, 0);
+        ComponentData.saveComponent(player, VILLAGER_KEY, "");
+        ComponentData.saveComponent(player, TYPE_KEY, 0);
+        ComponentData.saveComponent(player, COUNT_KEY, 0);
     }
 
     public static void handleInteraction(ServerPlayer player, Villager villager, ServerLevel level) {
@@ -87,7 +88,7 @@ public final class VillagerCommission {
     private static void ask(ServerPlayer player, Villager villager, ServerLevel level) {
         int trust = VillageTrust.get(villager, player);
         if (trust < TrustConfig.COMMISSION_MIN.get()) {
-            SimpleUse.Message.send(player, Component.translatable(
+            MessageUtils.send(player, Component.translatable(
                     "message.emeraldcraft.commission_low_trust",
                     trust,
                     TrustConfig.COMMISSION_MIN.get()
@@ -95,21 +96,21 @@ public final class VillagerCommission {
             return;
         }
         int day = (int) (level.getDayTime() / 24000L);
-        if (TagChange.getOrCreateComponent(player, DAY_KEY, -1) == day) {
-            SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.commission_none"), true);
+        if (ComponentData.getOrCreateComponent(player, DAY_KEY, -1) == day) {
+            MessageUtils.send(player, Component.translatable("message.emeraldcraft.commission_none"), true);
             return;
         }
-        TagChange.saveComponent(player, DAY_KEY, day);
+        ComponentData.saveComponent(player, DAY_KEY, day);
         if (level.getRandom().nextDouble() >= TrustConfig.COMMISSION_CHANCE.get()) {
-            SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.commission_none"), true);
+            MessageUtils.send(player, Component.translatable("message.emeraldcraft.commission_none"), true);
             return;
         }
         int type = level.getRandom().nextInt(definitions().size());
         Definition definition = definition(type);
-        TagChange.saveComponent(player, VILLAGER_KEY, villager.getStringUUID());
-        TagChange.saveComponent(player, TYPE_KEY, type);
-        TagChange.saveComponent(player, COUNT_KEY, definition.count());
-        SimpleUse.Message.send(player, Component.translatable(
+        ComponentData.saveComponent(player, VILLAGER_KEY, villager.getStringUUID());
+        ComponentData.saveComponent(player, TYPE_KEY, type);
+        ComponentData.saveComponent(player, COUNT_KEY, definition.count());
+        MessageUtils.send(player, Component.translatable(
                 "message.emeraldcraft.commission_offer",
                 new ItemStack(definition.item()).getHoverName(),
                 definition.count()
@@ -130,18 +131,18 @@ public final class VillagerCommission {
             Entity entity = level.getEntity(target);
             if (!(entity instanceof Villager)) {
                 clear(player);
-                SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.commission_none"), true);
+                MessageUtils.send(player, Component.translatable("message.emeraldcraft.commission_none"), true);
                 return;
             }
             String name = entity.getName().getString();
-            SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.commission_busy", name), true);
+            MessageUtils.send(player, Component.translatable("message.emeraldcraft.commission_busy", name), true);
             return;
         }
-        Definition definition = definition(TagChange.getOrCreateComponent(player, TYPE_KEY, 0));
+        Definition definition = definition(ComponentData.getOrCreateComponent(player, TYPE_KEY, 0));
         int need = definition.count();
         int have = VillageTrust.countItems(player, definition.item());
         if (have < need) {
-            SimpleUse.Message.send(player, Component.translatable(
+            MessageUtils.send(player, Component.translatable(
                     "message.emeraldcraft.commission_need",
                     new ItemStack(definition.item()).getHoverName(),
                     need - have
@@ -161,7 +162,7 @@ public final class VillagerCommission {
                 villager.getX(), villager.getY() + 2.2D, villager.getZ(),
                 20, 0.5D, 0.5D, 0.5D, 0.02D);
         level.playSound(null, villager.blockPosition(), SoundEvents.VILLAGER_CELEBRATE, SoundSource.NEUTRAL, 1.0F, 1.0F);
-        SimpleUse.Message.send(player, Component.translatable(
+        MessageUtils.send(player, Component.translatable(
                 "message.emeraldcraft.commission_done",
                 definition.trust(),
                 newTrust

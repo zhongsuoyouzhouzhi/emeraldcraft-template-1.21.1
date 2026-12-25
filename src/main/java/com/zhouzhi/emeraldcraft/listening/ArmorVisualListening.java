@@ -1,6 +1,7 @@
 package com.zhouzhi.emeraldcraft.listening;
 
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
+
+import com.zhouzhi.emeraldcraft.util.entity.ArmorUtils;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.server.level.ServerLevel;
@@ -21,13 +22,13 @@ public class ArmorVisualListening {
         boolean accent = tick % ACCENT_INTERVAL == 0;
         for (ServerPlayer player : event.getServer().getPlayerList().getPlayers()) {
             if (!(player.level() instanceof ServerLevel level)) continue;
-            if (SimpleUse.GenesisArmorNumber(player) == 4) {
+            if (ArmorUtils.GenesisArmorNumber(player) == 4) {
                 emit(level, player, ParticleTypes.END_ROD, 2, 0.0D);
                 if (accent) emit(level, player, ParticleTypes.HAPPY_VILLAGER, 1, 0.0D);
-            } else if (SimpleUse.InfernoArmorNumber(player) == 4) {
+            } else if (ArmorUtils.InfernoArmorNumber(player) == 4) {
                 emit(level, player, ParticleTypes.SMALL_FLAME, 2, 0.005D);
                 if (accent) emit(level, player, ParticleTypes.FLAME, 1, 0.005D);
-            } else if (SimpleUse.OblivionArmorNumber(player) == 4) {
+            } else if (ArmorUtils.OblivionArmorNumber(player) == 4) {
                 emit(level, player, ParticleTypes.PORTAL, 2, 0.01D);
                 if (accent) emit(level, player, ParticleTypes.ASH, 1, 0.0D);
             }

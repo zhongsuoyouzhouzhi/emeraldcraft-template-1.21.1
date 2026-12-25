@@ -1,9 +1,11 @@
 package com.zhouzhi.emeraldcraft.trade;
 
+
 import com.zhouzhi.emeraldcraft.EmeraldCraft;
 import com.zhouzhi.emeraldcraft.init.ModItems;
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
-import com.zhouzhi.emeraldcraft.procedures.compress.TagChange;
+import com.zhouzhi.emeraldcraft.util.ComponentData;
+import com.zhouzhi.emeraldcraft.util.entity.GameModeUtils;
+import com.zhouzhi.emeraldcraft.util.message.MessageUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ParticleTypes;
@@ -28,8 +30,8 @@ public class AuctionSessions {
     public static final int DURATION = 400;
 
     public static void start(ServerPlayer player, ItemStack stack) {
-        if (TagChange.getOrCreateComponent(stack, ACTIVE, false)) {
-            SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.auction_active"), true);
+        if (ComponentData.getOrCreateComponent(stack, ACTIVE, false)) {
+            MessageUtils.send(player, Component.translatable("message.emeraldcraft.auction_active"), true);
             return;
         }
         if (!(player.level() instanceof ServerLevel serverLevel)) {
@@ -41,13 +43,13 @@ public class AuctionSessions {
         int base = EmeraldGacha.basePrice(lot.tier());
         int price = Math.max(1, (int) Math.round(base * (0.8D + random.nextDouble() * 0.4D)));
         int cap = (int) Math.max(price + 1, Math.round(price * (1.4D + random.nextDouble())));
-        TagChange.saveComponent(stack, ACTIVE, true);
-        TagChange.saveComponent(stack, SEED, Long.toString(seed));
-        TagChange.saveComponent(stack, PRICE, price);
-        TagChange.saveComponent(stack, COMMIT, 0);
-        TagChange.saveComponent(stack, CAP, cap);
-        TagChange.saveComponent(stack, END, Long.toString(serverLevel.getGameTime() + DURATION));
-        SimpleUse.Message.send(player, Component.translatable(
+        ComponentData.saveComponent(stack, ACTIVE, true);
+        ComponentData.saveComponent(stack, SEED, Long.toString(seed));
+        ComponentData.saveComponent(stack, PRICE, price);
+        ComponentData.saveComponent(stack, COMMIT, 0);
+        ComponentData.saveComponent(stack, CAP, cap);
+        ComponentData.saveComponent(stack, END, Long.toString(serverLevel.getGameTime() + DURATION));
+        MessageUtils.send(player, Component.translatable(
                 "message.emeraldcraft.auction_start",
                 lot.stack().getHoverName(),
                 lot.stack().getCount(),
@@ -62,26 +64,26 @@ public class AuctionSessions {
     }
 
     public static void bid(ServerPlayer player, ItemStack stack) {
-        if (!TagChange.getOrCreateComponent(stack, ACTIVE, false)) {
+        if (!ComponentData.getOrCreateComponent(stack, ACTIVE, false)) {
             return;
         }
         if (player.level() instanceof ServerLevel level && level.getGameTime() >= getLong(stack, END, 0L)) {
             settle(player, stack);
             return;
         }
-        int price = TagChange.getOrCreateComponent(stack, PRICE, 0);
-        int commit = TagChange.getOrCreateComponent(stack, COMMIT, 0);
+        int price = ComponentData.getOrCreateComponent(stack, PRICE, 0);
+        int commit = ComponentData.getOrCreateComponent(stack, COMMIT, 0);
         int target = price + EmeraldGacha.step(price);
         if (target <= commit) {
             target = commit + EmeraldGacha.step(commit);
         }
         int delta = target - commit;
         if (!EmeraldGacha.payEmeralds(player, delta)) {
-            SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.auction_insufficient", delta), true);
+            MessageUtils.send(player, Component.translatable("message.emeraldcraft.auction_insufficient", delta), true);
             return;
         }
-        TagChange.saveComponent(stack, COMMIT, target);
-        SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.auction_bid", target).withStyle(ChatFormatting.GREEN), false);
+        ComponentData.saveComponent(stack, COMMIT, target);
+        MessageUtils.send(player, Component.translatable("message.emeraldcraft.auction_bid", target).withStyle(ChatFormatting.GREEN), false);
         if (player.level() instanceof ServerLevel serverLevel) {
             serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER,
                     player.getX(), player.getY() + 1.2D, player.getZ(),
@@ -90,14 +92,14 @@ public class AuctionSessions {
     }
 
     private static void tick(ServerPlayer player, ItemStack stack) {
-        if (!TagChange.getOrCreateComponent(stack, ACTIVE, false)) {
+        if (!ComponentData.getOrCreateComponent(stack, ACTIVE, false)) {
             return;
         }
         if (player.isRemoved()) {
             return;
         }
         if (!stillHeld(player, stack)) {
-            refund(player, TagChange.getOrCreateComponent(stack, COMMIT, 0));
+            refund(player, ComponentData.getOrCreateComponent(stack, COMMIT, 0));
             clear(stack);
             return;
         }
@@ -111,13 +113,13 @@ public class AuctionSessions {
             return;
         }
         RandomSource random = serverLevel.getRandom();
-        int price = TagChange.getOrCreateComponent(stack, PRICE, 0);
-        int cap = TagChange.getOrCreateComponent(stack, CAP, 0);
+        int price = ComponentData.getOrCreateComponent(stack, PRICE, 0);
+        int cap = ComponentData.getOrCreateComponent(stack, CAP, 0);
         int step = EmeraldGacha.step(price);
         if (random.nextFloat() < 0.7F && price + step <= cap) {
             price += step;
-            TagChange.saveComponent(stack, PRICE, price);
-            SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.auction_rival", price).withStyle(ChatFormatting.YELLOW), false);
+            ComponentData.saveComponent(stack, PRICE, price);
+            MessageUtils.send(player, Component.translatable("message.emeraldcraft.auction_rival", price).withStyle(ChatFormatting.YELLOW), false);
             serverLevel.sendParticles(ParticleTypes.ENCHANT,
                     player.getX(), player.getY() + 2.0D, player.getZ(),
                     10, 0.6D, 0.4D, 0.6D, 0.1D);
@@ -127,8 +129,8 @@ public class AuctionSessions {
     }
 
     private static void settle(ServerPlayer player, ItemStack stack) {
-        int commit = TagChange.getOrCreateComponent(stack, COMMIT, 0);
-        int price = TagChange.getOrCreateComponent(stack, PRICE, 0);
+        int commit = ComponentData.getOrCreateComponent(stack, COMMIT, 0);
+        int price = ComponentData.getOrCreateComponent(stack, PRICE, 0);
         long seed = getLong(stack, SEED, 0L);
         boolean win = commit > 0 && commit >= price;
         clear(stack);
@@ -138,7 +140,7 @@ public class AuctionSessions {
         if (win) {
             EmeraldGacha.Lot lot = lot(serverLevel, seed);
             EmeraldGacha.give(player, lot.stack());
-            SimpleUse.Message.send(player, Component.translatable(
+            MessageUtils.send(player, Component.translatable(
                     "message.emeraldcraft.auction_win",
                     commit,
                     lot.stack().getHoverName()
@@ -148,13 +150,13 @@ public class AuctionSessions {
         } else {
             if (commit > 0) {
                 refund(player, commit);
-                SimpleUse.Message.send(player, Component.translatable(
+                MessageUtils.send(player, Component.translatable(
                         "message.emeraldcraft.auction_lose",
                         commit
                 ).withStyle(ChatFormatting.GRAY), false);
             }
         }
-        if (stillHeld(player, stack) && !SimpleUse.GameTypeGetter.isCreativeOrSpectator(player)) {
+        if (stillHeld(player, stack) && !GameModeUtils.isCreativeOrSpectator(player)) {
             stack.hurtAndBreak(4, serverLevel, player, item -> {
             });
         }
@@ -169,12 +171,12 @@ public class AuctionSessions {
     }
 
     private static void clear(ItemStack stack) {
-        TagChange.saveComponent(stack, ACTIVE, false);
-        TagChange.saveComponent(stack, COMMIT, 0);
-        TagChange.saveComponent(stack, PRICE, 0);
-        TagChange.saveComponent(stack, CAP, 0);
-        TagChange.saveComponent(stack, SEED, "0");
-        TagChange.saveComponent(stack, END, "0");
+        ComponentData.saveComponent(stack, ACTIVE, false);
+        ComponentData.saveComponent(stack, COMMIT, 0);
+        ComponentData.saveComponent(stack, PRICE, 0);
+        ComponentData.saveComponent(stack, CAP, 0);
+        ComponentData.saveComponent(stack, SEED, "0");
+        ComponentData.saveComponent(stack, END, "0");
     }
 
     private static EmeraldGacha.Lot lot(ServerLevel level, long seed) {
@@ -182,7 +184,7 @@ public class AuctionSessions {
     }
 
     private static long getLong(ItemStack stack, String key, long fallback) {
-        String raw = TagChange.getOrCreateComponent(stack, key, Long.toString(fallback));
+        String raw = ComponentData.getOrCreateComponent(stack, key, Long.toString(fallback));
         try {
             return Long.parseLong(raw);
         } catch (NumberFormatException ignored) {
@@ -216,7 +218,7 @@ public class AuctionSessions {
         if (stack.isEmpty() || !stack.is(ModItems.AUCTION_EMERALD.get())) {
             return;
         }
-        if (!TagChange.getOrCreateComponent(stack, ACTIVE, false)) {
+        if (!ComponentData.getOrCreateComponent(stack, ACTIVE, false)) {
             return;
         }
         if (!(player.level() instanceof ServerLevel serverLevel)) {

@@ -1,8 +1,10 @@
 package com.zhouzhi.emeraldcraft.item.void_emerald;
 
+
 import com.zhouzhi.emeraldcraft.init.ModItems;
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
-import com.zhouzhi.emeraldcraft.procedures.compress.TagChange;
+import com.zhouzhi.emeraldcraft.util.ComponentData;
+import com.zhouzhi.emeraldcraft.util.block.BlockAreaUtils;
+import com.zhouzhi.emeraldcraft.util.block.BlockBreaker;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -30,113 +32,113 @@ import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.List;
 
 public class VoidEmeraldAxeItem extends AxeItem {
-	private static final int BAR_COLOR = FastColor.ARGB32.color(0, 77, 177, 106);
-	private static final Tier TOOL_TIER = new Tier() {
-		@Override
-		public int getUses() {
-			return 10077;
-		}
+    private static final int BAR_COLOR = FastColor.ARGB32.color(0, 77, 177, 106);
+    private static final Tier TOOL_TIER = new Tier() {
+        @Override
+        public int getUses() {
+            return 10077;
+        }
 
-		@Override
-		public float getSpeed() {
-			return 471f;
-		}
+        @Override
+        public float getSpeed() {
+            return 471f;
+        }
 
-		@Override
-		public float getAttackDamageBonus() {
-			return 1;
-		}
+        @Override
+        public float getAttackDamageBonus() {
+            return 1;
+        }
 
-		@Override
-		@MethodsReturnNonnullByDefault
-		public TagKey<Block> getIncorrectBlocksForDrops() {
-			return BlockTags.INCORRECT_FOR_NETHERITE_TOOL;
-		}
+        @Override
+        @MethodsReturnNonnullByDefault
+        public TagKey<Block> getIncorrectBlocksForDrops() {
+            return BlockTags.INCORRECT_FOR_NETHERITE_TOOL;
+        }
 
-		@Override
-		public int getEnchantmentValue() {
-			return 90;
-		}
+        @Override
+        public int getEnchantmentValue() {
+            return 90;
+        }
 
-		@Override
-		@MethodsReturnNonnullByDefault
-		public Ingredient getRepairIngredient() {
+        @Override
+        @MethodsReturnNonnullByDefault
+        public Ingredient getRepairIngredient() {
             return Ingredient.of(new ItemStack(ModItems.VOID_EMERALD.get()));
-		}
-	};
+        }
+    };
 
-	public VoidEmeraldAxeItem() {
-		super(TOOL_TIER, new Properties()
-				.attributes(DiggerItem.createAttributes(TOOL_TIER, 10f, -3f))
-				.component(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY)
-				.fireResistant()
-				.rarity(Rarity.EPIC));
-	}
+    public VoidEmeraldAxeItem() {
+        super(TOOL_TIER, new Properties()
+                .attributes(DiggerItem.createAttributes(TOOL_TIER, 10f, -3f))
+                .component(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY)
+                .fireResistant()
+                .rarity(Rarity.EPIC));
+    }
 
     @Override
-    public boolean mineBlock(@ParametersAreNonnullByDefault ItemStack stack,@ParametersAreNonnullByDefault Level level, @ParametersAreNonnullByDefault BlockState state, @ParametersAreNonnullByDefault BlockPos pos, @ParametersAreNonnullByDefault LivingEntity miningEntity) {
-		if (level.isClientSide()) {
-			return false;
-		}
-		if (!(miningEntity instanceof ServerPlayer player)) {
-			return false;
-		}
-		Tool tool = stack.get(DataComponents.TOOL);
-		if (tool != null) {
-			breakBlockAt(player, pos, stack, state, tool);
-		}
-		return true;
-	}
+    public boolean mineBlock(@ParametersAreNonnullByDefault ItemStack stack, @ParametersAreNonnullByDefault Level level, @ParametersAreNonnullByDefault BlockState state, @ParametersAreNonnullByDefault BlockPos pos, @ParametersAreNonnullByDefault LivingEntity miningEntity) {
+        if (level.isClientSide()) {
+            return false;
+        }
+        if (!(miningEntity instanceof ServerPlayer player)) {
+            return false;
+        }
+        Tool tool = stack.get(DataComponents.TOOL);
+        if (tool != null) {
+            breakBlockAt(player, pos, stack, state, tool);
+        }
+        return true;
+    }
 
-	private void breakBlockAt(ServerPlayer player, BlockPos pos, ItemStack stack, BlockState state, Tool tool) {
-		ServerLevel level = player.serverLevel();
-		if (state.getDestroySpeed(level, pos) <= 0.0F) {
-			return;
-		}
-		destroySingleBlock(level, pos, state, stack, player);
-		if (SimpleUse.isLog(state.getBlock()) && TagChange.getOrCreateComponent(stack, "Scope", false)) {
-			level.getServer().execute(()-> SimpleUse.OperateBlock(
-					level,
-					pos.getX(),
-					pos.getY(),
-					pos.getZ(),
-					2,
-					SimpleUse::isLog,
-					(block, x, y, z) -> {
-						BlockPos _pos = BlockPos.containing(x, y, z);
-						if (_pos.equals(pos)) return;
-						BlockState _state = level.getBlockState(_pos);
-						if (SimpleUse.isLog(_state.getBlock())) {
-							destroySingleBlock(level, _pos, _state, stack, player);
-						}
-					}
-			));
-		}
+    private void breakBlockAt(ServerPlayer player, BlockPos pos, ItemStack stack, BlockState state, Tool tool) {
+        ServerLevel level = player.serverLevel();
+        if (state.getDestroySpeed(level, pos) <= 0.0F) {
+            return;
+        }
+        destroySingleBlock(level, pos, state, stack, player);
+        if (BlockBreaker.isLog(state.getBlock()) && ComponentData.getOrCreateComponent(stack, "Scope", false)) {
+            level.getServer().execute(() -> BlockAreaUtils.OperateBlock(
+                    level,
+                    pos.getX(),
+                    pos.getY(),
+                    pos.getZ(),
+                    2,
+                    BlockBreaker::isLog,
+                    (block, x, y, z) -> {
+                        BlockPos _pos = BlockPos.containing(x, y, z);
+                        if (_pos.equals(pos)) return;
+                        BlockState _state = level.getBlockState(_pos);
+                        if (BlockBreaker.isLog(_state.getBlock())) {
+                            destroySingleBlock(level, _pos, _state, stack, player);
+                        }
+                    }
+            ));
+        }
 
-		if (tool.damagePerBlock() > 0) {
-			stack.hurtAndBreak(tool.damagePerBlock(), player, EquipmentSlot.MAINHAND);
-		}
-	}
+        if (tool.damagePerBlock() > 0) {
+            stack.hurtAndBreak(tool.damagePerBlock(), player, EquipmentSlot.MAINHAND);
+        }
+    }
 
-	private void destroySingleBlock(ServerLevel level, BlockPos pos, BlockState state, ItemStack stack, ServerPlayer player) {
-		List<ItemStack> drops = Block.getDrops(state, level, pos, null, null, stack);
-		for (ItemStack drop : drops) {
-			Block.popResource(level, pos, drop);
-		}
+    private void destroySingleBlock(ServerLevel level, BlockPos pos, BlockState state, ItemStack stack, ServerPlayer player) {
+        List<ItemStack> drops = Block.getDrops(state, level, pos, null, null, stack);
+        for (ItemStack drop : drops) {
+            Block.popResource(level, pos, drop);
+        }
 
-		int exp = state.getExpDrop(level, pos,null, player, stack);
-		if (exp > 0) {
-			ExperienceOrb.award(level, Vec3.atCenterOf(pos), exp);
-		}
+        int exp = state.getExpDrop(level, pos, null, player, stack);
+        if (exp > 0) {
+            ExperienceOrb.award(level, Vec3.atCenterOf(pos), exp);
+        }
 
-		level.removeBlock(pos, false);
+        level.removeBlock(pos, false);
 
-		level.levelEvent(null, LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(state));
-		level.playSound(null, pos, state.getSoundType().getBreakSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
-	}
+        level.levelEvent(null, LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(state));
+        level.playSound(null, pos, state.getSoundType().getBreakSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+    }
 
-	@Override
-	public int getBarColor(@NotNull ItemStack stack) {
-		return BAR_COLOR;
-	}
+    @Override
+    public int getBarColor(@NotNull ItemStack stack) {
+        return BAR_COLOR;
+    }
 }

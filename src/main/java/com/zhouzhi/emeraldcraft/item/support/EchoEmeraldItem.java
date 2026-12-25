@@ -1,7 +1,9 @@
 package com.zhouzhi.emeraldcraft.item.support;
 
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
-import com.zhouzhi.emeraldcraft.procedures.compress.TagChange;
+
+import com.zhouzhi.emeraldcraft.util.ComponentData;
+import com.zhouzhi.emeraldcraft.util.entity.GameModeUtils;
+import com.zhouzhi.emeraldcraft.util.message.MessageUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -40,11 +42,11 @@ public class EchoEmeraldItem extends Item {
             return InteractionResultHolder.pass(stack);
         }
         if (!player.isShiftKeyDown()) {
-            TagChange.saveComponent(stack, X, player.getX());
-            TagChange.saveComponent(stack, Y, player.getY());
-            TagChange.saveComponent(stack, Z, player.getZ());
-            TagChange.saveComponent(stack, DIM, serverLevel.dimension().location().toString());
-            SimpleUse.Message.send(player, Component.translatable(
+            ComponentData.saveComponent(stack, X, player.getX());
+            ComponentData.saveComponent(stack, Y, player.getY());
+            ComponentData.saveComponent(stack, Z, player.getZ());
+            ComponentData.saveComponent(stack, DIM, serverLevel.dimension().location().toString());
+            MessageUtils.send(player, Component.translatable(
                     "message.emeraldcraft.echo_set",
                     String.format("%.1f", player.getX()),
                     String.format("%.1f", player.getY()),
@@ -56,20 +58,20 @@ public class EchoEmeraldItem extends Item {
             serverLevel.playSound(null, player.blockPosition(), SoundEvents.ENDER_EYE_LAUNCH, SoundSource.PLAYERS, 0.8F, 1.2F);
             return InteractionResultHolder.success(stack);
         }
-        String dim = TagChange.getOrCreateComponent(stack, DIM, "");
+        String dim = ComponentData.getOrCreateComponent(stack, DIM, "");
         if (dim.isEmpty()) {
-            SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.echo_not_set"), true);
+            MessageUtils.send(player, Component.translatable("message.emeraldcraft.echo_not_set"), true);
             return InteractionResultHolder.fail(stack);
         }
         if (!dim.equals(serverLevel.dimension().location().toString())) {
-            SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.echo_dimension"), true);
+            MessageUtils.send(player, Component.translatable("message.emeraldcraft.echo_dimension"), true);
             return InteractionResultHolder.fail(stack);
         }
-        double x = TagChange.getOrCreateComponent(stack, X, 0.0D);
-        double y = TagChange.getOrCreateComponent(stack, Y, 0.0D);
-        double z = TagChange.getOrCreateComponent(stack, Z, 0.0D);
+        double x = ComponentData.getOrCreateComponent(stack, X, 0.0D);
+        double y = ComponentData.getOrCreateComponent(stack, Y, 0.0D);
+        double z = ComponentData.getOrCreateComponent(stack, Z, 0.0D);
         if (!serverLevel.isLoaded(BlockPos.containing(x, y, z))) {
-            SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.echo_unloaded"), true);
+            MessageUtils.send(player, Component.translatable("message.emeraldcraft.echo_unloaded"), true);
             return InteractionResultHolder.fail(stack);
         }
         serverLevel.sendParticles(ParticleTypes.SCULK_SOUL,
@@ -80,8 +82,8 @@ public class EchoEmeraldItem extends Item {
                 x, y + 1.0D, z,
                 32, 0.4D, 0.8D, 0.4D, 0.1D);
         serverLevel.playSound(null, player.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.9F, 0.8F);
-        SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.echo_teleport").withStyle(ChatFormatting.LIGHT_PURPLE), true);
-        if (!SimpleUse.GameTypeGetter.isCreativeOrSpectator(player)) {
+        MessageUtils.send(player, Component.translatable("message.emeraldcraft.echo_teleport").withStyle(ChatFormatting.LIGHT_PURPLE), true);
+        if (!GameModeUtils.isCreativeOrSpectator(player)) {
             stack.hurtAndBreak(32, serverLevel, player, item -> {
             });
         }

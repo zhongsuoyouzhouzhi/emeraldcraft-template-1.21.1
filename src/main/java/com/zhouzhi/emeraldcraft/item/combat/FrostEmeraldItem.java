@@ -1,6 +1,7 @@
 package com.zhouzhi.emeraldcraft.item.combat;
 
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
+
+import com.zhouzhi.emeraldcraft.util.entity.GameModeUtils;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -52,7 +53,7 @@ public class FrostEmeraldItem extends Item {
                 player.getX(), player.getY() + 1.0D, player.getZ(),
                 40, RADIUS * 0.7D, 1.2D, RADIUS * 0.7D, 0.15D);
         serverLevel.playSound(null, player.blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 1.4F, 0.6F);
-        if (!SimpleUse.GameTypeGetter.isCreativeOrSpectator(player)) {
+        if (!GameModeUtils.isCreativeOrSpectator(player)) {
             stack.hurtAndBreak(20, serverLevel, player, item -> {
             });
         }

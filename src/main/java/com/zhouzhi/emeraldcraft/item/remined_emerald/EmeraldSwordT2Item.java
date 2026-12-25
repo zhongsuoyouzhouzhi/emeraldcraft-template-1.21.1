@@ -1,8 +1,9 @@
 package com.zhouzhi.emeraldcraft.item.remined_emerald;
 
+
+import com.zhouzhi.emeraldcraft.feature.combat.SwordEffects;
 import com.zhouzhi.emeraldcraft.init.ModItems;
-import com.zhouzhi.emeraldcraft.procedures.net.Use;
-import com.zhouzhi.emeraldcraft.procedures.others.RefinedEmeraldT2ToolIsBeingDamagedPerTick;
+import com.zhouzhi.emeraldcraft.util.item.ItemUtils;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementProgress;
@@ -66,7 +67,7 @@ public class EmeraldSwordT2Item extends SwordItem {
     @Override
     public boolean hurtEnemy(@ParametersAreNonnullByDefault ItemStack itemstack, @ParametersAreNonnullByDefault LivingEntity entity, @ParametersAreNonnullByDefault LivingEntity sourceEntity) {
         boolean r = super.hurtEnemy(itemstack, entity, sourceEntity);
-        Use.EmeraldSwordT2HitLivingThings(entity);
+        SwordEffects.EmeraldSwordT2HitLivingThings(entity);
         return r;
     }
 
@@ -92,7 +93,7 @@ public class EmeraldSwordT2Item extends SwordItem {
 	public void inventoryTick(@ParametersAreNonnullByDefault ItemStack itemstack, @ParametersAreNonnullByDefault Level world, @ParametersAreNonnullByDefault Entity entity, int slot, boolean selected) {
 		super.inventoryTick(itemstack, world, entity, slot, selected);
 		if (selected)
-			RefinedEmeraldT2ToolIsBeingDamagedPerTick.execute(world, entity, itemstack);
+			ItemUtils.RefinedEmeraldT2ToolIsBeingDamagedPerTick(world, entity, itemstack);
 	}
 
 	@Override

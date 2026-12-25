@@ -1,8 +1,10 @@
 package com.zhouzhi.emeraldcraft.item.trade;
 
+
 import com.zhouzhi.emeraldcraft.init.TrustConfig;
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
 import com.zhouzhi.emeraldcraft.trade.VillageTrust;
+import com.zhouzhi.emeraldcraft.util.entity.GameModeUtils;
+import com.zhouzhi.emeraldcraft.util.message.MessageUtils;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -37,11 +39,11 @@ public class EmeraldTokenItem extends Item {
             return InteractionResult.CONSUME;
         }
         if (VillageTrust.get(villager, player) >= TrustConfig.TRUST_HARD_MAX.get()) {
-            SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.trust_max"), true);
+            MessageUtils.send(player, Component.translatable("message.emeraldcraft.trust_max"), true);
             return InteractionResult.CONSUME;
         }
         int after = VillageTrust.add(villager, player, 5);
-        if (!SimpleUse.GameTypeGetter.isCreativeOrSpectator(player)) {
+        if (!GameModeUtils.isCreativeOrSpectator(player)) {
             stack.shrink(1);
         }
         player.getCooldowns().addCooldown(this, 10);
@@ -49,7 +51,7 @@ public class EmeraldTokenItem extends Item {
                 villager.getX(), villager.getY() + 1.2D, villager.getZ(),
                 12, 0.4D, 0.5D, 0.4D, 0.02D);
         serverLevel.playSound(null, villager.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 1.0F, 1.0F);
-        SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.trust_up_villager", after), true);
+        MessageUtils.send(player, Component.translatable("message.emeraldcraft.trust_up_villager", after), true);
         return InteractionResult.CONSUME;
     }
 }

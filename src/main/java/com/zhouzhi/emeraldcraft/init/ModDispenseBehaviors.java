@@ -1,6 +1,6 @@
 package com.zhouzhi.emeraldcraft.init;
 
-import com.zhouzhi.emeraldcraft.procedures.others.RefinedEmeraldT3DLCDispenserLaunch;
+import com.zhouzhi.emeraldcraft.feature.tool.RefinedEmeraldT3DispenserLaunch;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.world.item.ItemStack;
@@ -17,7 +17,7 @@ public class ModDispenseBehaviors {
 		event.enqueueWork(() ->
 			DispenserBlock.registerBehavior(ModItems.REFINED_EMERALD_T_3.get(), new DefaultDispenseItemBehavior() {
 				public @NotNull ItemStack execute(@NotNull BlockSource blockSource, @NotNull ItemStack itemstack) {
-					RefinedEmeraldT3DLCDispenserLaunch.execute(blockSource.level(), blockSource.pos().getX(), blockSource.pos().getY(), blockSource.pos().getZ(), blockSource.state().getValue(DispenserBlock.FACING));
+					RefinedEmeraldT3DispenserLaunch.execute(blockSource.level(), blockSource.pos().getX(), blockSource.pos().getY(), blockSource.pos().getZ(), blockSource.state().getValue(DispenserBlock.FACING));
 					itemstack.shrink(1);
 					return itemstack;
 				}

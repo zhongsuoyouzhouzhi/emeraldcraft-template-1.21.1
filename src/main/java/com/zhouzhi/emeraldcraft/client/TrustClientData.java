@@ -5,18 +5,14 @@ import com.zhouzhi.emeraldcraft.init.TrustConfig;
 import com.zhouzhi.emeraldcraft.network.TrustSyncMessage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.Style;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.npc.Villager;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public final class TrustClientData {
     private static final Map<Integer, Integer> ENTITY_TRUST = new HashMap<>();
-    private static final Map<Integer, Component> ORIGINAL_NAMES = new HashMap<>();
-    private static final Map<Integer, Boolean> ORIGINAL_VISIBLE = new HashMap<>();
     private static boolean openRequested;
 
     private TrustClientData() {
@@ -37,43 +33,18 @@ public final class TrustClientData {
         Minecraft minecraft = Minecraft.getInstance();
         ClientLevel level = minecraft.level;
         ENTITY_TRUST.clear();
-        Set<Integer> present = new HashSet<>();
-        if (level != null && TrustConfig.NAMEPLATE_ENABLED.get()) {
-            for (TrustSyncMessage.Entry entry : entries) {
-                int id;
-                try {
-                    id = Integer.parseInt(entry.name());
-                } catch (NumberFormatException ignored) {
-                    continue;
-                }
-                ENTITY_TRUST.put(id, entry.trust());
-                present.add(id);
-                Entity entity = level.getEntity(id);
-                if (entity instanceof Villager villager) {
-                    if (!ORIGINAL_NAMES.containsKey(id)) {
-                        ORIGINAL_NAMES.put(id, villager.getCustomName());
-                        ORIGINAL_VISIBLE.put(id, villager.isCustomNameVisible());
-                    }
-                    villager.setCustomName(Component.literal(entry.trust() + "/" + TrustConfig.TRUST_MAX.get())
-                            .withStyle(Style.EMPTY.withColor(colorFor(entry.trust()) & 0xFFFFFF)));
-                    villager.setCustomNameVisible(true);
-                }
-            }
+        if (level == null || !TrustConfig.NAMEPLATE_ENABLED.get()) {
+            return;
         }
-        ORIGINAL_NAMES.keySet().removeIf(id -> {
-            if (present.contains(id)) {
-                return false;
+        for (TrustSyncMessage.Entry entry : entries) {
+            int id;
+            try {
+                id = Integer.parseInt(entry.name());
+            } catch (NumberFormatException ignored) {
+                continue;
             }
-            if (level != null) {
-                Entity entity = level.getEntity(id);
-                if (entity instanceof Villager villager) {
-                    villager.setCustomName(ORIGINAL_NAMES.get(id));
-                    villager.setCustomNameVisible(Boolean.TRUE.equals(ORIGINAL_VISIBLE.get(id)));
-                }
-            }
-            ORIGINAL_VISIBLE.remove(id);
-            return true;
-        });
+            ENTITY_TRUST.put(id, entry.trust());
+        }
     }
 
     public static Integer entityTrust(int entityId) {

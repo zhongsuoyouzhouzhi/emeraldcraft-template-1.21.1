@@ -1,6 +1,7 @@
 package com.zhouzhi.emeraldcraft.listening;
 
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
+
+import com.zhouzhi.emeraldcraft.util.entity.ArmorUtils;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
@@ -11,11 +12,11 @@ public class TargetListening {
         var living = event.getOriginalAboutToBeSetTarget();
         if (living != null) {
             var dimension = living.level().dimension();
-            if (SimpleUse.GenesisArmorNumber(living) == 4 && dimension.equals(Level.OVERWORLD)) {
+            if (ArmorUtils.GenesisArmorNumber(living) == 4 && dimension.equals(Level.OVERWORLD)) {
                 event.setCanceled(true);
-            } else if (SimpleUse.InfernoArmorNumber(living) == 4 && dimension.equals(Level.NETHER)) {
+            } else if (ArmorUtils.InfernoArmorNumber(living) == 4 && dimension.equals(Level.NETHER)) {
                 event.setCanceled(true);
-            } else if (SimpleUse.OblivionArmorNumber(living) == 4 && dimension.equals(Level.END)) {
+            } else if (ArmorUtils.OblivionArmorNumber(living) == 4 && dimension.equals(Level.END)) {
                 event.setCanceled(true);
             }
         }

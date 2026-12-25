@@ -1,6 +1,8 @@
 package com.zhouzhi.emeraldcraft.item.tools;
 
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
+
+import com.zhouzhi.emeraldcraft.util.block.BlockBreaker;
+import com.zhouzhi.emeraldcraft.util.entity.GameModeUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -31,17 +33,17 @@ public class VeinEmeraldItem extends Item {
         if (player != null && player.getCooldowns().isOnCooldown(this)) {
             return InteractionResult.CONSUME;
         }
-        boolean creative = player != null && SimpleUse.GameTypeGetter.isCreativeOrSpectator(player);
+        boolean creative = player != null && GameModeUtils.isCreativeOrSpectator(player);
         BlockPos pos = context.getClickedPos();
         BlockState state = level.getBlockState(pos);
         ServerPlayer miner = creative ? null : player;
         int count;
-        if (SimpleUse.isLog(state.getBlock())) {
-            count = SimpleUse.destroyLog(level, pos.getX(), pos.getY(), pos.getZ(), 2, true, miner);
-        } else if (SimpleUse.isStone(state.getBlock())) {
-            count = SimpleUse.destroyStone(level, pos.getX(), pos.getY(), pos.getZ(), 2, true, miner);
-        } else if (SimpleUse.isDirt(state.getBlock())) {
-            count = SimpleUse.destroyDirt(level, pos.getX(), pos.getY(), pos.getZ(), 2, true, miner);
+        if (BlockBreaker.isLog(state.getBlock())) {
+            count = BlockBreaker.destroyLog(level, pos.getX(), pos.getY(), pos.getZ(), 2, true, miner);
+        } else if (BlockBreaker.isStone(state.getBlock())) {
+            count = BlockBreaker.destroyStone(level, pos.getX(), pos.getY(), pos.getZ(), 2, true, miner);
+        } else if (BlockBreaker.isDirt(state.getBlock())) {
+            count = BlockBreaker.destroyDirt(level, pos.getX(), pos.getY(), pos.getZ(), 2, true, miner);
         } else {
             return InteractionResult.PASS;
         }

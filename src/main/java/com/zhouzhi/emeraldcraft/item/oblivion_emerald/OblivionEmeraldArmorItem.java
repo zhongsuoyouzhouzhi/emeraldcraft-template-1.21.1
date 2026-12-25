@@ -1,10 +1,11 @@
 package com.zhouzhi.emeraldcraft.item.oblivion_emerald;
 
+
 import com.google.common.collect.Iterables;
 import com.zhouzhi.emeraldcraft.init.ModItems;
 import com.zhouzhi.emeraldcraft.init.ModMobEffects;
 import com.zhouzhi.emeraldcraft.init.ModTags;
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
+import com.zhouzhi.emeraldcraft.util.entity.ArmorUtils;
 import net.minecraft.Util;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -148,7 +149,7 @@ public abstract class OblivionEmeraldArmorItem extends ArmorItem {
     private static void HelmetPerTick(Level level, Player player) {
         if (level.dimension().equals(Level.END)) {
             player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 600, 0, false, false));
-            if (SimpleUse.OblivionArmorNumber(player) == 4) {
+            if (ArmorUtils.OblivionArmorNumber(player) == 4) {
                 ItemStack[] item = new ItemStack[]{
                         player.getMainHandItem(),
                         player.getOffhandItem(),

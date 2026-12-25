@@ -1,8 +1,9 @@
 package com.zhouzhi.emeraldcraft.item.genesis_emerald;
 
+
+import com.zhouzhi.emeraldcraft.feature.entity.EntityPauseManager;
 import com.zhouzhi.emeraldcraft.init.ModItems;
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
-import com.zhouzhi.emeraldcraft.procedures.net.Use;
+import com.zhouzhi.emeraldcraft.util.entity.GameModeUtils;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
@@ -19,7 +20,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
-public class GenesisEmeraldSwordItem  extends SwordItem {
+public class GenesisEmeraldSwordItem extends SwordItem {
     private static final Tier SWORD_TIER = new Tier() {
         @Override
         public int getUses() {
@@ -63,13 +64,15 @@ public class GenesisEmeraldSwordItem  extends SwordItem {
     public InteractionResultHolder<ItemStack> use(@ParametersAreNonnullByDefault Level world, @ParametersAreNonnullByDefault Player entity, @ParametersAreNonnullByDefault InteractionHand hand) {
         InteractionResultHolder<ItemStack> itemStackInteractionResultHolder = super.use(world, entity, hand);
         ItemStack itemstack = itemStackInteractionResultHolder.getObject();
-        if (!SimpleUse.GameTypeGetter.isCreativeOrSpectator(entity) && world instanceof ServerLevel serverLevel) {
-            itemstack.hurtAndBreak(50, serverLevel,entity,ignore->{});
+        if (!GameModeUtils.isCreativeOrSpectator(entity) && world instanceof ServerLevel serverLevel) {
+            itemstack.hurtAndBreak(50, serverLevel, entity, ignore -> {
+            });
         }
-        Use.EntityPause.pauseEntities(entity.getCommandSenderWorld(),entity.position(),15,10);
+        EntityPauseManager.pauseEntities(entity.getCommandSenderWorld(), entity.position(), 15, 10);
         entity.getCooldowns().addCooldown(itemstack.getItem(), 300);
         return itemStackInteractionResultHolder;
     }
+
     @Override
     @OnlyIn(Dist.CLIENT)
     public boolean isFoil(@ParametersAreNonnullByDefault ItemStack itemstack) {

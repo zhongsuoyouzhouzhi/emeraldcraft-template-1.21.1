@@ -1,7 +1,9 @@
 package com.zhouzhi.emeraldcraft.item.building;
 
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
-import com.zhouzhi.emeraldcraft.procedures.compress.TagChange;
+
+import com.zhouzhi.emeraldcraft.util.ComponentData;
+import com.zhouzhi.emeraldcraft.util.entity.GameModeUtils;
+import com.zhouzhi.emeraldcraft.util.message.MessageUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -43,27 +45,27 @@ public class ArchitectEmeraldItem extends Item {
         BlockPos pos = context.getClickedPos();
         if (player != null && player.isShiftKeyDown()) {
             clear(stack);
-            SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.architect_cleared"), true);
+            MessageUtils.send(player, Component.translatable("message.emeraldcraft.architect_cleared"), true);
             return InteractionResult.CONSUME;
         }
-        if (!TagChange.getOrCreateComponent(stack, "arch_set", false)) {
-            TagChange.saveComponent(stack, "arch_set", true);
-            TagChange.saveComponent(stack, "arch_x1", pos.getX());
-            TagChange.saveComponent(stack, "arch_y1", pos.getY());
-            TagChange.saveComponent(stack, "arch_z1", pos.getZ());
-            TagChange.saveComponent(stack, "arch_state", BuiltInRegistries.BLOCK.getKey(serverLevel.getBlockState(pos).getBlock()).toString());
+        if (!ComponentData.getOrCreateComponent(stack, "arch_set", false)) {
+            ComponentData.saveComponent(stack, "arch_set", true);
+            ComponentData.saveComponent(stack, "arch_x1", pos.getX());
+            ComponentData.saveComponent(stack, "arch_y1", pos.getY());
+            ComponentData.saveComponent(stack, "arch_z1", pos.getZ());
+            ComponentData.saveComponent(stack, "arch_state", BuiltInRegistries.BLOCK.getKey(serverLevel.getBlockState(pos).getBlock()).toString());
             if (player != null) {
-                SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.architect_corner_a"), true);
+                MessageUtils.send(player, Component.translatable("message.emeraldcraft.architect_corner_a"), true);
             }
             serverLevel.sendParticles(ParticleTypes.END_ROD,
                     pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D,
                     16, 0.3D, 0.3D, 0.3D, 0.02D);
             return InteractionResult.CONSUME;
         }
-        int x1 = TagChange.getOrCreateComponent(stack, "arch_x1", 0);
-        int y1 = TagChange.getOrCreateComponent(stack, "arch_y1", 0);
-        int z1 = TagChange.getOrCreateComponent(stack, "arch_z1", 0);
-        String stateKey = TagChange.getOrCreateComponent(stack, "arch_state", "");
+        int x1 = ComponentData.getOrCreateComponent(stack, "arch_x1", 0);
+        int y1 = ComponentData.getOrCreateComponent(stack, "arch_y1", 0);
+        int z1 = ComponentData.getOrCreateComponent(stack, "arch_z1", 0);
+        String stateKey = ComponentData.getOrCreateComponent(stack, "arch_state", "");
         int minX = Math.min(x1, pos.getX());
         int minY = Math.min(y1, pos.getY());
         int minZ = Math.min(z1, pos.getZ());
@@ -74,7 +76,7 @@ public class ArchitectEmeraldItem extends Item {
         clear(stack);
         if (volume > MAX_VOLUME) {
             if (player != null) {
-                SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.architect_too_large", MAX_VOLUME), true);
+                MessageUtils.send(player, Component.translatable("message.emeraldcraft.architect_too_large", MAX_VOLUME), true);
             }
             return InteractionResult.CONSUME;
         }
@@ -82,7 +84,7 @@ public class ArchitectEmeraldItem extends Item {
         BlockState fill = block == null ? null : block.defaultBlockState();
         if (fill == null || fill.isAir()) {
             if (player != null) {
-                SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.architect_invalid"), true);
+                MessageUtils.send(player, Component.translatable("message.emeraldcraft.architect_invalid"), true);
             }
             return InteractionResult.CONSUME;
         }
@@ -106,9 +108,9 @@ public class ArchitectEmeraldItem extends Item {
                 40, (maxX - minX) * 0.5D + 0.5D, (maxY - minY) * 0.5D + 0.5D, (maxZ - minZ) * 0.5D + 0.5D, 0.02D);
         serverLevel.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 0.7F, 1.6F);
         if (player != null) {
-            SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.architect_filled", placed)
+            MessageUtils.send(player, Component.translatable("message.emeraldcraft.architect_filled", placed)
                     .withStyle(ChatFormatting.AQUA), true);
-            if (!SimpleUse.GameTypeGetter.isCreativeOrSpectator(player)) {
+            if (!GameModeUtils.isCreativeOrSpectator(player)) {
                 stack.hurtAndBreak(Math.max(1, placed / 64), serverLevel, player, item -> {
                 });
             }
@@ -118,10 +120,10 @@ public class ArchitectEmeraldItem extends Item {
     }
 
     private static void clear(ItemStack stack) {
-        TagChange.saveComponent(stack, "arch_set", false);
-        TagChange.saveComponent(stack, "arch_x1", 0);
-        TagChange.saveComponent(stack, "arch_y1", 0);
-        TagChange.saveComponent(stack, "arch_z1", 0);
-        TagChange.saveComponent(stack, "arch_state", "");
+        ComponentData.saveComponent(stack, "arch_set", false);
+        ComponentData.saveComponent(stack, "arch_x1", 0);
+        ComponentData.saveComponent(stack, "arch_y1", 0);
+        ComponentData.saveComponent(stack, "arch_z1", 0);
+        ComponentData.saveComponent(stack, "arch_state", "");
     }
 }

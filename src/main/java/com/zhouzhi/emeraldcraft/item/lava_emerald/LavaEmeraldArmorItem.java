@@ -1,8 +1,9 @@
 package com.zhouzhi.emeraldcraft.item.lava_emerald;
 
+
 import com.google.common.collect.Iterables;
 import com.zhouzhi.emeraldcraft.init.ModItems;
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
+import com.zhouzhi.emeraldcraft.util.entity.ArmorUtils;
 import net.minecraft.Util;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -133,7 +134,7 @@ public abstract class LavaEmeraldArmorItem extends ArmorItem {
     }
 
     private static void PerTick(Level level, LivingEntity living) {
-        int n = SimpleUse.LavaArmorNumber(living);
+        int n = ArmorUtils.LavaArmorNumber(living);
         if (n == 4) {
             living.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20, 0, false, false));
         }

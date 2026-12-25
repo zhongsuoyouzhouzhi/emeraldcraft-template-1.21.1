@@ -1,11 +1,12 @@
 package com.zhouzhi.emeraldcraft.item.inferno_emerald;
 
+
 import com.google.common.collect.Iterables;
 import com.zhouzhi.emeraldcraft.init.ModItems;
 import com.zhouzhi.emeraldcraft.init.ModMobEffects;
 import com.zhouzhi.emeraldcraft.init.ModTags;
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
-import com.zhouzhi.emeraldcraft.procedures.compress.TagChange;
+import com.zhouzhi.emeraldcraft.util.ComponentData;
+import com.zhouzhi.emeraldcraft.util.entity.ArmorUtils;
 import net.minecraft.Util;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -138,7 +139,7 @@ public abstract class InfernoEmeraldArmorItem extends ArmorItem {
     }
 
     private static void PerTick(Level level, LivingEntity living) {
-        int n = SimpleUse.InfernoArmorNumber(living);
+        int n = ArmorUtils.InfernoArmorNumber(living);
         if (n >= 3) {
             living.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20, 0, false, false));
         }
@@ -149,11 +150,11 @@ public abstract class InfernoEmeraldArmorItem extends ArmorItem {
     }
 
     private static void HelmetPerTick(LivingEntity living, ItemStack itemstack, Level level) {
-        if (SimpleUse.InfernoArmorNumber(living) == 4 && TagChange.getOrCreateComponent(itemstack, "Inferno", false)) {
+        if (ArmorUtils.InfernoArmorNumber(living) == 4 && ComponentData.getOrCreateComponent(itemstack, "Inferno", false)) {
             living.addEffect(new MobEffectInstance(ModMobEffects.THROUGH_FLAME, 10, 1, false, false));
         }
         if (level.dimension().equals(Level.NETHER)) {
-            if (SimpleUse.GenesisArmorNumber(living) == 4) {
+            if (ArmorUtils.GenesisArmorNumber(living) == 4) {
                 ItemStack[] item = new ItemStack[]{
                         living.getMainHandItem(),
                         living.getOffhandItem(),

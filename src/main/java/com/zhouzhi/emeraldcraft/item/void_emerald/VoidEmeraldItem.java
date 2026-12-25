@@ -1,7 +1,9 @@
 package com.zhouzhi.emeraldcraft.item.void_emerald;
 
+
 import com.zhouzhi.emeraldcraft.init.ModBlocks;
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
+import com.zhouzhi.emeraldcraft.util.block.BlockAreaUtils;
+import com.zhouzhi.emeraldcraft.util.entity.GameModeUtils;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -34,8 +36,8 @@ public class VoidEmeraldItem extends Item {
         Level world = context.getLevel();
         BlockPos pos = context.getClickedPos();
         Player player = context.getPlayer();
-        explode(world,pos,player,3);
-        if (SimpleUse.GameTypeGetter.isCreativeOrSpectator(player)) {
+        explode(world, pos, player, 3);
+        if (GameModeUtils.isCreativeOrSpectator(player)) {
             context.getItemInHand().shrink(1);
         }
         return InteractionResult.SUCCESS;
@@ -47,7 +49,7 @@ public class VoidEmeraldItem extends Item {
         return tool != null ? tool.getMiningSpeed(state) : 1.2F;
     }
 
-    public static void explode(Level world, BlockPos pos, LivingEntity livingEntity,int radius) {
+    public static void explode(Level world, BlockPos pos, LivingEntity livingEntity, int radius) {
         int x = pos.getX();
         int y = pos.getY();
         int z = pos.getZ();
@@ -58,13 +60,13 @@ public class VoidEmeraldItem extends Item {
             world.destroyBlock(pos, false);
             world.explode(livingEntity, x, y, z, 32, Level.ExplosionInteraction.BLOCK);
         }
-        SimpleUse.OperateBlock(x, y, z, a, (blockPos, bx, by, bz) -> {
+        BlockAreaUtils.OperateBlock(x, y, z, a, (blockPos, bx, by, bz) -> {
             if (world.getBlockState(blockPos).isEmpty()) return;
             if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
                 serverLevel.sendParticles(
                         ParticleTypes.END_ROD,
                         bx, by, bz,
-                        ceilDivPositive(32,((radius-2) * (radius-2))),
+                        ceilDivPositive(32, ((radius - 2) * (radius - 2))),
                         0.5, 0.5, 0.5,
                         0
                 );

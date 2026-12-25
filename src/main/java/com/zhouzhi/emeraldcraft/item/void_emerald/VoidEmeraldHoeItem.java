@@ -1,7 +1,8 @@
 package com.zhouzhi.emeraldcraft.item.void_emerald;
 
+
 import com.zhouzhi.emeraldcraft.init.ModItems;
-import com.zhouzhi.emeraldcraft.procedures.compress.TagChange;
+import com.zhouzhi.emeraldcraft.util.ComponentData;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -20,7 +21,7 @@ import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
-import static com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse.OperateBlockPos;
+import static com.zhouzhi.emeraldcraft.util.block.BlockAreaUtils.OperateBlockPos;
 
 public class VoidEmeraldHoeItem extends HoeItem {
     private static final int BAR_COLOR = FastColor.ARGB32.color(0, 25, 93, 60);
@@ -72,7 +73,7 @@ public class VoidEmeraldHoeItem extends HoeItem {
         var result = super.useOn(context);
         Level level = context.getLevel();
         if (result == InteractionResult.sidedSuccess(level.isClientSide())) {
-            if (TagChange.getOrCreateComponent(context.getItemInHand(), "Scope", false)) {
+            if (ComponentData.getOrCreateComponent(context.getItemInHand(), "Scope", false)) {
                 BlockPos blockPos = context.getClickedPos();
                 OperateBlockPos(
                         context.getLevel(),

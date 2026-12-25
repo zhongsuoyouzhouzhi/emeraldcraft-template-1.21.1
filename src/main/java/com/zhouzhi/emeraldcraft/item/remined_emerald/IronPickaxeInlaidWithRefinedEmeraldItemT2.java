@@ -1,7 +1,8 @@
 package com.zhouzhi.emeraldcraft.item.remined_emerald;
 
+
 import com.zhouzhi.emeraldcraft.init.ModItems;
-import com.zhouzhi.emeraldcraft.procedures.net.Use;
+import com.zhouzhi.emeraldcraft.util.item.ItemUtils;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
@@ -55,7 +56,7 @@ public class IronPickaxeInlaidWithRefinedEmeraldItemT2 extends PickaxeItem {
     public void inventoryTick(@NotNull ItemStack itemstack, @NotNull Level world, @NotNull Entity entity, int slot, boolean selected) {
         super.inventoryTick(itemstack, world, entity, slot, selected);
         if (selected)
-            Use.IronToolBeingDamagedPerTick(world,entity, itemstack);
+            ItemUtils.IronToolBeingDamagedPerTick(world, entity, itemstack);
     }
 
     @Override

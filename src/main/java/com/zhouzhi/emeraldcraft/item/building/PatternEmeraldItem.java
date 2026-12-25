@@ -1,7 +1,9 @@
 package com.zhouzhi.emeraldcraft.item.building;
 
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
-import com.zhouzhi.emeraldcraft.procedures.compress.TagChange;
+
+import com.zhouzhi.emeraldcraft.util.ComponentData;
+import com.zhouzhi.emeraldcraft.util.entity.GameModeUtils;
+import com.zhouzhi.emeraldcraft.util.message.MessageUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -43,8 +45,8 @@ public class PatternEmeraldItem extends Item {
         if (player != null && player.isShiftKeyDown()) {
             BlockState state = serverLevel.getBlockState(pos);
             String key = BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
-            TagChange.saveComponent(stack, STATE, key);
-            SimpleUse.Message.send(player, Component.translatable(
+            ComponentData.saveComponent(stack, STATE, key);
+            MessageUtils.send(player, Component.translatable(
                     "message.emeraldcraft.pattern_copied",
                     state.getBlock().getName()
             ).withStyle(ChatFormatting.AQUA), true);
@@ -53,10 +55,10 @@ public class PatternEmeraldItem extends Item {
                     12, 0.3D, 0.3D, 0.3D, 0.01D);
             return InteractionResult.CONSUME;
         }
-        String key = TagChange.getOrCreateComponent(stack, STATE, "");
+        String key = ComponentData.getOrCreateComponent(stack, STATE, "");
         if (key.isEmpty()) {
             if (player != null) {
-                SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.pattern_empty"), true);
+                MessageUtils.send(player, Component.translatable("message.emeraldcraft.pattern_empty"), true);
             }
             return InteractionResult.CONSUME;
         }
@@ -64,7 +66,7 @@ public class PatternEmeraldItem extends Item {
         BlockState fill = block == null ? null : block.defaultBlockState();
         if (fill == null || fill.isAir()) {
             if (player != null) {
-                SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.pattern_empty"), true);
+                MessageUtils.send(player, Component.translatable("message.emeraldcraft.pattern_empty"), true);
             }
             return InteractionResult.CONSUME;
         }
@@ -79,7 +81,7 @@ public class PatternEmeraldItem extends Item {
                 10, 0.3D, 0.3D, 0.3D, 0.01D);
         serverLevel.playSound(null, target, SoundEvents.ITEM_FRAME_PLACE, SoundSource.BLOCKS, 0.6F, 1.4F);
         if (player != null) {
-            if (!SimpleUse.GameTypeGetter.isCreativeOrSpectator(player)) {
+            if (!GameModeUtils.isCreativeOrSpectator(player)) {
                 stack.hurtAndBreak(1, serverLevel, player, item -> {
                 });
             }

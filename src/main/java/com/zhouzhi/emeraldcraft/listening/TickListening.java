@@ -1,7 +1,9 @@
 package com.zhouzhi.emeraldcraft.listening;
 
-import com.zhouzhi.emeraldcraft.procedures.compress.TagChange;
-import com.zhouzhi.emeraldcraft.procedures.net.Use;
+
+import com.zhouzhi.emeraldcraft.feature.entity.EntityPauseManager;
+import com.zhouzhi.emeraldcraft.util.ComponentData;
+import com.zhouzhi.emeraldcraft.world.InfernoTerrain;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -22,13 +24,14 @@ public class TickListening {
         }
         for (ServerLevel level : event.getServer().getAllLevels()) {
             if (level.isClientSide()) continue;
+            InfernoTerrain.processQueuedConversion(level, 3000);
             final long currentTick = level.getGameTime();
             for (Entity entity : level.getEntities().getAll()) {
                 if (!(entity instanceof LivingEntity livingEntity)) continue;
                 final CompoundTag data = livingEntity.getPersistentData();
                 if (data.isEmpty()) continue;
                 if (data.getBoolean(KEY_PAUSED)) {
-                    Use.EntityPause.tickPausedEntity(level, livingEntity, currentTick, PAUSE_SECONDS);
+                    EntityPauseManager.tickPausedEntity(level, livingEntity, currentTick, PAUSE_SECONDS);
                 }
                 if (data.getBoolean(KEY_SHOULD_BE_KILLED)) {
                     finishKill(livingEntity);
@@ -45,7 +48,7 @@ public class TickListening {
         livingEntity.setInvulnerable(false);
         livingEntity.hurt(livingEntity.damageSources().genericKill(), Float.MAX_VALUE);
         if (livingEntity.getHealth() <= 0) {
-            TagChange.saveComponent(livingEntity, KEY_SHOULD_BE_KILLED, false);
+            ComponentData.saveComponent(livingEntity, KEY_SHOULD_BE_KILLED, false);
         }
     }
 }

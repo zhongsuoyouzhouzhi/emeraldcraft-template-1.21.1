@@ -1,7 +1,7 @@
 package com.zhouzhi.emeraldcraft.item.remined_emerald;
 
 import com.zhouzhi.emeraldcraft.init.ModItems;
-import com.zhouzhi.emeraldcraft.procedures.others.RefinedEmeraldT2ToolIsBeingDamagedPerTick;
+import com.zhouzhi.emeraldcraft.util.item.ItemUtils;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
@@ -54,7 +54,7 @@ public class EmeraldAxeT2Item extends AxeItem {
 	public void inventoryTick(@NotNull ItemStack itemstack, @NotNull Level world, @NotNull Entity entity, int slot, boolean selected) {
 		super.inventoryTick(itemstack, world, entity, slot, selected);
 		if (selected)
-			RefinedEmeraldT2ToolIsBeingDamagedPerTick.execute(world, entity, itemstack);
+			ItemUtils.RefinedEmeraldT2ToolIsBeingDamagedPerTick(world, entity, itemstack);
 	}
 
 	@Override

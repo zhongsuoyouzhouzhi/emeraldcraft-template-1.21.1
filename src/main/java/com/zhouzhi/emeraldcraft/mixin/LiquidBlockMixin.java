@@ -1,10 +1,11 @@
 package com.zhouzhi.emeraldcraft.mixin;
 
+
 import com.zhouzhi.emeraldcraft.item.inferno_emerald.InfernoEmeraldArmorItem;
 import com.zhouzhi.emeraldcraft.item.lava_emerald.LavaEmeraldArmorItem;
 import com.zhouzhi.emeraldcraft.item.lava_emerald.LavaEmeraldArmorT2Item;
 import com.zhouzhi.emeraldcraft.item.oblivion_emerald.OblivionEmeraldArmorItem;
-import com.zhouzhi.emeraldcraft.procedures.compress.TagChange;
+import com.zhouzhi.emeraldcraft.util.ComponentData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.Entity;
@@ -33,9 +34,9 @@ public class LiquidBlockMixin {
                 if (entity instanceof LivingEntity living) {
                     if (living.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof LavaEmeraldArmorItem.Boots) {
                         cir.setReturnValue(Shapes.block());
-                    } else if (living.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof LavaEmeraldArmorT2Item.Boots && TagChange.getOrCreateComponent(living.getItemBySlot(EquipmentSlot.HEAD), "Lava", false)) {
+                    } else if (living.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof LavaEmeraldArmorT2Item.Boots && ComponentData.getOrCreateComponent(living.getItemBySlot(EquipmentSlot.HEAD), "Lava", false)) {
                         cir.setReturnValue(Shapes.block());
-                    } else if (living.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof InfernoEmeraldArmorItem.Boots && TagChange.getOrCreateComponent(living.getItemBySlot(EquipmentSlot.HEAD), "Inferno", false)) {
+                    } else if (living.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof InfernoEmeraldArmorItem.Boots && ComponentData.getOrCreateComponent(living.getItemBySlot(EquipmentSlot.HEAD), "Inferno", false)) {
                         cir.setReturnValue(Shapes.block());
                     }
                 }

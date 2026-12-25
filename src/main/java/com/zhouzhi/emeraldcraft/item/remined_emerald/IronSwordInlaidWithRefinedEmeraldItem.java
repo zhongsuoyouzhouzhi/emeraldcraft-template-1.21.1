@@ -1,7 +1,8 @@
 package com.zhouzhi.emeraldcraft.item.remined_emerald;
 
+
+import com.zhouzhi.emeraldcraft.feature.combat.SwordEffects;
 import com.zhouzhi.emeraldcraft.init.ModItems;
-import com.zhouzhi.emeraldcraft.procedures.net.Use;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.LivingEntity;
@@ -52,7 +53,7 @@ public class IronSwordInlaidWithRefinedEmeraldItem extends SwordItem {
     @Override
     public boolean hurtEnemy(@NotNull ItemStack itemstack, @NotNull LivingEntity entity, @NotNull LivingEntity sourceEntity) {
         boolean a = super.hurtEnemy(itemstack, entity, sourceEntity);
-        Use.IronSwordHitLivingThings(entity,sourceEntity);
+        SwordEffects.IronSwordHitLivingThings(entity,sourceEntity);
         return a;
     }
 

@@ -1,8 +1,9 @@
 package com.zhouzhi.emeraldcraft.item.oblivion_emerald;
 
+
+import com.zhouzhi.emeraldcraft.feature.combat.OblivionEmeraldAbilities;
 import com.zhouzhi.emeraldcraft.init.ModItems;
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
-import com.zhouzhi.emeraldcraft.procedures.net.Use;
+import com.zhouzhi.emeraldcraft.util.entity.GameModeUtils;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
@@ -25,69 +26,69 @@ import org.jetbrains.annotations.NotNull;
 import javax.annotation.ParametersAreNonnullByDefault;
 
 public class OblivionEmeraldSwordItem extends SwordItem {
-	private static final int BAR_COLOR = FastColor.ARGB32.color(0, 91, 1, 117);
-	private static final Tier TOOL_TIER = new Tier() {
-		@Override
-		public int getUses() {
-			return 48990;
-		}
+    private static final int BAR_COLOR = FastColor.ARGB32.color(0, 91, 1, 117);
+    private static final Tier TOOL_TIER = new Tier() {
+        @Override
+        public int getUses() {
+            return 48990;
+        }
 
-		@Override
-		public float getSpeed() {
-			return 200f;
-		}
+        @Override
+        public float getSpeed() {
+            return 200f;
+        }
 
-		@Override
-		public float getAttackDamageBonus() {
-			return 9f;
-		}
+        @Override
+        public float getAttackDamageBonus() {
+            return 9f;
+        }
 
-		@Override
-		@MethodsReturnNonnullByDefault
-		public TagKey<Block> getIncorrectBlocksForDrops() {
-			return BlockTags.INCORRECT_FOR_NETHERITE_TOOL;
-		}
+        @Override
+        @MethodsReturnNonnullByDefault
+        public TagKey<Block> getIncorrectBlocksForDrops() {
+            return BlockTags.INCORRECT_FOR_NETHERITE_TOOL;
+        }
 
-		@Override
-		public int getEnchantmentValue() {
-			return 150;
-		}
+        @Override
+        public int getEnchantmentValue() {
+            return 150;
+        }
 
-		@Override
-		@MethodsReturnNonnullByDefault
-		public Ingredient getRepairIngredient() {
-			return Ingredient.of(new ItemStack(ModItems.OBLIVION_EMERALD.get()));
-		}
-	};
+        @Override
+        @MethodsReturnNonnullByDefault
+        public Ingredient getRepairIngredient() {
+            return Ingredient.of(new ItemStack(ModItems.OBLIVION_EMERALD.get()));
+        }
+    };
 
 
-	public OblivionEmeraldSwordItem() {
-		super(TOOL_TIER,
-				new Properties()
-						.attributes(SwordItem.createAttributes(TOOL_TIER, 15f, -2.0f))
-						.component(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY)
-						.fireResistant()
-						.rarity(Rarity.EPIC)
-			);
-	}
+    public OblivionEmeraldSwordItem() {
+        super(TOOL_TIER,
+                new Properties()
+                        .attributes(SwordItem.createAttributes(TOOL_TIER, 15f, -2.0f))
+                        .component(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY)
+                        .fireResistant()
+                        .rarity(Rarity.EPIC)
+        );
+    }
 
-	@Override
-	@MethodsReturnNonnullByDefault
-	public InteractionResultHolder<ItemStack> use(@ParametersAreNonnullByDefault Level world,@ParametersAreNonnullByDefault Player entity,@ParametersAreNonnullByDefault InteractionHand hand) {
-		InteractionResultHolder<ItemStack> itemStackInteractionResultHolder = super.use(world, entity, hand);
-		ItemStack itemStack = entity.getItemInHand(hand);
-		if (!world.isClientSide() && Use.OblivionEmeraldSwordRight_click(entity) != 0) {
-			entity.getCooldowns().addCooldown(this, 80);
-			if (!SimpleUse.GameTypeGetter.isCreativeOrSpectator(entity) && entity.level() instanceof ServerLevel serverLevel) {
-				itemStack.hurtAndBreak(250, serverLevel, entity, item -> {
-				});
-			}
-		}
-		return itemStackInteractionResultHolder;
-	}
+    @Override
+    @MethodsReturnNonnullByDefault
+    public InteractionResultHolder<ItemStack> use(@ParametersAreNonnullByDefault Level world, @ParametersAreNonnullByDefault Player entity, @ParametersAreNonnullByDefault InteractionHand hand) {
+        InteractionResultHolder<ItemStack> itemStackInteractionResultHolder = super.use(world, entity, hand);
+        ItemStack itemStack = entity.getItemInHand(hand);
+        if (!world.isClientSide() && OblivionEmeraldAbilities.OblivionEmeraldSwordRight_click(entity) != 0) {
+            entity.getCooldowns().addCooldown(this, 80);
+            if (!GameModeUtils.isCreativeOrSpectator(entity) && entity.level() instanceof ServerLevel serverLevel) {
+                itemStack.hurtAndBreak(250, serverLevel, entity, item -> {
+                });
+            }
+        }
+        return itemStackInteractionResultHolder;
+    }
 
-	@Override
-	public int getBarColor(@NotNull ItemStack stack) {
-		return BAR_COLOR;
-	}
+    @Override
+    public int getBarColor(@NotNull ItemStack stack) {
+        return BAR_COLOR;
+    }
 }

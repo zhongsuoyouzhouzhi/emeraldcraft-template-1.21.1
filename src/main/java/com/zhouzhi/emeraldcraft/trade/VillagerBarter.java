@@ -1,9 +1,10 @@
 package com.zhouzhi.emeraldcraft.trade;
 
+
 import com.zhouzhi.emeraldcraft.init.ModItems;
 import com.zhouzhi.emeraldcraft.init.TrustConfig;
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
-import com.zhouzhi.emeraldcraft.procedures.compress.TagChange;
+import com.zhouzhi.emeraldcraft.util.ComponentData;
+import com.zhouzhi.emeraldcraft.util.message.MessageUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -26,7 +27,7 @@ public final class VillagerBarter {
     public static void tryBarter(Player player, Villager villager, ServerLevel level) {
         int trust = VillageTrust.get(villager, player);
         if (trust < TrustConfig.BARTER_TRUST_MIN.get()) {
-            SimpleUse.Message.send(player, Component.translatable(
+            MessageUtils.send(player, Component.translatable(
                     "message.emeraldcraft.barter_low_trust",
                     trust,
                     TrustConfig.BARTER_TRUST_MIN.get()
@@ -34,17 +35,17 @@ public final class VillagerBarter {
             return;
         }
         int day = (int) (level.getDayTime() / 24000L);
-        int storedDay = TagChange.getOrCreateComponent(player, DAY_KEY, -1);
-        int count = storedDay == day ? TagChange.getOrCreateComponent(player, COUNT_KEY, 0) : 0;
+        int storedDay = ComponentData.getOrCreateComponent(player, DAY_KEY, -1);
+        int count = storedDay == day ? ComponentData.getOrCreateComponent(player, COUNT_KEY, 0) : 0;
         int limit = TrustConfig.BARTER_DAILY_LIMIT.get();
         if (count >= limit) {
-            SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.barter_exhausted"), true);
+            MessageUtils.send(player, Component.translatable("message.emeraldcraft.barter_exhausted"), true);
             return;
         }
         int cost = TrustConfig.BARTER_COST_COUNT.get();
         int have = VillageTrust.countItems(player, Items.DIRT);
         if (have < cost) {
-            SimpleUse.Message.send(player, Component.translatable(
+            MessageUtils.send(player, Component.translatable(
                     "message.emeraldcraft.barter_need",
                     cost - have
             ), true);
@@ -53,8 +54,8 @@ public final class VillagerBarter {
         VillageTrust.consumeItems(player, Items.DIRT, cost);
         ItemStack reward = roll(level);
         EmeraldGacha.give(player, reward);
-        TagChange.saveComponent(player, DAY_KEY, day);
-        TagChange.saveComponent(player, COUNT_KEY, count + 1);
+        ComponentData.saveComponent(player, DAY_KEY, day);
+        ComponentData.saveComponent(player, COUNT_KEY, count + 1);
         VillageTrust.add(villager, player, TRUST_GAIN);
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
                 villager.getX(), villager.getY() + 1.6D, villager.getZ(),
@@ -63,7 +64,7 @@ public final class VillagerBarter {
                 villager.getX(), villager.getY() + 1.2D, villager.getZ(),
                 8, 0.4D, 0.4D, 0.4D, 0.05D);
         level.playSound(null, villager.blockPosition(), SoundEvents.VILLAGER_TRADE, SoundSource.NEUTRAL, 1.0F, 1.1F);
-        SimpleUse.Message.send(player, Component.translatable(
+        MessageUtils.send(player, Component.translatable(
                 "message.emeraldcraft.barter_done",
                 reward.getHoverName(),
                 reward.getCount()

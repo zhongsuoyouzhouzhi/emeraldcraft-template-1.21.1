@@ -1,7 +1,8 @@
 package com.zhouzhi.emeraldcraft.entity;
 
+
 import com.zhouzhi.emeraldcraft.init.ModEntities;
-import com.zhouzhi.emeraldcraft.procedures.compress.TagChange;
+import com.zhouzhi.emeraldcraft.util.ComponentData;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
@@ -62,8 +63,8 @@ public class ThrownInfernoEmeraldTrident extends ThrownTrident {
 
     public ThrownInfernoEmeraldTrident(EntityType<? extends ThrownTrident> entityType, Level level) {
         super(entityType, level);
-        TagChange.getOrCreateComponent(this,"Inferno",special_skill);
-        TagChange.saveComponent(this,"Inferno",special_skill);
+        ComponentData.getOrCreateComponent(this, "Inferno", special_skill);
+        ComponentData.saveComponent(this, "Inferno", special_skill);
     }
 
     public ThrownInfernoEmeraldTrident(Level level, LivingEntity shooter, ItemStack stack) {
@@ -81,8 +82,8 @@ public class ThrownInfernoEmeraldTrident extends ThrownTrident {
             // 反射失败就忽略
         }
         this.pickup = AbstractArrow.Pickup.ALLOWED;
-        TagChange.saveComponent(this,"Inferno",TagChange.getOrCreateComponent(stack,"Inferno",special_skill));
-        this.special_skill = TagChange.getOrCreateComponent(this,"Inferno",special_skill);
+        ComponentData.saveComponent(this, "Inferno", ComponentData.getOrCreateComponent(stack, "Inferno", special_skill));
+        this.special_skill = ComponentData.getOrCreateComponent(this, "Inferno", special_skill);
     }
 
     public ThrownInfernoEmeraldTrident(Level level, double x, double y, double z, ItemStack stack) {
@@ -91,15 +92,15 @@ public class ThrownInfernoEmeraldTrident extends ThrownTrident {
         this.setPickupItemStack(stack.copy());
         this.entityData.set(ID_LOYALTY, this.getLoyaltyFromItem(stack));
         this.entityData.set(ID_FOIL, stack.hasFoil());
-        TagChange.saveComponent(this,"Inferno",TagChange.getOrCreateComponent(stack,"Inferno",false));
-        this.special_skill = TagChange.getOrCreateComponent(this,"Inferno",special_skill);
+        ComponentData.saveComponent(this, "Inferno", ComponentData.getOrCreateComponent(stack, "Inferno", false));
+        this.special_skill = ComponentData.getOrCreateComponent(this, "Inferno", special_skill);
     }
 
     private byte getLoyaltyFromItem(ItemStack stack) {
         Level var3 = this.level();
         byte var10000;
         if (var3 instanceof ServerLevel serverlevel) {
-            var10000 = (byte)Mth.clamp(EnchantmentHelper.getTridentReturnToOwnerAcceleration(serverlevel, stack, this), 0, 127);
+            var10000 = (byte) Mth.clamp(EnchantmentHelper.getTridentReturnToOwnerAcceleration(serverlevel, stack, this), 0, 127);
         } else {
             var10000 = 0;
         }
@@ -126,7 +127,8 @@ public class ThrownInfernoEmeraldTrident extends ThrownTrident {
             java.lang.reflect.Field field = ThrownTrident.class.getDeclaredField("dealtDamage");
             field.setAccessible(true);
             field.setBoolean(this, true);
-        } catch (Exception ignored) {}
+        } catch (Exception ignored) {
+        }
 
         if (entity.hurt(damagesource, f)) {
             entity.lavaHurt();

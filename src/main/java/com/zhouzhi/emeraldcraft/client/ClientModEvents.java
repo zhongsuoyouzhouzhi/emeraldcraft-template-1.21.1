@@ -4,6 +4,7 @@ import com.zhouzhi.emeraldcraft.EmeraldCraft;
 import com.zhouzhi.emeraldcraft.client.renderer.CustomOblivionEmeraldShieldRenderer;
 import com.zhouzhi.emeraldcraft.client.renderer.CustomVoidEmeraldShieldRenderer;
 import com.zhouzhi.emeraldcraft.client.renderer.GenesisEmeraldArrowRenderer;
+import com.zhouzhi.emeraldcraft.client.renderer.InfernoTridentItemRenderer;
 import com.zhouzhi.emeraldcraft.init.ModEntities;
 import com.zhouzhi.emeraldcraft.init.ModItems;
 import net.minecraft.client.model.TridentModel;
@@ -22,6 +23,18 @@ import org.jetbrains.annotations.NotNull;
 public class ClientModEvents {
     @SubscribeEvent
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
+        event.registerItem(new IClientItemExtensions() {
+            private InfernoTridentItemRenderer renderer;
+
+            @Override
+            public @NotNull BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                if (this.renderer == null) {
+                    this.renderer = new InfernoTridentItemRenderer();
+                }
+                return this.renderer;
+            }
+        }, ModItems.INFERNO_EMERALD_TRIDENT.get());
+
         event.registerItem(new IClientItemExtensions() {
             @Override
             public @NotNull BlockEntityWithoutLevelRenderer getCustomRenderer() {

@@ -1,8 +1,9 @@
 package com.zhouzhi.emeraldcraft.trade;
 
+
 import com.zhouzhi.emeraldcraft.init.TrustConfig;
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
-import com.zhouzhi.emeraldcraft.procedures.compress.TagChange;
+import com.zhouzhi.emeraldcraft.util.ComponentData;
+import com.zhouzhi.emeraldcraft.util.message.MessageUtils;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -12,7 +13,6 @@ import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.trading.MerchantOffer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
@@ -49,7 +49,6 @@ public class VanillaEmeraldTradeListening {
             deny(serverLevel, villager, player, trust);
             return;
         }
-        applyPrices(villager, day, trust);
     }
 
     private void haggle(ServerLevel level, Villager villager, Player player, int trust, int day) {
@@ -58,44 +57,33 @@ public class VanillaEmeraldTradeListening {
             return;
         }
         if (villager.getOffers().isEmpty()) {
-            SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.haggle_no_offer"), true);
+            MessageUtils.send(player, Component.translatable("message.emeraldcraft.haggle_no_offer"), true);
             return;
         }
-        int storedDay = TagChange.getOrCreateComponent(villager, DAY, -1);
-        int count = storedDay == day ? TagChange.getOrCreateComponent(villager, COUNT, 0) : 0;
+        int storedDay = ComponentData.getOrCreateComponent(villager, DAY, -1);
+        int count = storedDay == day ? ComponentData.getOrCreateComponent(villager, COUNT, 0) : 0;
         int limit = VillageTrust.haggleLimit(trust);
         if (count >= limit) {
-            SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.haggle_exhausted"), true);
+            MessageUtils.send(player, Component.translatable("message.emeraldcraft.haggle_exhausted"), true);
             return;
         }
         if (!EmeraldGacha.payEmeralds(player, HAGGLE_COST)) {
-            SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.gacha_insufficient", HAGGLE_COST), true);
+            MessageUtils.send(player, Component.translatable("message.emeraldcraft.gacha_insufficient", HAGGLE_COST), true);
             return;
         }
-        int discount = (storedDay == day ? TagChange.getOrCreateComponent(villager, DISCOUNT, 0) : 0)
+        int discount = (storedDay == day ? ComponentData.getOrCreateComponent(villager, DISCOUNT, 0) : 0)
                 + VillageTrust.haggleDiscount(trust);
-        TagChange.saveComponent(villager, DAY, day);
-        TagChange.saveComponent(villager, COUNT, count + 1);
-        TagChange.saveComponent(villager, DISCOUNT, discount);
+        ComponentData.saveComponent(villager, DAY, day);
+        ComponentData.saveComponent(villager, COUNT, count + 1);
+        ComponentData.saveComponent(villager, DISCOUNT, discount);
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
                 villager.getX(), villager.getY() + 1.2D, villager.getZ(),
                 12, 0.5D, 0.5D, 0.5D, 0.02D);
         level.playSound(null, villager.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 1.0F, 1.0F);
-        SimpleUse.Message.send(player, Component.translatable(
+        MessageUtils.send(player, Component.translatable(
                 "message.emeraldcraft.haggle_success",
                 limit - count - 1
         ), true);
-    }
-
-    private void applyPrices(Villager villager, int day, int trust) {
-        if (villager.getOffers().isEmpty()) return;
-        int storedDay = TagChange.getOrCreateComponent(villager, DAY, -1);
-        int discount = storedDay == day ? TagChange.getOrCreateComponent(villager, DISCOUNT, 0) : 0;
-        int delta = VillageTrust.priceDelta(trust);
-        for (MerchantOffer offer : villager.getOffers()) {
-            offer.resetSpecialPriceDiff();
-            offer.addToSpecialPriceDiff(-discount + delta);
-        }
     }
 
     private void deny(ServerLevel level, Villager villager, Player player, int trust) {
@@ -103,7 +91,7 @@ public class VanillaEmeraldTradeListening {
                 villager.getX(), villager.getY() + 2.0D, villager.getZ(),
                 4, 0.3D, 0.2D, 0.3D, 0.0D);
         level.playSound(null, villager.blockPosition(), SoundEvents.VILLAGER_NO, SoundSource.NEUTRAL, 1.0F, 1.0F);
-        SimpleUse.Message.send(player, Component.translatable(
+        MessageUtils.send(player, Component.translatable(
                 "message.emeraldcraft.trust_trade_blocked",
                 trust,
                 TrustConfig.TRADE_MIN.get()

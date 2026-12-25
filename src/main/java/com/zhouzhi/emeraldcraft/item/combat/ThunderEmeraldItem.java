@@ -1,6 +1,7 @@
 package com.zhouzhi.emeraldcraft.item.combat;
 
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
+
+import com.zhouzhi.emeraldcraft.util.entity.GameModeUtils;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -65,7 +66,7 @@ public class ThunderEmeraldItem extends Item {
                 player.getX(), player.getY() + 1.0D, player.getZ(),
                 40, 1.0D, 1.5D, 1.0D, 0.2D);
         serverLevel.playSound(null, player.blockPosition(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 1.2F, 1.2F);
-        if (!SimpleUse.GameTypeGetter.isCreativeOrSpectator(player)) {
+        if (!GameModeUtils.isCreativeOrSpectator(player)) {
             stack.hurtAndBreak(40, serverLevel, player, item -> {
             });
         }

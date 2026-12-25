@@ -1,12 +1,13 @@
 package com.zhouzhi.emeraldcraft.item.genesis_emerald;
 
+
 import com.google.common.collect.Iterables;
 import com.zhouzhi.emeraldcraft.init.ModItems;
 import com.zhouzhi.emeraldcraft.init.ModMobEffects;
 import com.zhouzhi.emeraldcraft.init.ModTags;
-import com.zhouzhi.emeraldcraft.procedures.compress.PushAway;
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
-import com.zhouzhi.emeraldcraft.procedures.compress.TagChange;
+import com.zhouzhi.emeraldcraft.util.ComponentData;
+import com.zhouzhi.emeraldcraft.util.entity.ArmorUtils;
+import com.zhouzhi.emeraldcraft.util.entity.EntityPushUtils;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -177,7 +178,7 @@ public abstract class GenesisEmeraldArmorItem extends ArmorItem {
             }
         }
         if (level.dimension().equals(Level.OVERWORLD)) {
-            if (SimpleUse.GenesisArmorNumber(player) == 4) {
+            if (ArmorUtils.GenesisArmorNumber(player) == 4) {
                 ItemStack[] item = new ItemStack[]{
                         player.getMainHandItem(),
                         player.getOffhandItem(),
@@ -215,12 +216,12 @@ public abstract class GenesisEmeraldArmorItem extends ArmorItem {
         if (player.isOnFire()) {
             player.clearFire();
         }
-        if (SimpleUse.GenesisArmorNumber(player) == 4 && TagChange.getOrCreateComponent(player.getItemBySlot(EquipmentSlot.HEAD), "PushAway", false)) {
+        if (ArmorUtils.GenesisArmorNumber(player) == 4 && ComponentData.getOrCreateComponent(player.getItemBySlot(EquipmentSlot.HEAD), "PushAway", false)) {
             if (player.isShiftKeyDown()) {
                 double x = player.getX();
                 double y = player.getY();
                 double z = player.getZ();
-                PushAway.execute(level, player, x, y, z, 4);
+                EntityPushUtils.execute(level, player, x, y, z, 4);
             }
         }
     }

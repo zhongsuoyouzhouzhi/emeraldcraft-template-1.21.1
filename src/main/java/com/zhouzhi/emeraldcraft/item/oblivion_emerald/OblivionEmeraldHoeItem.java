@@ -1,7 +1,8 @@
 package com.zhouzhi.emeraldcraft.item.oblivion_emerald;
 
+
 import com.zhouzhi.emeraldcraft.init.ModItems;
-import com.zhouzhi.emeraldcraft.procedures.compress.TagChange;
+import com.zhouzhi.emeraldcraft.util.ComponentData;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -20,7 +21,7 @@ import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
-import static com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse.OperateBlockPos;
+import static com.zhouzhi.emeraldcraft.util.block.BlockAreaUtils.OperateBlockPos;
 
 public class OblivionEmeraldHoeItem extends HoeItem {
     private static final int BAR_COLOR_BASE = FastColor.ARGB32.color(0, 157, 0, 165);
@@ -73,7 +74,7 @@ public class OblivionEmeraldHoeItem extends HoeItem {
         var result = super.useOn(context);
         Level level = context.getLevel();
         if (result == InteractionResult.sidedSuccess(level.isClientSide)) {
-            if (TagChange.getOrCreateComponent(context.getItemInHand(), "Scope", false)) {
+            if (ComponentData.getOrCreateComponent(context.getItemInHand(), "Scope", false)) {
                 BlockPos blockPos = context.getClickedPos();
                 OperateBlockPos(
                         context.getLevel(),
@@ -103,6 +104,6 @@ public class OblivionEmeraldHoeItem extends HoeItem {
 
     @Override
     public int getBarColor(@NotNull ItemStack stack) {
-        return TagChange.getOrCreateComponent(stack, "Scope", false) ? BAR_COLOR_SCOPE : BAR_COLOR_BASE;
+        return ComponentData.getOrCreateComponent(stack, "Scope", false) ? BAR_COLOR_SCOPE : BAR_COLOR_BASE;
     }
 }

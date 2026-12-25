@@ -1,7 +1,8 @@
 package com.zhouzhi.emeraldcraft.item.oblivion_emerald;
 
+
 import com.zhouzhi.emeraldcraft.init.ModItems;
-import com.zhouzhi.emeraldcraft.procedures.compress.TagChange;
+import com.zhouzhi.emeraldcraft.util.ComponentData;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.BlockTags;
@@ -52,11 +53,11 @@ public class OblivionEmeraldShieldItem extends ShieldItem {
 
     public OblivionEmeraldShieldItem() {
         super(new Properties()
-                        .durability(SHIELD_TIER.getUses())
-                        .setNoRepair()
-                        .component(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY)
-                        .fireResistant()
-                        .rarity(Rarity.EPIC)
+                .durability(SHIELD_TIER.getUses())
+                .setNoRepair()
+                .component(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY)
+                .fireResistant()
+                .rarity(Rarity.EPIC)
         );
     }
 
@@ -74,7 +75,7 @@ public class OblivionEmeraldShieldItem extends ShieldItem {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag isAdvanced) {
         super.appendHoverText(stack, context, tooltipComponents, isAdvanced);
         tooltipComponents.add(Component.translatable("tooltip.emeraldcraft.oblivion_shield.desc")
-                .append(TagChange.getOrCreateComponent(stack,"AbsorbedDamage","0.0")));
+                .append(ComponentData.getOrCreateComponent(stack, "AbsorbedDamage", "0.0")));
     }
 
     @Override

@@ -1,9 +1,14 @@
 package com.zhouzhi.emeraldcraft.trade;
 
+
+import com.zhouzhi.emeraldcraft.compat.mca.McaFavorBridge;
+import com.zhouzhi.emeraldcraft.compat.mca.VillagerCompat;
 import com.zhouzhi.emeraldcraft.init.ModItems;
 import com.zhouzhi.emeraldcraft.init.TrustConfig;
-import com.zhouzhi.emeraldcraft.procedures.compress.SimpleUse;
-import com.zhouzhi.emeraldcraft.procedures.compress.TagChange;
+import com.zhouzhi.emeraldcraft.util.ComponentData;
+import com.zhouzhi.emeraldcraft.util.entity.ArmorUtils;
+import com.zhouzhi.emeraldcraft.util.entity.CuriosUtils;
+import com.zhouzhi.emeraldcraft.util.message.MessageUtils;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -29,30 +34,51 @@ public final class VillageTrust {
     }
 
     public static int get(Villager villager, Player player) {
-        CompoundTag map = villager.getPersistentData().getCompound(MAP_KEY);
+        return getEntity(villager, player);
+    }
+
+    public static void set(Villager villager, Player player, int value) {
+        setEntity(villager, player, value, true);
+    }
+
+    public static int add(Villager villager, Player player, int delta) {
+        return addEntity(villager, player, delta, true);
+    }
+
+    public static int getEntity(Entity entity, Player player) {
+        CompoundTag map = entity.getPersistentData().getCompound(MAP_KEY);
         String key = player.getStringUUID();
         int value = map.contains(key) ? map.getInt(key) : TrustConfig.TRUST_START.get();
         return Mth.clamp(value, 0, TrustConfig.TRUST_HARD_MAX.get());
     }
 
-    public static void set(Villager villager, Player player, int value) {
-        CompoundTag root = villager.getPersistentData();
+    public static boolean hasRecord(Entity entity, Player player) {
+        return entity.getPersistentData().getCompound(MAP_KEY).contains(player.getStringUUID());
+    }
+
+    public static void setEntity(Entity entity, Player player, int value, boolean mirror) {
+        int before = getEntity(entity, player);
+        int clamped = Mth.clamp(value, 0, TrustConfig.TRUST_HARD_MAX.get());
+        CompoundTag root = entity.getPersistentData();
         CompoundTag map = root.getCompound(MAP_KEY);
         if (map.size() > MAP_LIMIT) {
             prune(map);
         }
-        map.putInt(player.getStringUUID(), Mth.clamp(value, 0, TrustConfig.TRUST_HARD_MAX.get()));
+        map.putInt(player.getStringUUID(), clamped);
         root.put(MAP_KEY, map);
+        if (mirror && clamped != before) {
+            McaFavorBridge.mirrorTrustChange(entity, player, clamped - before);
+        }
     }
 
-    public static int add(Villager villager, Player player, int delta) {
-        int before = get(villager, player);
+    public static int addEntity(Entity entity, Player player, int delta, boolean mirror) {
+        int before = getEntity(entity, player);
         int value = Mth.clamp(before + delta, 0, TrustConfig.TRUST_HARD_MAX.get());
-        set(villager, player, value);
+        setEntity(entity, player, value, mirror);
         if (delta > 0 && before < TrustConfig.BARTER_TRUST_MIN.get() && value >= TrustConfig.BARTER_TRUST_MIN.get()
-                && !TagChange.getOrCreateComponent(player, "barter_hint", false)) {
-            TagChange.saveComponent(player, "barter_hint", true);
-            SimpleUse.Message.send(player, Component.translatable("message.emeraldcraft.barter_unlock"), false);
+                && !ComponentData.getOrCreateComponent(player, "barter_hint", false)) {
+            ComponentData.saveComponent(player, "barter_hint", true);
+            MessageUtils.send(player, Component.translatable("message.emeraldcraft.barter_unlock"), false);
         }
         return value;
     }
@@ -70,6 +96,12 @@ public final class VillageTrust {
         AABB box = new AABB(center.x - radius, center.y - radius, center.z - radius,
                 center.x + radius, center.y + radius, center.z + radius);
         return level.getEntitiesOfClass(Villager.class, box, Villager::isAlive);
+    }
+
+    public static List<LivingEntity> villagersLikeNear(ServerLevel level, Vec3 center, double radius) {
+        AABB box = new AABB(center.x - radius, center.y - radius, center.z - radius,
+                center.x + radius, center.y + radius, center.z + radius);
+        return level.getEntitiesOfClass(LivingEntity.class, box, entity -> entity.isAlive() && VillagerCompat.isVillager(entity));
     }
 
     public static List<Villager> villagersNear(ServerLevel level, Entity center, double radius) {
@@ -104,18 +136,18 @@ public final class VillageTrust {
     }
 
     public static boolean hasGenesisPower(LivingEntity entity) {
-        return SimpleUse.GenesisArmorNumber(entity) > 0
-                || SimpleUse.CuriosAPI.hasCurios(entity, ModItems.GENESIS_EMERALD.get());
+        return ArmorUtils.GenesisArmorNumber(entity) > 0
+                || CuriosUtils.hasCurios(entity, ModItems.GENESIS_EMERALD.get());
     }
 
     public static boolean hasOblivionPower(LivingEntity entity) {
-        return SimpleUse.OblivionArmorNumber(entity) > 0
-                || SimpleUse.CuriosAPI.hasCurios(entity, ModItems.OBLIVION_EMERALD.get());
+        return ArmorUtils.OblivionArmorNumber(entity) > 0
+                || CuriosUtils.hasCurios(entity, ModItems.OBLIVION_EMERALD.get());
     }
 
     public static boolean hasInfernoPower(LivingEntity entity) {
-        return SimpleUse.InfernoArmorNumber(entity) > 0
-                || SimpleUse.CuriosAPI.hasCurios(entity, ModItems.INFERNO_EMERALD.get());
+        return ArmorUtils.InfernoArmorNumber(entity) > 0
+                || CuriosUtils.hasCurios(entity, ModItems.INFERNO_EMERALD.get());
     }
 
     public static int fleeThreshold(Player player) {

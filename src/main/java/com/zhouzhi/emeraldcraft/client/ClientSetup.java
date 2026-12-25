@@ -36,6 +36,14 @@ public class ClientSetup {
                         return (float) (stack.getUseDuration(entity) - entity.getUseItemRemainingTicks()) / 20.0F;
                     }
             );
+            ItemProperties.register(
+                    ModItems.INFERNO_EMERALD_TRIDENT.get(),
+                    ResourceLocation.withDefaultNamespace("throwing"),
+                    (stack, level, entity, seed) -> entity != null
+                            && entity.isUsingItem()
+                            && entity.getUseItem().getItem() == ModItems.INFERNO_EMERALD_TRIDENT.get()
+                            ? 1.0F : 0.0F
+            );
         });
     }
 }
