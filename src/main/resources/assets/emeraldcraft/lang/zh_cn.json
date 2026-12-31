@@ -289,5 +289,9 @@
   "mutation.emeraldcraft.avalanche": "雪崩",
   "mutation.emeraldcraft.meltdown": "熔毁",
   "mutation.emeraldcraft.inundate": "淹没",
-  "mutation.emeraldcraft.burial": "埋葬"
+  "mutation.emeraldcraft.burial": "埋葬",
+  "item.emeraldcraft.singularity_emerald": "奇点绿宝石",
+  "item.emeraldcraft.singularity_shield": "奇点盾牌",
+  "tooltip.emeraldcraft.singularity_shield.desc": "已吸收伤害: %s  吞噬总量: %s/%s",
+  "key.emeraldcraft.singularity_shield_skill": "奇点盾牌技能"
 }

@@ -16,6 +16,8 @@ import com.zhouzhi.emeraldcraft.item.oblivion_emerald.*;
 import com.zhouzhi.emeraldcraft.item.other.ConflictFragmentItem;
 import com.zhouzhi.emeraldcraft.item.other.EmeraldUpgradeCore;
 import com.zhouzhi.emeraldcraft.item.remined_emerald.*;
+import com.zhouzhi.emeraldcraft.item.special.SingularityEmeraldItem;
+import com.zhouzhi.emeraldcraft.item.special.SingularityShieldItem;
 import com.zhouzhi.emeraldcraft.item.support.EchoEmeraldItem;
 import com.zhouzhi.emeraldcraft.item.support.PassageEmeraldItem;
 import com.zhouzhi.emeraldcraft.item.support.WayfarerEmeraldItem;
@@ -152,6 +154,8 @@ public class ModItems {
     public static final DeferredItem<Item> VOID_EMERALD_SHIELD;
     public static final DeferredItem<Item> INFERNO_EMERALD_TRIDENT;
     public static final DeferredItem<Item> OBLIVION_EMERALD_SHIELD;
+    public static final DeferredItem<Item> SINGULARITY_EMERALD;
+    public static final DeferredItem<Item> SINGULARITY_SHIELD;
     // endregion
     // region 特殊物品
     public static final DeferredHolder<Item, SpawnEggItem> EMERALD_GUARDIAN_SPAWN_EGG;
@@ -281,6 +285,8 @@ public class ModItems {
         GENESIS_EMERALD_SHOVEL = REGISTRY.register("genesis_emerald_shovel", GenesisEmeraldShovelItem::new);
         GENESIS_EMERALD_HOE = REGISTRY.register("genesis_emerald_hoe", GenesisEmeraldHoeItem::new);
         GENESIS_EMERALD_BOW = REGISTRY.register("genesis_emerald_bow", GenesisEmeraldBowItem::new);
+        SINGULARITY_EMERALD = REGISTRY.register("singularity_emerald", SingularityEmeraldItem::new);
+        SINGULARITY_SHIELD = REGISTRY.register("singularity_shield", SingularityShieldItem::new);
         GENESIS_EMERALD_ARMOR_HELMET = REGISTRY.register("genesis_emerald_helmet", GenesisEmeraldArmorItem.Helmet::new);
         GENESIS_EMERALD_ARMOR_CHESTPLATE = REGISTRY.register("genesis_emerald_chestplate", GenesisEmeraldArmorItem.Chestplate::new);
         GENESIS_EMERALD_ARMOR_LEGGINGS = REGISTRY.register("genesis_emerald_leggings", GenesisEmeraldArmorItem.Leggings::new);

@@ -2,6 +2,7 @@ package com.zhouzhi.emeraldcraft.network;
 
 import com.zhouzhi.emeraldcraft.EmeraldCraft;
 import com.zhouzhi.emeraldcraft.feature.combat.GiantSwordAbility;
+import com.zhouzhi.emeraldcraft.feature.combat.SingularityShieldManager;
 import com.zhouzhi.emeraldcraft.skill.SpecialSkillDispatcher;
 import net.minecraft.core.SectionPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -57,6 +58,8 @@ public record SpecialSkillMessage(int eventType, int pressed_ms) implements Cust
             if (GiantSwordAbility.isGiantifiedSword(serverPlayer.level(), stack)) {
                 GiantSwordAbility.summon(serverPlayer, stack);
             }
+        } else if (type == 2 && entity instanceof ServerPlayer serverPlayer) {
+            SingularityShieldManager.tryActivateShield(serverPlayer);
         }
     }
 

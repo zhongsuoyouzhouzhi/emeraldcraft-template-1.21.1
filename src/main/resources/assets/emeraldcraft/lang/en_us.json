@@ -289,5 +289,9 @@
   "mutation.emeraldcraft.avalanche": "Avalanche",
   "mutation.emeraldcraft.meltdown": "Meltdown",
   "mutation.emeraldcraft.inundate": "Inundation",
-  "mutation.emeraldcraft.burial": "Burial"
+  "mutation.emeraldcraft.burial": "Burial",
+  "item.emeraldcraft.singularity_emerald": "Singularity Emerald",
+  "item.emeraldcraft.singularity_shield": "Singularity Shield",
+  "tooltip.emeraldcraft.singularity_shield.desc": "Absorbed Damage: %s  Devoured: %s/%s",
+  "key.emeraldcraft.singularity_shield_skill": "Singularity Shield Skill"
 }

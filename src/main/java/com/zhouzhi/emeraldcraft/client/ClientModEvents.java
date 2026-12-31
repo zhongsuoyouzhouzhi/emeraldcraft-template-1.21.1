@@ -1,8 +1,7 @@
 package com.zhouzhi.emeraldcraft.client;
 
 import com.zhouzhi.emeraldcraft.EmeraldCraft;
-import com.zhouzhi.emeraldcraft.client.renderer.CustomOblivionEmeraldShieldRenderer;
-import com.zhouzhi.emeraldcraft.client.renderer.CustomVoidEmeraldShieldRenderer;
+import com.zhouzhi.emeraldcraft.client.renderer.CustomShieldRenderer;
 import com.zhouzhi.emeraldcraft.client.renderer.GenesisEmeraldArrowRenderer;
 import com.zhouzhi.emeraldcraft.client.renderer.InfernoTridentItemRenderer;
 import com.zhouzhi.emeraldcraft.init.ModEntities;
@@ -11,6 +10,7 @@ import net.minecraft.client.model.TridentModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -35,19 +35,24 @@ public class ClientModEvents {
             }
         }, ModItems.INFERNO_EMERALD_TRIDENT.get());
 
-        event.registerItem(new IClientItemExtensions() {
-            @Override
-            public @NotNull BlockEntityWithoutLevelRenderer getCustomRenderer() {
-                return new CustomVoidEmeraldShieldRenderer();
-            }
-        }, ModItems.VOID_EMERALD_SHIELD.get());
+        registerShield(event, ModItems.VOID_EMERALD_SHIELD.get(), "textures/entity/void_emerald_shield.png");
+        registerShield(event, ModItems.OBLIVION_EMERALD_SHIELD.get(), "textures/entity/oblivion_emerald_shield.png");
+        registerShield(event, ModItems.SINGULARITY_SHIELD.get(), "textures/entity/singularity_shield.png");
+    }
 
+    private static void registerShield(RegisterClientExtensionsEvent event, Item item, String texturePath) {
+        ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, texturePath);
         event.registerItem(new IClientItemExtensions() {
+            private CustomShieldRenderer renderer;
+
             @Override
             public @NotNull BlockEntityWithoutLevelRenderer getCustomRenderer() {
-                return new CustomOblivionEmeraldShieldRenderer();
+                if (this.renderer == null) {
+                    this.renderer = new CustomShieldRenderer(item, texture);
+                }
+                return this.renderer;
             }
-        }, ModItems.OBLIVION_EMERALD_SHIELD.get());
+        }, item);
     }
 
     @SubscribeEvent

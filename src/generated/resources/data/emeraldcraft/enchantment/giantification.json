@@ -1,0 +1,21 @@
+{
+  "anvil_cost": 8,
+  "description": {
+    "translate": "enchantment.emeraldcraft.giantification"
+  },
+  "max_cost": {
+    "base": 80,
+    "per_level_above_first": 50
+  },
+  "max_level": 1,
+  "min_cost": {
+    "base": 30,
+    "per_level_above_first": 50
+  },
+  "primary_items": "#emeraldcraft:giantification_supported",
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#emeraldcraft:giantification_supported",
+  "weight": 1
+}

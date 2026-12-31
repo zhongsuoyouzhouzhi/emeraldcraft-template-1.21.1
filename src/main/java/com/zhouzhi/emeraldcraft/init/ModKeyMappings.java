@@ -29,9 +29,26 @@ public class ModKeyMappings {
 		}
 	};
 
+	public static final KeyMapping SINGULARITY_SHIELD_SKILL = new KeyMapping("key.emeraldcraft.singularity_shield_skill", GLFW.GLFW_KEY_G, "key.categories.emeraldcraft") {
+		private boolean isDownOld = false;
+
+		@Override
+		public void setDown(boolean isDown) {
+			super.setDown(isDown);
+			if (isDownOld != isDown && isDown) {
+				PacketDistributor.sendToServer(new SpecialSkillMessage(2, 0));
+				if (Minecraft.getInstance().player != null) {
+					SpecialSkillMessage.pressAction(Minecraft.getInstance().player, 2, 0);
+				}
+			}
+			isDownOld = isDown;
+		}
+	};
+
 	@SubscribeEvent
 	public static void registerKeyMappings(RegisterKeyMappingsEvent event) {
 		event.register(SPECIAL_SKILL);
+		event.register(SINGULARITY_SHIELD_SKILL);
 	}
 
 	@EventBusSubscriber(Dist.CLIENT)
@@ -40,6 +57,7 @@ public class ModKeyMappings {
 		public static void onClientTick(ClientTickEvent.Post event) {
 			if (Minecraft.getInstance().screen == null) {
 				SPECIAL_SKILL.consumeClick();
+				SINGULARITY_SHIELD_SKILL.consumeClick();
 			}
 		}
 	}

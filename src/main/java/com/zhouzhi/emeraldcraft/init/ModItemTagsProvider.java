@@ -173,7 +173,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
         this.tag(Tags.Items.TOOLS_SHIELD)
                 .add(ModItems.VOID_EMERALD_SHIELD.get())
-                .add(ModItems.OBLIVION_EMERALD_SHIELD.get());
+                .add(ModItems.OBLIVION_EMERALD_SHIELD.get())
+                .add(ModItems.SINGULARITY_SHIELD.get());
         this.tag(Tags.Items.TOOLS_BOW)
                 .add(ModItems.GENESIS_EMERALD_BOW.get());
         this.tag(ItemTags.BOW_ENCHANTABLE)

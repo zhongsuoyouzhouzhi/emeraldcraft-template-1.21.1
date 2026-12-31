@@ -1,7 +1,7 @@
 package com.zhouzhi.emeraldcraft.item.genesis_emerald;
 
 
-import com.zhouzhi.emeraldcraft.feature.entity.EntityPauseManager;
+import com.zhouzhi.emeraldcraft.feature.entity.TimeStopManager;
 import com.zhouzhi.emeraldcraft.init.ModItems;
 import com.zhouzhi.emeraldcraft.util.entity.GameModeUtils;
 import net.minecraft.MethodsReturnNonnullByDefault;
@@ -68,7 +68,9 @@ public class GenesisEmeraldSwordItem extends SwordItem {
             itemstack.hurtAndBreak(50, serverLevel, entity, ignore -> {
             });
         }
-        EntityPauseManager.pauseEntities(entity.getCommandSenderWorld(), entity.position(), 15, 10);
+        if (world instanceof ServerLevel stopLevel) {
+            TimeStopManager.start(stopLevel, entity.position(), 15, 200, entity.getUUID());
+        }
         entity.getCooldowns().addCooldown(itemstack.getItem(), 300);
         return itemStackInteractionResultHolder;
     }

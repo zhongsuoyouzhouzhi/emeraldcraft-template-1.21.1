@@ -150,9 +150,11 @@ public class ModTabs {
                 tabData.accept(ModItems.ARCHITECT_EMERALD.get());
                 tabData.accept(ModItems.PATTERN_EMERALD.get());
                 tabData.accept(ModItems.PASSAGE_EMERALD.get());
+                tabData.accept(ModItems.SINGULARITY_EMERALD.get());
+                tabData.accept(ModItems.SINGULARITY_SHIELD.get());
                 tabData.accept(ModBlocks.EMERALD_LAMP.get().asItem());
                 tabData.accept(ModBlocks.EMERALD_GLASS.get().asItem());
-            }).withSearchBar().build());
+            }).build());
 
 
     @SubscribeEvent
@@ -229,6 +231,7 @@ public class ModTabs {
             tabData.accept(ModItems.INFERNO_EMERALD_TRIDENT.get());
             tabData.accept(ModItems.VOID_EMERALD_SHIELD.get());
             tabData.accept(ModItems.OBLIVION_EMERALD_SHIELD.get());
+            tabData.accept(ModItems.SINGULARITY_SHIELD.get());
             tabData.accept(ModItems.EMERALD_ARMOR_HELMET.get());
             tabData.accept(ModItems.EMERALD_ARMOR_CHESTPLATE.get());
             tabData.accept(ModItems.EMERALD_ARMOR_LEGGINGS.get());

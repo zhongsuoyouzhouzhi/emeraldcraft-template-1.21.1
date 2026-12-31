@@ -180,12 +180,12 @@ dependencies {
     localRuntime "io.redspace:irons_spellbooks:1.21.1-3.16.5"
     localRuntime "io.redspace:irons_lib:1.21.1-2.5.0"
      */
-    localRuntime "maven.modrinth:ccKDOlHs:wbdHEItB"
-    localRuntime "maven.modrinth:1W98a849:yYdZNpJS"
+    //localRuntime "maven.modrinth:ccKDOlHs:wbdHEItB"
+    //localRuntime "maven.modrinth:1W98a849:yYdZNpJS"
     //localRuntime "maven.modrinth:YhmgMVyu:K5X5qMwG"                             //The Aether
-    localRuntime "maven.modrinth:jtmvUHXj:dy9BbDEy"
-    localRuntime "maven.modrinth:vu3NZ5Ma:8HHhJt6i"                             //史诗战斗
-    localRuntime "maven.modrinth:gedNE4y2:HJZB6bmA"
+    //localRuntime "maven.modrinth:jtmvUHXj:dy9BbDEy"
+    //localRuntime "maven.modrinth:vu3NZ5Ma:8HHhJt6i"                             //史诗战斗
+    //localRuntime "maven.modrinth:gedNE4y2:HJZB6bmA"
     localRuntime "maven.modrinth:AANobbMI:S3DUMfBo"                             //Sodium
     // endregion
 
