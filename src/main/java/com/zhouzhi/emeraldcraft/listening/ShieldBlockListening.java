@@ -2,6 +2,7 @@ package com.zhouzhi.emeraldcraft.listening;
 
 
 import com.zhouzhi.emeraldcraft.init.ModItems;
+import com.zhouzhi.emeraldcraft.item.special.SingularityShieldItem;
 import com.zhouzhi.emeraldcraft.item.void_emerald.VoidEmeraldItem;
 import com.zhouzhi.emeraldcraft.util.ComponentData;
 import com.zhouzhi.emeraldcraft.util.effect.ParticleUtils;
@@ -84,6 +85,10 @@ public class ShieldBlockListening {
                             .append(damage), true);
                 }
             }
+        } else if (itemstack.is(ModItems.SINGULARITY_SHIELD)) {
+            SingularityShieldItem.addAbsorbedDamage(itemstack, event.getOriginalBlockedDamage());
+            event.setBlockedDamage(event.getOriginalBlockedDamage());
+            event.setShieldDamage(0.0F);
         }
     }
 }

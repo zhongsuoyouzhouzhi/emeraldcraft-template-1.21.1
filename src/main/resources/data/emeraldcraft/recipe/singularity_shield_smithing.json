@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "emeraldcraft:singularity_emerald"
+  },
+  "base": {
+    "item": "emeraldcraft:oblivion_emerald_shield"
+  },
+  "addition": {
+    "item": "emeraldcraft:singularity_emerald"
+  },
+  "result": {
+    "id": "emeraldcraft:singularity_shield",
+    "count": 1
+  }
+}

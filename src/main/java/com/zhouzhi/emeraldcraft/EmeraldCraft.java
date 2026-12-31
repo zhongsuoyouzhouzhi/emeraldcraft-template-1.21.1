@@ -63,6 +63,8 @@ public class EmeraldCraft {
         NeoForge.EVENT_BUS.register(new AttackListening());
         NeoForge.EVENT_BUS.register(new MiningListening());
         NeoForge.EVENT_BUS.register(new TickListening());
+        NeoForge.EVENT_BUS.register(new TimeStopListening());
+        NeoForge.EVENT_BUS.register(new SingularityShieldListening());
         NeoForge.EVENT_BUS.register(new ArmorVisualListening());
         NeoForge.EVENT_BUS.register(new AdvancementListening());
         NeoForge.EVENT_BUS.register(new TargetListening());

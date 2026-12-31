@@ -81,7 +81,14 @@ public class ModEntities {
                             .clientTrackingRange(32)
                             .updateInterval(1)
                             .build("giant_sword"));
-
+    public static final DeferredHolder<EntityType<?>, EntityType<BlackHoleEntity>> BLACK_HOLE =
+            REGISTRY.register("black_hole",
+                    () -> EntityType.Builder.<BlackHoleEntity>of(BlackHoleEntity::new, MobCategory.MISC)
+                            .sized(1.0F, 1.0F)
+                            .setShouldReceiveVelocityUpdates(false)
+                            .clientTrackingRange(32)
+                            .updateInterval(2)
+                            .build("black_hole"));
     // Start of user code block custom entities
     // End of user code block custom entities
     private static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> register(String registryname, EntityType.Builder<T> entityTypeBuilder) {

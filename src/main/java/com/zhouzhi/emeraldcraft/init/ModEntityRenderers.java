@@ -26,6 +26,7 @@ public class ModEntityRenderers {
                 entity -> entity.tickCount * 32.0F + entity.getSwordIndex() * 40.0F, false));
         event.registerEntityRenderer(ModEntities.GIANT_SWORD.get(), context -> new SwordEntityRenderer<GiantSwordEntity>(
                 context, GiantSwordEntity::getSwordStack, GiantSwordEntity::getRenderScale, GiantSwordEntity::getSpinAngle, true));
+        event.registerEntityRenderer(ModEntities.BLACK_HOLE.get(), BlackHoleRenderer::new);
     }
 
     @SubscribeEvent
