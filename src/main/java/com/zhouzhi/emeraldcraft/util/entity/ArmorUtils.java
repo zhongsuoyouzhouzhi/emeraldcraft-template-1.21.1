@@ -55,4 +55,9 @@ public final class ArmorUtils {
         return count(entity, ModItems.OBLIVION_EMERALD_ARMOR_HELMET.asItem(), ModItems.OBLIVION_EMERALD_ARMOR_CHESTPLATE.asItem(),
                 ModItems.OBLIVION_EMERALD_ARMOR_LEGGINGS.asItem(), ModItems.OBLIVION_EMERALD_ARMOR_BOOTS.asItem());
     }
+
+    public static int SingularityArmorNumber(LivingEntity entity) {
+        return count(entity, ModItems.SINGULARITY_EMERALD_ARMOR_HELMET.asItem(), ModItems.SINGULARITY_EMERALD_ARMOR_CHESTPLATE.asItem(),
+                ModItems.SINGULARITY_EMERALD_ARMOR_LEGGINGS.asItem(), ModItems.SINGULARITY_EMERALD_ARMOR_BOOTS.asItem());
+    }
 }

@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "emeraldcraft:refined_emerald"
+    },
+    "title": {
+      "translate": "advancements.craft_emerald_spear.title"
+    },
+    "description": {
+      "translate": "advancements.craft_emerald_spear.descr"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "craft_emerald_spear_0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 200
+  },
+  "parent": "emeraldcraft:fourth_enhancement"
+}

@@ -1,6 +1,7 @@
 package com.zhouzhi.emeraldcraft.init;
 
 import com.zhouzhi.emeraldcraft.EmeraldCraft;
+import com.zhouzhi.emeraldcraft.compat.spear.EmeraldSpearItems;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -152,6 +153,32 @@ public class ModTabs {
                 tabData.accept(ModItems.PASSAGE_EMERALD.get());
                 tabData.accept(ModItems.SINGULARITY_EMERALD.get());
                 tabData.accept(ModItems.SINGULARITY_SHIELD.get());
+                tabData.accept(ModItems.SINGULARITY_EMERALD_SWORD.get());
+                tabData.accept(ModItems.SINGULARITY_EMERALD_AXE.get());
+                tabData.accept(ModItems.SINGULARITY_EMERALD_PICKAXE.get());
+                tabData.accept(ModItems.SINGULARITY_EMERALD_SHOVEL.get());
+                tabData.accept(ModItems.SINGULARITY_EMERALD_HOE.get());
+                tabData.accept(ModItems.SINGULARITY_EMERALD_ARMOR_HELMET.get());
+                tabData.accept(ModItems.SINGULARITY_EMERALD_ARMOR_CHESTPLATE.get());
+                tabData.accept(ModItems.SINGULARITY_EMERALD_ARMOR_LEGGINGS.get());
+                tabData.accept(ModItems.SINGULARITY_EMERALD_ARMOR_BOOTS.get());
+                if (EmeraldSpearItems.isAvailable()) {
+                    tabData.accept(ModItems.REFINED_EMERALD_SPEAR.get());
+                    tabData.accept(ModItems.REFINED_EMERALD_SPEAR_T_2.get());
+                    tabData.accept(ModItems.REFINED_EMERALD_SPEAR_T_3.get());
+                    tabData.accept(ModItems.VOID_EMERALD_SPEAR.get());
+                    tabData.accept(ModItems.LAVA_EMERALD_SPEAR.get());
+                    tabData.accept(ModItems.LAVA_EMERALD_SPEAR_T_2.get());
+                    tabData.accept(ModItems.GENESIS_EMERALD_SPEAR.get());
+                    tabData.accept(ModItems.INFERNO_EMERALD_SPEAR.get());
+                    tabData.accept(ModItems.OBLIVION_EMERALD_SPEAR.get());
+                    tabData.accept(ModItems.SINGULARITY_EMERALD_SPEAR.get());
+                    tabData.accept(ModItems.CONFLICT_EMERALD_SPEAR.get());
+                    tabData.accept(ModItems.CHAOS_EMERALD_SPEAR.get());
+                    tabData.accept(ModItems.MUTATION_EMERALD_SPEAR.get());
+                }
+                tabData.accept(ModItems.SINGULARITY_ALTAR.get());
+                tabData.accept(ModItems.STAR_DEVOURER_SPAWN_EGG.get());
                 tabData.accept(ModBlocks.EMERALD_LAMP.get().asItem());
                 tabData.accept(ModBlocks.EMERALD_GLASS.get().asItem());
             }).build());
@@ -202,6 +229,10 @@ public class ModTabs {
             tabData.accept(ModItems.OBLIVION_EMERALD_PICKAXE.get());
             tabData.accept(ModItems.OBLIVION_EMERALD_SHOVEL.get());
             tabData.accept(ModItems.OBLIVION_EMERALD_HOE.get());
+            tabData.accept(ModItems.SINGULARITY_EMERALD_AXE.get());
+            tabData.accept(ModItems.SINGULARITY_EMERALD_PICKAXE.get());
+            tabData.accept(ModItems.SINGULARITY_EMERALD_SHOVEL.get());
+            tabData.accept(ModItems.SINGULARITY_EMERALD_HOE.get());
         } else if (tabData.getTabKey() == CreativeModeTabs.COMBAT) {
             tabData.accept(ModItems.CHAOS_CROSSBOW.get());
             tabData.accept(ModItems.IRON_SWORD_INLAID_WITH_REFINED_EMERALD.get());
@@ -268,6 +299,30 @@ public class ModTabs {
             tabData.accept(ModItems.OBLIVION_EMERALD_ARMOR_CHESTPLATE.get());
             tabData.accept(ModItems.OBLIVION_EMERALD_ARMOR_LEGGINGS.get());
             tabData.accept(ModItems.OBLIVION_EMERALD_ARMOR_BOOTS.get());
+            tabData.accept(ModItems.SINGULARITY_EMERALD_SWORD.get());
+            tabData.accept(ModItems.SINGULARITY_EMERALD_AXE.get());
+            tabData.accept(ModItems.SINGULARITY_EMERALD_PICKAXE.get());
+            tabData.accept(ModItems.SINGULARITY_EMERALD_SHOVEL.get());
+            tabData.accept(ModItems.SINGULARITY_EMERALD_HOE.get());
+            tabData.accept(ModItems.SINGULARITY_EMERALD_ARMOR_HELMET.get());
+            tabData.accept(ModItems.SINGULARITY_EMERALD_ARMOR_CHESTPLATE.get());
+            tabData.accept(ModItems.SINGULARITY_EMERALD_ARMOR_LEGGINGS.get());
+            tabData.accept(ModItems.SINGULARITY_EMERALD_ARMOR_BOOTS.get());
+            if (EmeraldSpearItems.isAvailable()) {
+                tabData.accept(ModItems.REFINED_EMERALD_SPEAR.get());
+                tabData.accept(ModItems.REFINED_EMERALD_SPEAR_T_2.get());
+                tabData.accept(ModItems.REFINED_EMERALD_SPEAR_T_3.get());
+                tabData.accept(ModItems.VOID_EMERALD_SPEAR.get());
+                tabData.accept(ModItems.LAVA_EMERALD_SPEAR.get());
+                tabData.accept(ModItems.LAVA_EMERALD_SPEAR_T_2.get());
+                tabData.accept(ModItems.GENESIS_EMERALD_SPEAR.get());
+                tabData.accept(ModItems.INFERNO_EMERALD_SPEAR.get());
+                tabData.accept(ModItems.OBLIVION_EMERALD_SPEAR.get());
+                tabData.accept(ModItems.SINGULARITY_EMERALD_SPEAR.get());
+                tabData.accept(ModItems.CONFLICT_EMERALD_SPEAR.get());
+                tabData.accept(ModItems.CHAOS_EMERALD_SPEAR.get());
+                tabData.accept(ModItems.MUTATION_EMERALD_SPEAR.get());
+            }
         } else if (tabData.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             tabData.accept(ModItems.REFINED_EMERALD.get());
             tabData.accept(ModItems.REFINED_EMERALD_T_2.get());
@@ -284,6 +339,7 @@ public class ModTabs {
             tabData.accept(ModItems.MUTATION_EMERALD.get());
         } else if (tabData.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             tabData.accept(ModItems.EMERALD_GUARDIAN_SPAWN_EGG.get());
+            tabData.accept(ModItems.STAR_DEVOURER_SPAWN_EGG.get());
         }
     }
 }

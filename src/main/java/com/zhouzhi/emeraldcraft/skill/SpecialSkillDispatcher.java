@@ -1,17 +1,20 @@
 package com.zhouzhi.emeraldcraft.skill;
 
 
-import com.zhouzhi.emeraldcraft.util.entity.GameModeUtils;
+import com.zhouzhi.emeraldcraft.EmeraldCraft;
+import com.zhouzhi.emeraldcraft.feature.combat.InfernoSwordSkill;
+import com.zhouzhi.emeraldcraft.feature.combat.SingularityGravityManager;
+import com.zhouzhi.emeraldcraft.feature.combat.SkyFillingBladeSkill;
+import com.zhouzhi.emeraldcraft.feature.combat.SpearSkillManager;
+import com.zhouzhi.emeraldcraft.init.ModItems;
+import com.zhouzhi.emeraldcraft.init.ModTags;
+import com.zhouzhi.emeraldcraft.util.ComponentData;
+import com.zhouzhi.emeraldcraft.util.combat.DelayedMagicAttack;
+import com.zhouzhi.emeraldcraft.util.effect.AreaEffectUtils;
 import com.zhouzhi.emeraldcraft.util.entity.ArmorUtils;
 import com.zhouzhi.emeraldcraft.util.entity.EntityPushUtils;
-import com.zhouzhi.emeraldcraft.util.effect.AreaEffectUtils;
+import com.zhouzhi.emeraldcraft.util.entity.GameModeUtils;
 import com.zhouzhi.emeraldcraft.util.entity.GazeAttraction;
-import com.zhouzhi.emeraldcraft.util.combat.DelayedMagicAttack;
-import com.zhouzhi.emeraldcraft.feature.combat.SkyFillingBladeSkill;
-import com.zhouzhi.emeraldcraft.feature.combat.InfernoSwordSkill;
-import com.zhouzhi.emeraldcraft.EmeraldCraft;
-import com.zhouzhi.emeraldcraft.init.ModItems;
-import com.zhouzhi.emeraldcraft.util.ComponentData;
 import com.zhouzhi.emeraldcraft.util.message.MessageUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -24,21 +27,8 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.ClipContext;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.Level;
 
-import static com.zhouzhi.emeraldcraft.util.message.MessageUtils.sendSkillState;
 import static com.zhouzhi.emeraldcraft.util.ComponentData.getOrCreateComponent;
 import static com.zhouzhi.emeraldcraft.util.ComponentData.saveComponent;
 
@@ -191,7 +181,7 @@ public final class SpecialSkillDispatcher {
                 saveComponent(itemstack, "Scope", !tag);
                 if (entity instanceof Player _player) {
                     _player.getCooldowns().addCooldown(itemstack.getItem(), 10);
-                        MessageUtils.sendSkillState(_player, getOrCreateComponent(itemstack, "Scope", true));
+                    MessageUtils.sendSkillState(_player, getOrCreateComponent(itemstack, "Scope", true));
                 }
             } else if (itemstack.is(ModItems.INFERNO_EMERALD_SWORD)) {
                 if (entity instanceof Player player) {
@@ -209,18 +199,24 @@ public final class SpecialSkillDispatcher {
                 saveComponent(itemstack, "Inferno", !tag);
                 if (entity instanceof Player player) {
                     player.getCooldowns().addCooldown(itemstack.getItem(), 10);
-                        MessageUtils.sendSkillState(player, getOrCreateComponent(itemstack, "Inferno", true));
+                    MessageUtils.sendSkillState(player, getOrCreateComponent(itemstack, "Inferno", true));
                 }
             } else if (itemstack.is(ModItems.OBLIVION_EMERALD_AXE) || itemstack.is(ModItems.OBLIVION_EMERALD_PICKAXE) || itemstack.is(ModItems.OBLIVION_EMERALD_SHOVEL) || itemstack.is(ModItems.OBLIVION_EMERALD_HOE)) {
                 boolean tag = getOrCreateComponent(itemstack, "Scope", false);
                 saveComponent(itemstack, "Scope", !tag);
                 if (entity instanceof Player _player) {
                     _player.getCooldowns().addCooldown(itemstack.getItem(), 10);
-                        MessageUtils.sendSkillState(_player, getOrCreateComponent(itemstack, "Scope", true));
+                    MessageUtils.sendSkillState(_player, getOrCreateComponent(itemstack, "Scope", true));
                 }
             } else if (itemstack.is(ModItems.GENESIS_EMERALD_HOE)) {
                 var level = entity.level();
                 GazeAttraction.execute(level, entity, 75.0);
+            } else if (itemstack.is(ModTags.SINGULARITY_EMERALD_TOOLS)) {
+                if (entity instanceof Player player) {
+                    SingularityGravityManager.tryActivate(player, itemstack);
+                }
+            } else if (itemstack.is(ModTags.EMERALD_SPEARS)) {
+                SpearSkillManager.tryActivate(livingEntity, itemstack);
             }
         }
     }

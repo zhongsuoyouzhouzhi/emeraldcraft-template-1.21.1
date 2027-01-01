@@ -4,10 +4,15 @@ import com.zhouzhi.emeraldcraft.EmeraldCraft;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
 public class ModTags {
+    public static final TagKey<EntityType<?>> DEVOUR_IMMUNE_ENTITY = TagKey.create(
+            Registries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "devour_immune")
+    );
     public static final TagKey<Item> LAVA_EMERALD_TOOLS = TagKey.create(
             Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "lava_emerald_tools")
@@ -55,6 +60,14 @@ public class ModTags {
     public static final TagKey<Item> OBLIVION_EMERALD_TOOLS = TagKey.create(
             Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "oblivion_emerald_tools")
+    );
+    public static final TagKey<Item> SINGULARITY_EMERALD_TOOLS = TagKey.create(
+            Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "singularity_emerald_tools")
+    );
+    public static final TagKey<Item> EMERALD_SPEARS = TagKey.create(
+            Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "emerald_spears")
     );
     public static final TagKey<Item> EMERALD_TOOLS = TagKey.create(
             Registries.ITEM,
@@ -109,6 +122,10 @@ public class ModTags {
     public static final TagKey<Item> OBLIVION_EMERALD_ARMOR = TagKey.create(
             Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "oblivion_emerald_armor")
+    );
+    public static final TagKey<Item> SINGULARITY_EMERALD_ARMOR = TagKey.create(
+            Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "singularity_emerald_armor")
     );
 
     public static final TagKey<Item> EMERALD_ARMOR = TagKey.create(

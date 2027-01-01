@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "emeraldcraft",
+  "category": "misc",
+  "pattern": [
+    "OOO",
+    "OSO",
+    "OOO"
+  ],
+  "key": {
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "S": {
+      "item": "emeraldcraft:singularity_emerald"
+    }
+  },
+  "result": {
+    "id": "emeraldcraft:singularity_altar",
+    "count": 1
+  }
+}

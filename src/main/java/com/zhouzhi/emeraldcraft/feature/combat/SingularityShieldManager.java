@@ -3,6 +3,7 @@ package com.zhouzhi.emeraldcraft.feature.combat;
 import com.zhouzhi.emeraldcraft.entity.BlackHoleEntity;
 import com.zhouzhi.emeraldcraft.init.ModEnchantments;
 import com.zhouzhi.emeraldcraft.init.ModItems;
+import com.zhouzhi.emeraldcraft.init.ModTags;
 import com.zhouzhi.emeraldcraft.item.special.SingularityShieldItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -27,12 +28,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 
 public final class SingularityShieldManager {
     private static final double CONE_RANGE = 20.0D;
@@ -49,7 +45,9 @@ public final class SingularityShieldManager {
     private static final String SHIELD_OWNER_KEY = "singularityShieldOwner";
     private static final String SHIELD_ENTITY_SPEED_KEY = "singularityShieldEntitySpeed";
     private static final String SHIELD_ENTITY_DISTANCE_KEY = "singularityShieldEntityDistance";
+    private static final int RELEASE_DURATION_TICKS = 16;
     private static final Map<UUID, Set<UUID>> TRACKED_FALLING_BLOCKS = new HashMap<>();
+    private static final Map<UUID, ReleaseState> RELEASING_FALLING_BLOCKS = new HashMap<>();
 
     private SingularityShieldManager() {
     }
@@ -58,7 +56,7 @@ public final class SingularityShieldManager {
         ItemStack use = player.getUseItem();
         boolean blocking = player.isBlocking() && use.is(ModItems.SINGULARITY_SHIELD.get());
         if (!blocking) {
-            discardTrackedFallingBlocks(level, player.getUUID());
+            releaseTrackedFallingBlocks(level, player.getUUID());
             return;
         }
         absorbConeBlocks(level, player);
@@ -192,6 +190,12 @@ public final class SingularityShieldManager {
                 continue;
             }
             if (entityCenter.distanceTo(targetCenter) <= SWALLOW_RADIUS) {
+                if (entity.getType().is(ModTags.DEVOUR_IMMUNE_ENTITY)) {
+                    if (entity.invulnerableTime <= 0) {
+                        entity.hurt(level.damageSources().playerAttack(player), Math.max(20.0F, entity.getMaxHealth() * 0.05F));
+                    }
+                    continue;
+                }
                 level.sendParticles(ParticleTypes.REVERSE_PORTAL, entityCenter.x, entityCenter.y, entityCenter.z,
                         16, 0.4D, 0.5D, 0.4D, 0.2D);
                 entity.discard();
@@ -261,7 +265,7 @@ public final class SingularityShieldManager {
         return swallowed;
     }
 
-    private static void discardTrackedFallingBlocks(ServerLevel level, UUID playerId) {
+    private static void releaseTrackedFallingBlocks(ServerLevel level, UUID playerId) {
         Set<UUID> tracked = TRACKED_FALLING_BLOCKS.remove(playerId);
         if (tracked == null) {
             return;
@@ -269,8 +273,61 @@ public final class SingularityShieldManager {
         for (UUID fallingId : tracked) {
             Entity entity = level.getEntity(fallingId);
             if (entity instanceof FallingBlockEntity falling && !falling.isRemoved()) {
-                falling.discard();
+                RELEASING_FALLING_BLOCKS.put(fallingId, new ReleaseState(level, RELEASE_DURATION_TICKS));
             }
+        }
+    }
+
+    public static void tickReleasing(ServerLevel level) {
+        if (RELEASING_FALLING_BLOCKS.isEmpty()) {
+            return;
+        }
+        Iterator<Map.Entry<UUID, ReleaseState>> iterator = RELEASING_FALLING_BLOCKS.entrySet().iterator();
+        while (iterator.hasNext()) {
+            Map.Entry<UUID, ReleaseState> entry = iterator.next();
+            ReleaseState state = entry.getValue();
+            if (state.level != level) {
+                continue;
+            }
+            Entity entity = level.getEntity(entry.getKey());
+            if (!(entity instanceof FallingBlockEntity falling) || falling.isRemoved()) {
+                iterator.remove();
+                continue;
+            }
+            state.remainingTicks--;
+            falling.setNoGravity(true);
+            falling.noPhysics = true;
+            falling.disableDrop();
+            falling.dropItem = false;
+            falling.setDeltaMovement(falling.getDeltaMovement().scale(0.8D));
+            falling.hasImpulse = true;
+            Vec3 center = falling.getBoundingBox().getCenter();
+            double progress = 1.0D - (double) state.remainingTicks / state.totalTicks;
+            if (state.remainingTicks <= 0) {
+                level.sendParticles(ParticleTypes.REVERSE_PORTAL, center.x, center.y, center.z,
+                        16, 0.3D, 0.3D, 0.3D, 0.08D);
+                level.sendParticles(ParticleTypes.SMOKE, center.x, center.y, center.z,
+                        8, 0.25D, 0.25D, 0.25D, 0.02D);
+                falling.discard();
+                iterator.remove();
+            } else if (state.remainingTicks % 2 == 0) {
+                level.sendParticles(ParticleTypes.REVERSE_PORTAL, center.x, center.y, center.z,
+                        2 + (int) (progress * 4.0D), 0.25D, 0.25D, 0.25D, 0.02D);
+                level.sendParticles(ParticleTypes.SMOKE, center.x, center.y, center.z,
+                        1, 0.2D, 0.2D, 0.2D, 0.01D);
+            }
+        }
+    }
+
+    private static final class ReleaseState {
+        private final ServerLevel level;
+        private final int totalTicks;
+        private int remainingTicks;
+
+        private ReleaseState(ServerLevel level, int totalTicks) {
+            this.level = level;
+            this.totalTicks = totalTicks;
+            this.remainingTicks = totalTicks;
         }
     }
 

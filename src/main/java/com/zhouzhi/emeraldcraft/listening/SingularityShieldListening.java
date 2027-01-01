@@ -39,6 +39,7 @@ public class SingularityShieldListening {
             return;
         }
         for (ServerLevel level : event.getServer().getAllLevels()) {
+            SingularityShieldManager.tickReleasing(level);
             for (ServerPlayer player : level.players()) {
                 SingularityShieldManager.tick(level, player);
             }

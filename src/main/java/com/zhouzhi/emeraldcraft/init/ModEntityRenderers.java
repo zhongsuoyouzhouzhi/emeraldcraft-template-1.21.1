@@ -20,6 +20,7 @@ public class ModEntityRenderers {
         event.registerEntityRenderer(ModEntities.MUTATION_EMERALD_PROJECTILE.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(ModEntities.CHAOS_ARROW.get(), ChaosArrowRenderer::new);
         event.registerEntityRenderer(ModEntities.EMERALD_GUARDIAN.get(), EmeraldGuardianRenderer::new);
+        event.registerEntityRenderer(ModEntities.STAR_DEVOURER.get(), StarDevourerRenderer::new);
         event.registerEntityRenderer(ModEntities.GIANT_TRIDENT.get(), GiantTridentRenderer::new);
         event.registerEntityRenderer(ModEntities.FLYING_SWORD.get(), context -> new SwordEntityRenderer<FlyingSwordEntity>(
                 context, FlyingSwordEntity::getSwordStack, entity -> 1.8F,

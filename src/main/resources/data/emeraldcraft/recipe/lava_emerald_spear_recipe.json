@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:smithing_transform",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:or",
+      "values": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "spearcore"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "vanillabackport"
+        }
+      ]
+    }
+  ],
+  "template": {
+    "item": "emeraldcraft:lava_emerald"
+  },
+  "base": {
+    "item": "emeraldcraft:refined_emerald_spear"
+  },
+  "addition": {
+    "item": "minecraft:lava_bucket"
+  },
+  "result": {
+    "id": "emeraldcraft:lava_emerald_spear"
+  }
+}

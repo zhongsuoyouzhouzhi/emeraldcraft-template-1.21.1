@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "emeraldcraft:singularity_emerald"
+    },
+    "title": {
+      "translate": "advancements.defeat_star_devourer.title"
+    },
+    "description": {
+      "translate": "advancements.defeat_star_devourer.descr"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "defeat_star_devourer_0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 500
+  },
+  "parent": "emeraldcraft:craft_emerald_spear"
+}

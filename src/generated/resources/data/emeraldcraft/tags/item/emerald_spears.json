@@ -1,0 +1,56 @@
+{
+  "values": [
+    {
+      "id": "emeraldcraft:refined_emerald_spear",
+      "required": false
+    },
+    {
+      "id": "emeraldcraft:refined_emerald_spear_t_2",
+      "required": false
+    },
+    {
+      "id": "emeraldcraft:refined_emerald_spear_t_3",
+      "required": false
+    },
+    {
+      "id": "emeraldcraft:void_emerald_spear",
+      "required": false
+    },
+    {
+      "id": "emeraldcraft:lava_emerald_spear",
+      "required": false
+    },
+    {
+      "id": "emeraldcraft:lava_emerald_spear_t_2",
+      "required": false
+    },
+    {
+      "id": "emeraldcraft:genesis_emerald_spear",
+      "required": false
+    },
+    {
+      "id": "emeraldcraft:inferno_emerald_spear",
+      "required": false
+    },
+    {
+      "id": "emeraldcraft:oblivion_emerald_spear",
+      "required": false
+    },
+    {
+      "id": "emeraldcraft:singularity_emerald_spear",
+      "required": false
+    },
+    {
+      "id": "emeraldcraft:conflict_emerald_spear",
+      "required": false
+    },
+    {
+      "id": "emeraldcraft:chaos_emerald_spear",
+      "required": false
+    },
+    {
+      "id": "emeraldcraft:mutation_emerald_spear",
+      "required": false
+    }
+  ]
+}

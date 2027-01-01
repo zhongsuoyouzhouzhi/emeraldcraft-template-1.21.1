@@ -1,0 +1,45 @@
+{
+    "targets": [
+        "swap"
+    ],
+    "passes": [
+        {
+            "name": "emeraldcraft:black_hole_lens",
+            "intarget": "minecraft:main",
+            "outtarget": "swap",
+            "use_linear_filter": true,
+            "uniforms": [
+                { "name": "ActiveCount", "values": [ 0.0 ] },
+                { "name": "H0X", "values": [ 0.0 ] },
+                { "name": "H0Y", "values": [ 0.0 ] },
+                { "name": "H0R", "values": [ 0.0 ] },
+                { "name": "H0L", "values": [ 0.0 ] },
+                { "name": "H0B", "values": [ 0.0 ] },
+                { "name": "H0D", "values": [ 0.0 ] },
+                { "name": "H1X", "values": [ 0.0 ] },
+                { "name": "H1Y", "values": [ 0.0 ] },
+                { "name": "H1R", "values": [ 0.0 ] },
+                { "name": "H1L", "values": [ 0.0 ] },
+                { "name": "H1B", "values": [ 0.0 ] },
+                { "name": "H1D", "values": [ 0.0 ] },
+                { "name": "H2X", "values": [ 0.0 ] },
+                { "name": "H2Y", "values": [ 0.0 ] },
+                { "name": "H2R", "values": [ 0.0 ] },
+                { "name": "H2L", "values": [ 0.0 ] },
+                { "name": "H2B", "values": [ 0.0 ] },
+                { "name": "H2D", "values": [ 0.0 ] },
+                { "name": "H3X", "values": [ 0.0 ] },
+                { "name": "H3Y", "values": [ 0.0 ] },
+                { "name": "H3R", "values": [ 0.0 ] },
+                { "name": "H3L", "values": [ 0.0 ] },
+                { "name": "H3B", "values": [ 0.0 ] },
+                { "name": "H3D", "values": [ 0.0 ] }
+            ]
+        },
+        {
+            "name": "blit",
+            "intarget": "swap",
+            "outtarget": "minecraft:main"
+        }
+    ]
+}

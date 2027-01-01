@@ -1,5 +1,6 @@
 package com.zhouzhi.emeraldcraft.trade;
 
+import com.zhouzhi.emeraldcraft.compat.spear.EmeraldSpearItems;
 import com.zhouzhi.emeraldcraft.init.ModItems;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import net.minecraft.world.entity.npc.VillagerProfession;
@@ -30,6 +31,12 @@ public class EmeraldTrades {
         }
         if (type == VillagerProfession.TOOLSMITH || type == VillagerProfession.WEAPONSMITH) {
             add(trades, 4, new BasicItemListing(new ItemStack(ModItems.EMERALD_TOKEN.get(), 8), new ItemStack(ModItems.REFINED_EMERALD.get()), new ItemStack(ModItems.VEIN_EMERALD.get()), 3, 20, 0.05F));
+        }
+        if (type == VillagerProfession.WEAPONSMITH) {
+            if (EmeraldSpearItems.isAvailable()) {
+                add(trades, 3, new BasicItemListing(new ItemStack(Items.EMERALD, 16), new ItemStack(ModItems.REFINED_EMERALD_SPEAR.get()), 3, 15, 0.05F));
+                add(trades, 4, new BasicItemListing(new ItemStack(ModItems.EMERALD_TOKEN.get(), 16), new ItemStack(ModItems.REFINED_EMERALD_SPEAR_T_3.get()), 2, 25, 0.05F));
+            }
         }
     }
 

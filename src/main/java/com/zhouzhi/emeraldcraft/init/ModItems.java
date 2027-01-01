@@ -1,6 +1,9 @@
 package com.zhouzhi.emeraldcraft.init;
 
 import com.zhouzhi.emeraldcraft.EmeraldCraft;
+import com.zhouzhi.emeraldcraft.compat.spear.EmeraldSpearDefinition;
+import com.zhouzhi.emeraldcraft.compat.spear.EmeraldSpearDefinitions;
+import com.zhouzhi.emeraldcraft.compat.spear.EmeraldSpearItems;
 import com.zhouzhi.emeraldcraft.item.building.ArchitectEmeraldItem;
 import com.zhouzhi.emeraldcraft.item.building.PatternEmeraldItem;
 import com.zhouzhi.emeraldcraft.item.chaos_emerald.ChaosCrossbowItem;
@@ -16,6 +19,7 @@ import com.zhouzhi.emeraldcraft.item.oblivion_emerald.*;
 import com.zhouzhi.emeraldcraft.item.other.ConflictFragmentItem;
 import com.zhouzhi.emeraldcraft.item.other.EmeraldUpgradeCore;
 import com.zhouzhi.emeraldcraft.item.remined_emerald.*;
+import com.zhouzhi.emeraldcraft.item.singularity_emerald.*;
 import com.zhouzhi.emeraldcraft.item.special.SingularityEmeraldItem;
 import com.zhouzhi.emeraldcraft.item.special.SingularityShieldItem;
 import com.zhouzhi.emeraldcraft.item.support.EchoEmeraldItem;
@@ -156,9 +160,33 @@ public class ModItems {
     public static final DeferredItem<Item> OBLIVION_EMERALD_SHIELD;
     public static final DeferredItem<Item> SINGULARITY_EMERALD;
     public static final DeferredItem<Item> SINGULARITY_SHIELD;
+    public static final DeferredItem<Item> SINGULARITY_EMERALD_SWORD;
+    public static final DeferredItem<Item> SINGULARITY_EMERALD_AXE;
+    public static final DeferredItem<Item> SINGULARITY_EMERALD_PICKAXE;
+    public static final DeferredItem<Item> SINGULARITY_EMERALD_SHOVEL;
+    public static final DeferredItem<Item> SINGULARITY_EMERALD_HOE;
+    public static final DeferredItem<Item> SINGULARITY_EMERALD_ARMOR_HELMET;
+    public static final DeferredItem<Item> SINGULARITY_EMERALD_ARMOR_CHESTPLATE;
+    public static final DeferredItem<Item> SINGULARITY_EMERALD_ARMOR_LEGGINGS;
+    public static final DeferredItem<Item> SINGULARITY_EMERALD_ARMOR_BOOTS;
+    public static final DeferredItem<Item> REFINED_EMERALD_SPEAR;
+    public static final DeferredItem<Item> REFINED_EMERALD_SPEAR_T_2;
+    public static final DeferredItem<Item> REFINED_EMERALD_SPEAR_T_3;
+    public static final DeferredItem<Item> VOID_EMERALD_SPEAR;
+    public static final DeferredItem<Item> LAVA_EMERALD_SPEAR;
+    public static final DeferredItem<Item> LAVA_EMERALD_SPEAR_T_2;
+    public static final DeferredItem<Item> GENESIS_EMERALD_SPEAR;
+    public static final DeferredItem<Item> INFERNO_EMERALD_SPEAR;
+    public static final DeferredItem<Item> OBLIVION_EMERALD_SPEAR;
+    public static final DeferredItem<Item> SINGULARITY_EMERALD_SPEAR;
+    public static final DeferredItem<Item> CONFLICT_EMERALD_SPEAR;
+    public static final DeferredItem<Item> CHAOS_EMERALD_SPEAR;
+    public static final DeferredItem<Item> MUTATION_EMERALD_SPEAR;
     // endregion
     // region 特殊物品
     public static final DeferredHolder<Item, SpawnEggItem> EMERALD_GUARDIAN_SPAWN_EGG;
+    public static final DeferredHolder<Item, SpawnEggItem> STAR_DEVOURER_SPAWN_EGG;
+    public static final DeferredItem<Item> SINGULARITY_ALTAR;
     public static final DeferredItem<Item> CONFLICT_FRAGMENT;
 
     // endregion
@@ -287,6 +315,15 @@ public class ModItems {
         GENESIS_EMERALD_BOW = REGISTRY.register("genesis_emerald_bow", GenesisEmeraldBowItem::new);
         SINGULARITY_EMERALD = REGISTRY.register("singularity_emerald", SingularityEmeraldItem::new);
         SINGULARITY_SHIELD = REGISTRY.register("singularity_shield", SingularityShieldItem::new);
+        SINGULARITY_EMERALD_SWORD = REGISTRY.register("singularity_emerald_sword", SingularityEmeraldSwordItem::new);
+        SINGULARITY_EMERALD_AXE = REGISTRY.register("singularity_emerald_axe", SingularityEmeraldAxeItem::new);
+        SINGULARITY_EMERALD_PICKAXE = REGISTRY.register("singularity_emerald_pickaxe", SingularityEmeraldPickaxeItem::new);
+        SINGULARITY_EMERALD_SHOVEL = REGISTRY.register("singularity_emerald_shovel", SingularityEmeraldShovelItem::new);
+        SINGULARITY_EMERALD_HOE = REGISTRY.register("singularity_emerald_hoe", SingularityEmeraldHoeItem::new);
+        SINGULARITY_EMERALD_ARMOR_HELMET = REGISTRY.register("singularity_emerald_helmet", SingularityEmeraldArmorItem.Helmet::new);
+        SINGULARITY_EMERALD_ARMOR_CHESTPLATE = REGISTRY.register("singularity_emerald_chestplate", SingularityEmeraldArmorItem.Chestplate::new);
+        SINGULARITY_EMERALD_ARMOR_LEGGINGS = REGISTRY.register("singularity_emerald_leggings", SingularityEmeraldArmorItem.Leggings::new);
+        SINGULARITY_EMERALD_ARMOR_BOOTS = REGISTRY.register("singularity_emerald_boots", SingularityEmeraldArmorItem.Boots::new);
         GENESIS_EMERALD_ARMOR_HELMET = REGISTRY.register("genesis_emerald_helmet", GenesisEmeraldArmorItem.Helmet::new);
         GENESIS_EMERALD_ARMOR_CHESTPLATE = REGISTRY.register("genesis_emerald_chestplate", GenesisEmeraldArmorItem.Chestplate::new);
         GENESIS_EMERALD_ARMOR_LEGGINGS = REGISTRY.register("genesis_emerald_leggings", GenesisEmeraldArmorItem.Leggings::new);
@@ -325,6 +362,13 @@ public class ModItems {
                         new Item.Properties()
                 )
         );
+        STAR_DEVOURER_SPAWN_EGG = REGISTRY.register("star_devourer_spawn_egg", () ->
+                new SpawnEggItem(ModEntities.STAR_DEVOURER.get(),
+                        0x2A0B4A,
+                        0x6E30FF,
+                        new Item.Properties()
+                )
+        );
         CONFLICT_FRAGMENT = REGISTRY.register("conflict_fragment", ConflictFragmentItem::new);
         CONFLICT_EMERALD = REGISTRY.register("conflict_emerald", ConflictEmeraldItem::new);
         LEDGER_EMERALD = REGISTRY.register("ledger_emerald", EmeraldLedgerItem::new);
@@ -342,6 +386,7 @@ public class ModItems {
         PASSAGE_EMERALD = REGISTRY.register("passage_emerald", PassageEmeraldItem::new);
         EMERALD_LAMP = block(ModBlocks.EMERALD_LAMP, new Item.Properties().rarity(Rarity.RARE));
         EMERALD_GLASS = block(ModBlocks.EMERALD_GLASS, new Item.Properties().rarity(Rarity.UNCOMMON));
+        SINGULARITY_ALTAR = block(ModBlocks.SINGULARITY_ALTAR, new Item.Properties().rarity(Rarity.EPIC));
         VEIN_EMERALD_ORE_ITEM = block(ModBlocks.VEIN_EMERALD_ORE);
         HARVEST_EMERALD_ORE_ITEM = block(ModBlocks.HARVEST_EMERALD_ORE);
         FROST_EMERALD_ORE_ITEM = block(ModBlocks.FROST_EMERALD_ORE);
@@ -358,6 +403,19 @@ public class ModItems {
         DEEPSLATE_ECHO_EMERALD_ORE_ITEM = block(ModBlocks.DEEPSLATE_ECHO_EMERALD_ORE);
         DEEPSLATE_ARCHITECT_EMERALD_ORE_ITEM = block(ModBlocks.DEEPSLATE_ARCHITECT_EMERALD_ORE);
         DEEPSLATE_PATTERN_EMERALD_ORE_ITEM = block(ModBlocks.DEEPSLATE_PATTERN_EMERALD_ORE);
+        REFINED_EMERALD_SPEAR = registerSpear("refined_emerald_spear", EmeraldSpearDefinitions.REFINED);
+        REFINED_EMERALD_SPEAR_T_2 = registerSpear("refined_emerald_spear_t_2", EmeraldSpearDefinitions.REFINED_T2);
+        REFINED_EMERALD_SPEAR_T_3 = registerSpear("refined_emerald_spear_t_3", EmeraldSpearDefinitions.REFINED_T3);
+        VOID_EMERALD_SPEAR = registerSpear("void_emerald_spear", EmeraldSpearDefinitions.VOID);
+        LAVA_EMERALD_SPEAR = registerSpear("lava_emerald_spear", EmeraldSpearDefinitions.LAVA);
+        LAVA_EMERALD_SPEAR_T_2 = registerSpear("lava_emerald_spear_t_2", EmeraldSpearDefinitions.LAVA_T2);
+        GENESIS_EMERALD_SPEAR = registerSpear("genesis_emerald_spear", EmeraldSpearDefinitions.GENESIS);
+        INFERNO_EMERALD_SPEAR = registerSpear("inferno_emerald_spear", EmeraldSpearDefinitions.INFERNO);
+        OBLIVION_EMERALD_SPEAR = registerSpear("oblivion_emerald_spear", EmeraldSpearDefinitions.OBLIVION);
+        SINGULARITY_EMERALD_SPEAR = registerSpear("singularity_emerald_spear", EmeraldSpearDefinitions.SINGULARITY);
+        CONFLICT_EMERALD_SPEAR = registerSpear("conflict_emerald_spear", EmeraldSpearDefinitions.CONFLICT);
+        CHAOS_EMERALD_SPEAR = registerSpear("chaos_emerald_spear", EmeraldSpearDefinitions.CHAOS);
+        MUTATION_EMERALD_SPEAR = registerSpear("mutation_emerald_spear", EmeraldSpearDefinitions.MUTATION);
     }
 
 
@@ -367,5 +425,12 @@ public class ModItems {
 
     private static DeferredItem<Item> block(DeferredHolder<Block, Block> block, Item.Properties properties) {
         return REGISTRY.register(block.getId().getPath(), () -> new BlockItem(block.get(), properties));
+    }
+
+    private static DeferredItem<Item> registerSpear(String name, EmeraldSpearDefinition definition) {
+        if (!EmeraldSpearItems.isAvailable()) {
+            return null;
+        }
+        return REGISTRY.register(name, () -> EmeraldSpearItems.create(definition));
     }
 }

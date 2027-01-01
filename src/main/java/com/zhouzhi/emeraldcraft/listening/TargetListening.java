@@ -18,6 +18,8 @@ public class TargetListening {
                 event.setCanceled(true);
             } else if (ArmorUtils.OblivionArmorNumber(living) == 4 && dimension.equals(Level.END)) {
                 event.setCanceled(true);
+            } else if (ArmorUtils.SingularityArmorNumber(living) == 4 && dimension.equals(Level.END)) {
+                event.setCanceled(true);
             }
         }
     }

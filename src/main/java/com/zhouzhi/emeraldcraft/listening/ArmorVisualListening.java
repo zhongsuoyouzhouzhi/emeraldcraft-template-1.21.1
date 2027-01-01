@@ -31,6 +31,9 @@ public class ArmorVisualListening {
             } else if (ArmorUtils.OblivionArmorNumber(player) == 4) {
                 emit(level, player, ParticleTypes.PORTAL, 2, 0.01D);
                 if (accent) emit(level, player, ParticleTypes.ASH, 1, 0.0D);
+            } else if (ArmorUtils.SingularityArmorNumber(player) == 4) {
+                emit(level, player, ParticleTypes.PORTAL, 2, 0.01D);
+                if (accent) emit(level, player, ParticleTypes.REVERSE_PORTAL, 1, 0.02D);
             }
         }
     }

@@ -1,0 +1,21 @@
+{
+  "anvil_cost": 4,
+  "description": {
+    "translate": "enchantment.emeraldcraft.charge_reduction"
+  },
+  "max_cost": {
+    "base": 30,
+    "per_level_above_first": 6
+  },
+  "max_level": 3,
+  "min_cost": {
+    "base": 8,
+    "per_level_above_first": 6
+  },
+  "primary_items": "#emeraldcraft:emerald_spears",
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#emeraldcraft:emerald_spears",
+  "weight": 4
+}

@@ -49,6 +49,30 @@ public class ModEnchantments {
                     ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "giantification")
             );
 
+    public static final ResourceKey<Enchantment> PIERCE =
+            ResourceKey.create(
+                    Registries.ENCHANTMENT,
+                    ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "pierce")
+            );
+
+    public static final ResourceKey<Enchantment> CHARGE_REDUCTION =
+            ResourceKey.create(
+                    Registries.ENCHANTMENT,
+                    ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "charge_reduction")
+            );
+
+    public static final ResourceKey<Enchantment> RECOVERY =
+            ResourceKey.create(
+                    Registries.ENCHANTMENT,
+                    ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "recovery")
+            );
+
+    public static final ResourceKey<Enchantment> DEVOUR =
+            ResourceKey.create(
+                    Registries.ENCHANTMENT,
+                    ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "devour")
+            );
+
     public static void bootstrap(BootstrapContext<Enchantment> context) {
         HolderGetter<Item> itemGetter = context.lookup(Registries.ITEM);
         HolderSet<Enchantment> exclusiveSet = HolderSet.empty();
@@ -144,6 +168,74 @@ public class ModEnchantments {
         context.register(REBOUND, rebound_enchantment);
         context.register(HEAVY, heavy_enchantment);
         context.register(GIANTIFICATION, giantification_enchantment);
+
+        Enchantment.EnchantmentDefinition pierce_definition = Enchantment.definition(
+                itemGetter.getOrThrow(ModTags.EMERALD_SPEARS),
+                itemGetter.getOrThrow(ModTags.EMERALD_SPEARS),
+                5,
+                3,
+                Enchantment.dynamicCost(5, 8),
+                Enchantment.dynamicCost(25, 8),
+                4,
+                EquipmentSlotGroup.MAINHAND
+        );
+        context.register(PIERCE, new Enchantment(
+                Component.translatable("enchantment." + EmeraldCraft.MOD_ID + ".pierce"),
+                pierce_definition,
+                exclusiveSet,
+                effects
+        ));
+
+        Enchantment.EnchantmentDefinition charge_reduction_definition = Enchantment.definition(
+                itemGetter.getOrThrow(ModTags.EMERALD_SPEARS),
+                itemGetter.getOrThrow(ModTags.EMERALD_SPEARS),
+                4,
+                3,
+                Enchantment.dynamicCost(8, 6),
+                Enchantment.dynamicCost(30, 6),
+                4,
+                EquipmentSlotGroup.MAINHAND
+        );
+        context.register(CHARGE_REDUCTION, new Enchantment(
+                Component.translatable("enchantment." + EmeraldCraft.MOD_ID + ".charge_reduction"),
+                charge_reduction_definition,
+                exclusiveSet,
+                effects
+        ));
+
+        Enchantment.EnchantmentDefinition recovery_definition = Enchantment.definition(
+                itemGetter.getOrThrow(ModTags.EMERALD_SPEARS),
+                itemGetter.getOrThrow(ModTags.EMERALD_SPEARS),
+                4,
+                3,
+                Enchantment.dynamicCost(6, 6),
+                Enchantment.dynamicCost(24, 6),
+                3,
+                EquipmentSlotGroup.MAINHAND
+        );
+        context.register(RECOVERY, new Enchantment(
+                Component.translatable("enchantment." + EmeraldCraft.MOD_ID + ".recovery"),
+                recovery_definition,
+                exclusiveSet,
+                effects
+        ));
+
+        Enchantment.EnchantmentDefinition devour_definition = Enchantment.definition(
+                itemGetter.getOrThrow(ModTags.EMERALD_SPEARS),
+                itemGetter.getOrThrow(ModTags.EMERALD_SPEARS),
+                3,
+                3,
+                Enchantment.dynamicCost(10, 10),
+                Enchantment.dynamicCost(35, 10),
+                5,
+                EquipmentSlotGroup.MAINHAND
+        );
+        context.register(DEVOUR, new Enchantment(
+                Component.translatable("enchantment." + EmeraldCraft.MOD_ID + ".devour"),
+                devour_definition,
+                exclusiveSet,
+                effects
+        ));
     }
 
 }

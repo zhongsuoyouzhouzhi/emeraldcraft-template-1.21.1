@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:smithing_transform",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:or",
+      "values": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "spearcore"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "vanillabackport"
+        }
+      ]
+    }
+  ],
+  "template": {
+    "item": "emeraldcraft:emerald_upgrade_core"
+  },
+  "base": {
+    "item": "emeraldcraft:lava_emerald_spear_t_2"
+  },
+  "addition": {
+    "item": "emeraldcraft:inferno_emerald"
+  },
+  "result": {
+    "id": "emeraldcraft:inferno_emerald_spear"
+  }
+}

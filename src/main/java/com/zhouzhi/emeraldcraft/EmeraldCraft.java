@@ -49,6 +49,7 @@ public class EmeraldCraft {
     public EmeraldCraft(IEventBus modEventBus, ModContainer modContainer) {
         modContainer.registerConfig(ModConfig.Type.COMMON, TrustConfig.SPEC);
         modContainer.registerConfig(ModConfig.Type.COMMON, CompatConfig.SPEC, "emeraldcraft-compat.toml");
+        modContainer.registerConfig(ModConfig.Type.COMMON, BalanceConfig.SPEC, "emeraldcraft-balance.toml");
         NeoForge.EVENT_BUS.register(this);
         ModBlocks.REGISTRY.register(modEventBus);
         ModItems.REGISTRY.register(modEventBus);
@@ -65,6 +66,8 @@ public class EmeraldCraft {
         NeoForge.EVENT_BUS.register(new TickListening());
         NeoForge.EVENT_BUS.register(new TimeStopListening());
         NeoForge.EVENT_BUS.register(new SingularityShieldListening());
+        NeoForge.EVENT_BUS.register(new SingularityArmorFlightListening());
+        NeoForge.EVENT_BUS.register(new SpearSkillListening());
         NeoForge.EVENT_BUS.register(new ArmorVisualListening());
         NeoForge.EVENT_BUS.register(new AdvancementListening());
         NeoForge.EVENT_BUS.register(new TargetListening());

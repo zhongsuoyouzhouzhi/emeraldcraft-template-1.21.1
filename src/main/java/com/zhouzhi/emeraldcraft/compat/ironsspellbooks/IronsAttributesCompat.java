@@ -49,6 +49,8 @@ public final class IronsAttributesCompat {
             school = "ender_spell_power";
         } else if (path.startsWith("oblivion_emerald_")) {
             school = "blood_spell_power";
+        } else if (path.startsWith("singularity_emerald_")) {
+            school = "blood_spell_power";
         }
         if (school == null) {
             return;
@@ -79,6 +81,8 @@ public final class IronsAttributesCompat {
                         CompatConfig.IRONS_INFERNO_CURIO_FIRE_SPELL_POWER_BONUS.get(), AttributeModifier.Operation.ADD_VALUE);
             }
             case "oblivion_emerald" -> addCurio(modifiers, slotId, "spell_resist",
+                    CompatConfig.IRONS_OBLIVION_CURIO_SPELL_RESIST_BONUS.get(), AttributeModifier.Operation.ADD_VALUE);
+            case "singularity_emerald" -> addCurio(modifiers, slotId, "spell_resist",
                     CompatConfig.IRONS_OBLIVION_CURIO_SPELL_RESIST_BONUS.get(), AttributeModifier.Operation.ADD_VALUE);
             default -> {
             }

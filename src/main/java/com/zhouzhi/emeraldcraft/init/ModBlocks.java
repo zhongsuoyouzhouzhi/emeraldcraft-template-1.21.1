@@ -18,6 +18,7 @@ public class ModBlocks {
     public static final DeferredBlock<Block> REFINED_EMERALD_BLOCK_3;
     public static final DeferredBlock<Block> EMERALD_LAMP;
     public static final DeferredBlock<Block> EMERALD_GLASS;
+    public static final DeferredBlock<Block> SINGULARITY_ALTAR;
 
     public static final DeferredBlock<Block> VEIN_EMERALD_ORE;
     public static final DeferredBlock<Block> HARVEST_EMERALD_ORE;
@@ -42,6 +43,7 @@ public class ModBlocks {
         REFINED_EMERALD_BLOCK_3 = REGISTRY.register("refined_emerald_block_3", RefinedEmeraldBlock3Block::new);
         EMERALD_LAMP = REGISTRY.register("emerald_lamp", EmeraldLampBlock::new);
         EMERALD_GLASS = REGISTRY.register("emerald_glass", EmeraldGlassBlock::new);
+        SINGULARITY_ALTAR = REGISTRY.register("singularity_altar", SingularityAltarBlock::new);
 
         VEIN_EMERALD_ORE = ore("vein_emerald_ore");
         HARVEST_EMERALD_ORE = ore("harvest_emerald_ore");

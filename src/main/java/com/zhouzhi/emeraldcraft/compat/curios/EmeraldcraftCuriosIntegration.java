@@ -184,6 +184,51 @@ public class EmeraldcraftCuriosIntegration {
                     @Override
                     public void curioTick(SlotContext slotContext) {
                         if (slotContext.entity() instanceof LivingEntity living) {
+                            living.addEffect(new MobEffectInstance(ModMobEffects.VOID, 10, 14, false, false));
+                            int armorCount = ArmorUtils.SingularityArmorNumber(living);
+                            if (armorCount >= 2) {
+                                living.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 0, false, false));
+                                living.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 40, 0, false, false));
+                            }
+                            if (living.isInWaterRainOrBubble()) {
+                                ItemUtils.subDamageValue(stack, 1);
+                                int repair = armorCount >= 2 ? 10 : 5;
+                                checkAndDamageTool(living.getMainHandItem(), repair);
+                                checkAndDamageTool(living.getOffhandItem(), repair);
+                            }
+                        }
+                    }
+
+                    private void checkAndDamageTool(ItemStack item, int amount) {
+                        if ((item.is(ModTags.SINGULARITY_EMERALD_TOOLS) || (ModItems.SINGULARITY_EMERALD_SPEAR != null && item.is(ModItems.SINGULARITY_EMERALD_SPEAR.get()))) && item.isDamaged()) {
+                            ItemUtils.subDamageValue(item, amount);
+                        }
+                    }
+
+                    @Override
+                    public Multimap<Holder<Attribute>, AttributeModifier> getAttributeModifiers(SlotContext slotContext, ResourceLocation slotId) {
+                        return IronsAttributesCompat.curioModifiers("singularity_emerald", slotId);
+                    }
+
+                    @Override
+                    public boolean canEquip(SlotContext slotContext) {
+                        return true;
+                    }
+                },
+                ModItems.SINGULARITY_EMERALD.get()
+        );
+
+        event.registerItem(
+                CuriosCapability.ITEM,
+                (stack, context) -> new ICurio() {
+                    @Override
+                    public ItemStack getStack() {
+                        return stack;
+                    }
+
+                    @Override
+                    public void curioTick(SlotContext slotContext) {
+                        if (slotContext.entity() instanceof LivingEntity living) {
                             living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 1, false, false));
                             living.addEffect(new MobEffectInstance(MobEffects.JUMP, 40, 0, false, false));
                             living.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 40, 0, false, false));

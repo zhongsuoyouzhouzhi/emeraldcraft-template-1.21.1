@@ -32,6 +32,16 @@ public class ModEntities {
                             .fireImmune()
                             .build("emerald_guardian")
             );
+    public static final DeferredHolder<EntityType<?>, EntityType<StarDevourerEntity>> STAR_DEVOURER =
+            REGISTRY.register("star_devourer",
+                    () -> EntityType.Builder.of(StarDevourerEntity::new, MobCategory.MONSTER)
+                            .sized(2.2f, 3.2f)
+                            .setShouldReceiveVelocityUpdates(true)
+                            .clientTrackingRange(64)
+                            .updateInterval(1)
+                            .fireImmune()
+                            .build("star_devourer")
+            );
     public static final DeferredHolder<EntityType<?>, EntityType<GenesisEmeraldArrow>> GENESIS_EMERALD_ARROW =
             REGISTRY.register("genesis_emerald_arrow",
                     () -> EntityType.Builder.<GenesisEmeraldArrow>of(GenesisEmeraldArrow::new, MobCategory.MISC)

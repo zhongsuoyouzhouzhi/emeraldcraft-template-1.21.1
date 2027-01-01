@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:smithing_transform",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:or",
+      "values": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "spearcore"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "vanillabackport"
+        }
+      ]
+    }
+  ],
+  "template": {
+    "item": "emeraldcraft:emerald_upgrade_core"
+  },
+  "base": {
+    "item": "emeraldcraft:void_emerald_spear"
+  },
+  "addition": {
+    "item": "emeraldcraft:oblivion_emerald"
+  },
+  "result": {
+    "id": "emeraldcraft:oblivion_emerald_spear"
+  }
+}

@@ -22,7 +22,7 @@ public class EmeraldGuardianRenderer extends GeoEntityRenderer<EmeraldGuardianEn
 
             @Override
             public ResourceLocation getAnimationResource(EmeraldGuardianEntity emeraldGuardianEntity) {
-                return ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "animations/emerald_guardian.json");
+                return ResourceLocation.fromNamespaceAndPath(EmeraldCraft.MOD_ID, "animations/emerald_guardian.animation.json");
             }
         });
     }

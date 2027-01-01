@@ -1,9 +1,12 @@
 package com.zhouzhi.emeraldcraft.init;
 
 import com.zhouzhi.emeraldcraft.EmeraldCraft;
+import com.zhouzhi.emeraldcraft.compat.spear.EmeraldSpearItems;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
@@ -91,6 +94,28 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.OBLIVION_EMERALD_SHOVEL.get())
                 .add(ModItems.OBLIVION_EMERALD_HOE.get())
                 .add(ModItems.OBLIVION_EMERALD_SHIELD.get());
+        this.tag(ModTags.SINGULARITY_EMERALD_TOOLS)
+                .add(ModItems.SINGULARITY_EMERALD_SWORD.get())
+                .add(ModItems.SINGULARITY_EMERALD_AXE.get())
+                .add(ModItems.SINGULARITY_EMERALD_PICKAXE.get())
+                .add(ModItems.SINGULARITY_EMERALD_SHOVEL.get())
+                .add(ModItems.SINGULARITY_EMERALD_HOE.get());
+        var emeraldSpears = this.tag(ModTags.EMERALD_SPEARS);
+        if (EmeraldSpearItems.isAvailable()) {
+            emeraldSpears.add(ModItems.REFINED_EMERALD_SPEAR.get());
+            emeraldSpears.add(ModItems.REFINED_EMERALD_SPEAR_T_2.get());
+            emeraldSpears.add(ModItems.REFINED_EMERALD_SPEAR_T_3.get());
+            emeraldSpears.add(ModItems.VOID_EMERALD_SPEAR.get());
+            emeraldSpears.add(ModItems.LAVA_EMERALD_SPEAR.get());
+            emeraldSpears.add(ModItems.LAVA_EMERALD_SPEAR_T_2.get());
+            emeraldSpears.add(ModItems.GENESIS_EMERALD_SPEAR.get());
+            emeraldSpears.add(ModItems.INFERNO_EMERALD_SPEAR.get());
+            emeraldSpears.add(ModItems.OBLIVION_EMERALD_SPEAR.get());
+            emeraldSpears.add(ModItems.SINGULARITY_EMERALD_SPEAR.get());
+            emeraldSpears.add(ModItems.CONFLICT_EMERALD_SPEAR.get());
+            emeraldSpears.add(ModItems.CHAOS_EMERALD_SPEAR.get());
+            emeraldSpears.add(ModItems.MUTATION_EMERALD_SPEAR.get());
+        }
 
         this.tag(ModTags.EMERALD_TOOLS)
                 .addTag(ModTags.REFINED_EMERALD_TOOLS)
@@ -104,7 +129,9 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .addTag(ModTags.INLAID_WITH_REFINED_EMERALD_T2)
                 .addTag(ModTags.GENESIS_EMERALD_TOOLS)
                 .addTag(ModTags.INFERNO_EMERALD_TOOLS)
-                .addTag(ModTags.OBLIVION_EMERALD_TOOLS);
+                .addTag(ModTags.OBLIVION_EMERALD_TOOLS)
+                .addTag(ModTags.SINGULARITY_EMERALD_TOOLS)
+                .addTag(ModTags.EMERALD_SPEARS);
 
         this.tag(ModTags.REFINED_EMERALD_ARMOR)
                 .add(ModItems.EMERALD_ARMOR_HELMET.get())
@@ -159,6 +186,11 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.OBLIVION_EMERALD_ARMOR_CHESTPLATE.get())
                 .add(ModItems.OBLIVION_EMERALD_ARMOR_LEGGINGS.get())
                 .add(ModItems.OBLIVION_EMERALD_ARMOR_BOOTS.get());
+        this.tag(ModTags.SINGULARITY_EMERALD_ARMOR)
+                .add(ModItems.SINGULARITY_EMERALD_ARMOR_HELMET.get())
+                .add(ModItems.SINGULARITY_EMERALD_ARMOR_CHESTPLATE.get())
+                .add(ModItems.SINGULARITY_EMERALD_ARMOR_LEGGINGS.get())
+                .add(ModItems.SINGULARITY_EMERALD_ARMOR_BOOTS.get());
 
         this.tag(ModTags.EMERALD_ARMOR)
                 .addTag(ModTags.REFINED_EMERALD_ARMOR)
@@ -169,7 +201,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .addTag(ModTags.VOID_EMERALD_ARMOR)
                 .addTag(ModTags.GENESIS_EMERALD_ARMOR)
                 .addTag(ModTags.INFERNO_EMERALD_ARMOR)
-                .addTag(ModTags.OBLIVION_EMERALD_ARMOR);
+                .addTag(ModTags.OBLIVION_EMERALD_ARMOR)
+                .addTag(ModTags.SINGULARITY_EMERALD_ARMOR);
 
         this.tag(Tags.Items.TOOLS_SHIELD)
                 .add(ModItems.VOID_EMERALD_SHIELD.get())
@@ -179,5 +212,21 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.GENESIS_EMERALD_BOW.get());
         this.tag(ItemTags.BOW_ENCHANTABLE)
                 .add(ModItems.GENESIS_EMERALD_BOW.get());
+        var vanillaSpears = this.tag(net.minecraft.tags.TagKey.create(Registries.ITEM, ResourceLocation.withDefaultNamespace("spears")));
+        if (EmeraldSpearItems.isAvailable()) {
+            vanillaSpears.add(ModItems.REFINED_EMERALD_SPEAR.get());
+            vanillaSpears.add(ModItems.REFINED_EMERALD_SPEAR_T_2.get());
+            vanillaSpears.add(ModItems.REFINED_EMERALD_SPEAR_T_3.get());
+            vanillaSpears.add(ModItems.VOID_EMERALD_SPEAR.get());
+            vanillaSpears.add(ModItems.LAVA_EMERALD_SPEAR.get());
+            vanillaSpears.add(ModItems.LAVA_EMERALD_SPEAR_T_2.get());
+            vanillaSpears.add(ModItems.GENESIS_EMERALD_SPEAR.get());
+            vanillaSpears.add(ModItems.INFERNO_EMERALD_SPEAR.get());
+            vanillaSpears.add(ModItems.OBLIVION_EMERALD_SPEAR.get());
+            vanillaSpears.add(ModItems.SINGULARITY_EMERALD_SPEAR.get());
+            vanillaSpears.add(ModItems.CONFLICT_EMERALD_SPEAR.get());
+            vanillaSpears.add(ModItems.CHAOS_EMERALD_SPEAR.get());
+            vanillaSpears.add(ModItems.MUTATION_EMERALD_SPEAR.get());
+        }
     }
 }

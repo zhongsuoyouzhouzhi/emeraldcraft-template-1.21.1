@@ -142,7 +142,9 @@ public final class VillageTrust {
 
     public static boolean hasOblivionPower(LivingEntity entity) {
         return ArmorUtils.OblivionArmorNumber(entity) > 0
-                || CuriosUtils.hasCurios(entity, ModItems.OBLIVION_EMERALD.get());
+                || ArmorUtils.SingularityArmorNumber(entity) > 0
+                || CuriosUtils.hasCurios(entity, ModItems.OBLIVION_EMERALD.get())
+                || CuriosUtils.hasCurios(entity, ModItems.SINGULARITY_EMERALD.get());
     }
 
     public static boolean hasInfernoPower(LivingEntity entity) {

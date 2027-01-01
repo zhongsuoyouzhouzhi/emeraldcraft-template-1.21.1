@@ -5,6 +5,7 @@ import com.zhouzhi.emeraldcraft.item.inferno_emerald.InfernoEmeraldArmorItem;
 import com.zhouzhi.emeraldcraft.item.lava_emerald.LavaEmeraldArmorItem;
 import com.zhouzhi.emeraldcraft.item.lava_emerald.LavaEmeraldArmorT2Item;
 import com.zhouzhi.emeraldcraft.item.oblivion_emerald.OblivionEmeraldArmorItem;
+import com.zhouzhi.emeraldcraft.item.singularity_emerald.SingularityEmeraldArmorItem;
 import com.zhouzhi.emeraldcraft.util.ComponentData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
@@ -43,6 +44,8 @@ public class LiquidBlockMixin {
             } else if (state.is(Blocks.VOID_AIR)) {
                 if (entity instanceof LivingEntity living) {
                     if (living.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof OblivionEmeraldArmorItem.Boots) {
+                        cir.setReturnValue(Shapes.block());
+                    } else if (living.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof SingularityEmeraldArmorItem.Boots) {
                         cir.setReturnValue(Shapes.block());
                     }
                 }

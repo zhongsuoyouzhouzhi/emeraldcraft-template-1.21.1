@@ -4,6 +4,10 @@
     "#minecraft:enchantable/trident",
     "#minecraft:swords",
     "emeraldcraft:singularity_emerald",
-    "emeraldcraft:singularity_shield"
+    "emeraldcraft:singularity_shield",
+    {
+      "id": "emeraldcraft:singularity_emerald_spear",
+      "required": false
+    }
   ]
 }

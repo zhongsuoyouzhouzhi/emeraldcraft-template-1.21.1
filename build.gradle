@@ -162,6 +162,9 @@ dependencies {
     compileOnly "maven.modrinth:8aoMKplv:83nCNSX4"
     compileOnly "maven.modrinth:vu3NZ5Ma:8HHhJt6i"
     compileOnly "maven.modrinth:gedNE4y2:HJZB6bmA"
+    compileOnly "maven.modrinth:V8rh24lv:hZsb8z8L"                              //Spear Core
+    compileOnly "maven.modrinth:6xwxDTgf:mGS7BxD4"                              //Vanilla Backport
+    compileOnly "maven.modrinth:i6fiqm5y:rh4p4ixM"                              //Platform
     // endregion
 
 
@@ -187,6 +190,7 @@ dependencies {
     //localRuntime "maven.modrinth:vu3NZ5Ma:8HHhJt6i"                             //史诗战斗
     //localRuntime "maven.modrinth:gedNE4y2:HJZB6bmA"
     localRuntime "maven.modrinth:AANobbMI:S3DUMfBo"                             //Sodium
+    localRuntime "maven.modrinth:V8rh24lv:hZsb8z8L"                             //Spear Core
     // endregion
 
     // region 前置

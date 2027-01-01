@@ -1,7 +1,7 @@
 {
   "parent": "builtin/entity",
   "textures": {
-    "particle": "emeraldcraft:entity/singularity_shield"
+    "particle": "emeraldcraft:item/singularity_shield"
   },
   "display": {
     "thirdperson_righthand": {

@@ -1,10 +1,10 @@
 package com.zhouzhi.emeraldcraft.enchantment;
 
 
-import com.zhouzhi.emeraldcraft.util.math.GeometryUtils;
 import com.zhouzhi.emeraldcraft.init.ModEnchantments;
 import com.zhouzhi.emeraldcraft.init.ModItems;
 import com.zhouzhi.emeraldcraft.init.ModTags;
+import com.zhouzhi.emeraldcraft.util.math.GeometryUtils;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.particles.ParticleTypes;
@@ -237,6 +237,7 @@ public class EnchantmentEffectHandler {
 
         boolean isVoidEmeraldShield = weapon.is(ModItems.VOID_EMERALD_SHIELD);
         boolean isOblivionEmeraldShield = weapon.is(ModItems.OBLIVION_EMERALD_SHIELD);
+        boolean isSingularityShield = weapon.is(ModItems.SINGULARITY_SHIELD);
         //Rebound
         {
             Holder<Enchantment> EnchantmentHolder = registryAccess
@@ -247,7 +248,7 @@ public class EnchantmentEffectHandler {
 
             if (isVoidEmeraldShield) {
                 enchantmentLevel += 4;
-            } else if (isOblivionEmeraldShield) {
+            } else if (isOblivionEmeraldShield || isSingularityShield) {
                 enchantmentLevel += 6;
             }
 

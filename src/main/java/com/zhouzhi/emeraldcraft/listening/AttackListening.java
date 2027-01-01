@@ -375,6 +375,41 @@ public class AttackListening {
     }
 
     @SubscribeEvent
+    public void SingularityEmeraldArmorBeAttacked(LivingIncomingDamageEvent event) {
+        LivingEntity target = event.getEntity();
+        DamageSource damageSource = event.getSource();
+        if (target.isDamageSourceBlocked(damageSource)) {
+            return;
+        }
+        if (ArmorUtils.SingularityArmorNumber(target) == 4) {
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public void SingularityEmeraldItemBeAttacked(LivingIncomingDamageEvent event) {
+        LivingEntity target = event.getEntity();
+        Level level = target.getCommandSenderWorld();
+        DamageSource damageSource = event.getSource();
+        if (target.isDamageSourceBlocked(damageSource)) {
+            return;
+        }
+        float damage = event.getAmount();
+        CuriosApi.getCuriosInventory(target).flatMap(inventory -> inventory.findFirstCurio(stack ->
+                stack.is(ModItems.SINGULARITY_EMERALD.get())
+        )).ifPresent(stack -> {
+            event.setCanceled(true);
+            boolean noDurabilityCost = level.dimension().equals(Level.END) && ArmorUtils.SingularityArmorNumber(target) == 4;
+            if (damage > 10F && !noDurabilityCost) {
+                if (target.level() instanceof ServerLevel serverLevel) {
+                    stack.stack().hurtAndBreak(1, serverLevel, target, item -> {
+                    });
+                }
+            }
+        });
+    }
+
+    @SubscribeEvent
     public void GenesisEmeraldSwordAttack(LivingDamageEvent.Pre event) {
         LivingEntity target = event.getEntity();
         Level level = target.getCommandSenderWorld();
@@ -416,6 +451,28 @@ public class AttackListening {
     }
 
     @SubscribeEvent
+    public void SingularityEmeraldSwordAttack(LivingDamageEvent.Pre event) {
+        LivingEntity target = event.getEntity();
+        Level level = target.getCommandSenderWorld();
+        if (level.isClientSide()) {
+            return;
+        }
+        if (event.getSource().getEntity() instanceof LivingEntity attacker) {
+            ItemStack weapon = attacker.getMainHandItem();
+            if (weapon.is(ModItems.SINGULARITY_EMERALD_SWORD)) {
+                if (target.getHealth() <= target.getMaxHealth() * 0.2f) {
+                    OblivionExecute(event, attacker);
+                } else {
+                    event.setNewDamage(event.getNewDamage() * 3.5f);
+                    if (hasCurios(attacker, ModItems.SINGULARITY_EMERALD.get()) || hasCurios(attacker, ModItems.OBLIVION_EMERALD.get())) {
+                        event.setNewDamage(event.getNewDamage() * 1.5f);
+                    }
+                }
+            }
+        }
+    }
+
+    @SubscribeEvent
     public void OblivionEmeraldToolAttack(LivingDamageEvent.Pre event) {
         var target = event.getEntity();
         Level level = target.getCommandSenderWorld();
@@ -433,6 +490,30 @@ public class AttackListening {
                 }
                 event.setNewDamage(event.getNewDamage() * 1.75f);
                 if (hasCurios(attacker, ModItems.OBLIVION_EMERALD.get())) {
+                    event.setNewDamage(event.getNewDamage() * 1.5f);
+                }
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public void SingularityEmeraldToolAttack(LivingDamageEvent.Pre event) {
+        var target = event.getEntity();
+        Level level = target.getCommandSenderWorld();
+        if (level.isClientSide()) {
+            return;
+        }
+        if (event.getSource().getEntity() instanceof LivingEntity attacker) {
+            ItemStack weapon = attacker.getMainHandItem();
+            if (weapon.is(ModItems.SINGULARITY_EMERALD_AXE) || weapon.is(ModItems.SINGULARITY_EMERALD_PICKAXE) || weapon.is(ModItems.SINGULARITY_EMERALD_SHOVEL)) {
+                if (ArmorUtils.SingularityArmorNumber(attacker) == 4 && level.dimension().equals(Level.END)) {
+                    if (target.getHealth() <= target.getMaxHealth() * 0.2f) {
+                        OblivionExecute(event, attacker);
+                    }
+                    return;
+                }
+                event.setNewDamage(event.getNewDamage() * 1.75f);
+                if (hasCurios(attacker, ModItems.SINGULARITY_EMERALD.get()) || hasCurios(attacker, ModItems.OBLIVION_EMERALD.get())) {
                     event.setNewDamage(event.getNewDamage() * 1.5f);
                 }
             }
@@ -460,6 +541,34 @@ public class AttackListening {
                 || weapon.is(ModItems.OBLIVION_EMERALD_AXE)
                 || weapon.is(ModItems.OBLIVION_EMERALD_PICKAXE)
                 || weapon.is(ModItems.OBLIVION_EMERALD_SHOVEL)) {
+            return;
+        }
+        if (target.getHealth() <= target.getMaxHealth() * 0.2f) {
+            OblivionExecute(event, attacker);
+        }
+    }
+
+    @SubscribeEvent
+    public void SingularityEmeraldArmorExecuteWithoutToolLimit(LivingDamageEvent.Pre event) {
+        LivingEntity target = event.getEntity();
+        Level level = target.getCommandSenderWorld();
+        if (level.isClientSide() || !level.dimension().equals(Level.END)) {
+            return;
+        }
+        if (!(event.getSource().getEntity() instanceof LivingEntity attacker)) {
+            return;
+        }
+        if (event.getSource().getDirectEntity() != attacker) {
+            return;
+        }
+        if (ArmorUtils.SingularityArmorNumber(attacker) != 4) {
+            return;
+        }
+        ItemStack weapon = attacker.getMainHandItem();
+        if (weapon.is(ModItems.SINGULARITY_EMERALD_SWORD)
+                || weapon.is(ModItems.SINGULARITY_EMERALD_AXE)
+                || weapon.is(ModItems.SINGULARITY_EMERALD_PICKAXE)
+                || weapon.is(ModItems.SINGULARITY_EMERALD_SHOVEL)) {
             return;
         }
         if (target.getHealth() <= target.getMaxHealth() * 0.2f) {

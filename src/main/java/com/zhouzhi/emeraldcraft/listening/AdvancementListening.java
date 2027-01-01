@@ -2,6 +2,7 @@ package com.zhouzhi.emeraldcraft.listening;
 
 
 import com.zhouzhi.emeraldcraft.init.ModItems;
+import com.zhouzhi.emeraldcraft.init.ModTags;
 import com.zhouzhi.emeraldcraft.util.entity.ArmorUtils;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.resources.ResourceLocation;
@@ -24,6 +25,8 @@ public class AdvancementListening {
             award(player, "craft_lava_emerald");
         } else if (crafted.is(ModItems.VOID_EMERALD.get())) {
             award(player, "craft_void_emerald");
+        } else if (crafted.is(ModTags.EMERALD_SPEARS)) {
+            award(player, "craft_emerald_spear");
         }
     }
 
@@ -41,6 +44,8 @@ public class AdvancementListening {
             } else if (ArmorUtils.InfernoArmorNumber(player) == 4) {
                 award(player, "inferno_wrath");
             } else if (ArmorUtils.OblivionArmorNumber(player) == 4) {
+                award(player, "oblivion_void");
+            } else if (ArmorUtils.SingularityArmorNumber(player) == 4) {
                 award(player, "oblivion_void");
             }
         }
